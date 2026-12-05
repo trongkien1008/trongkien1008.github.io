@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sổ Tay Tarot</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@600;700&display=swap">
+<style>
+/* Layout: sticky tab bar over four views. Cards are 2:3 portraits with a numeral, a suit mark and a name; spreads are drawn on a coordinate grid. */
+:root{
+  --bg:#eceff5; --surface:#f8f9fc; --card-bg:#fbfcfe; --ink:#141c33; --muted:#566079; --line:#cfd5e2;
+  --accent:#b9461f; --accent-ink:#ffffff;
+  --c-major:#85650f; --c-wands:#bf4f1c; --c-cups:#1b6985; --c-swords:#575d8c; --c-pents:#557428;
+  --back1:#1e2a4c; --back2:#26355f; --back-mark:#8fa0cf;
+  --f-display:'Cormorant Garamond','Times New Roman',serif;
+  --f-body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1424; --surface:#151c30; --card-bg:#1a2238; --ink:#e8ebf4; --muted:#a1abc6; --line:#2b3552;
+    --accent:#ec8a60; --accent-ink:#1a0f0a;
+    --c-major:#dcb85e; --c-wands:#f08f58; --c-cups:#62b9d8; --c-swords:#a3a9e3; --c-pents:#a1c868;
+    --back1:#202b50; --back2:#2a376a; --back-mark:#8fa0cf;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1424; --surface:#151c30; --card-bg:#1a2238; --ink:#e8ebf4; --muted:#a1abc6; --line:#2b3552;
+  --accent:#ec8a60; --accent-ink:#1a0f0a;
+  --c-major:#dcb85e; --c-wands:#f08f58; --c-cups:#62b9d8; --c-swords:#a3a9e3; --c-pents:#a1c868;
+  --back1:#202b50; --back2:#2a376a; --back-mark:#8fa0cf;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-block:14px 6px}
+.brand h1{font-size:2rem}
+.brand p{color:var(--muted);font-size:.9rem}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem;padding:10px 12px;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+
+main{padding-block:24px 56px}
+.view[hidden]{display:none}
+.lead{color:var(--muted);max-width:62ch;margin-top:6px}
+.section-h{font-size:1.6rem;margin-bottom:6px}
+
+/* suits */
+.s-major{--c:var(--c-major)} .s-wands{--c:var(--c-wands)} .s-cups{--c:var(--c-cups)} .s-swords{--c:var(--c-swords)} .s-pents{--c:var(--c-pents)}
+
+/* card face */
+.tcard{--c:var(--c-major);position:relative;width:100%;aspect-ratio:360/626;border-radius:5px;overflow:hidden;border:1px solid var(--line);background:var(--card-bg);transition:transform .18s ease}
+.tcard img{display:block;width:100%;height:100%;object-fit:cover}
+.tcard.rev img{transform:rotate(180deg)}
+.tc-in{position:absolute;inset:4%;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4cqw 3cqw;text-align:center}
+.rev .tc-in{transform:rotate(180deg)}
+.tc-top{font-family:var(--f-display);font-weight:700;font-size:15cqw;line-height:1}
+.tc-sym{width:48cqw;height:48cqw;display:flex}
+.tc-sym svg{width:100%;height:100%}
+.tc-name{font-family:var(--f-display);font-weight:700;font-size:11.5cqw;line-height:1.1;color:var(--ink);min-height:2.2em;display:flex;align-items:center;justify-content:center;text-wrap:balance}
+.compact .tc-name{display:none}
+.compact .tc-top{font-size:20cqw}
+.tback{width:100%;aspect-ratio:360/626;border-radius:6px;border:1.5px solid var(--line);background:repeating-linear-gradient(45deg,var(--back1) 0 7px,var(--back2) 7px 14px);display:flex;align-items:center;justify-content:center;color:var(--back-mark)}
+.tback svg{width:46%;height:auto}
+
+/* controls */
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 14px;border-radius:999px;font-size:.875rem;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip:hover{border-color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--muted));display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:10px 20px;border-radius:8px;font-weight:600;font-size:.95rem;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--muted)}
+.search{width:100%;max-width:420px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem}
+.lbl{display:block;font-size:.8rem;color:var(--muted);margin-bottom:4px;letter-spacing:.04em;text-transform:uppercase}
+
+/* lookup */
+.tools{display:flex;flex-direction:column;gap:14px;margin:20px 0 22px}
+.count{color:var(--muted);font-size:.875rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:22px 16px}
+.gcard{background:none;border:0;padding:0;color:inherit;text-align:center;cursor:pointer;min-width:0}
+.gcard:hover .tcard{transform:translateY(-4px)}
+.gcard .cap{display:block;margin-top:8px;font-size:.78rem;line-height:1.35;color:var(--muted)}
+.gcard .cap b{color:var(--ink);font-weight:600;font-size:.85rem}
+.empty{padding:36px 0;color:var(--muted)}
+
+/* detail */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(8,12,24,.62);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.ov[hidden]{display:none}
+.dlg{position:relative;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:100%;max-width:780px;max-height:100%;overflow:auto;padding:24px}
+.dgrid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:26px}
+.dcard{width:100%}
+.dh h2{font-size:2.1rem}
+.dh .en{color:var(--muted);font-size:.95rem;margin-top:2px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:.85rem;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+.kws{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.kw{border:1px solid var(--c,var(--line));color:var(--ink);padding:2px 10px;border-radius:999px;font-size:.82rem}
+.mean{margin-top:18px}
+.mean h3{font-size:1.25rem;display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.mean p{max-width:60ch}
+.tag{font-family:var(--f-body);font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:4px;padding:1px 7px;color:var(--muted)}
+.dnav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+.xbtn{position:absolute;top:10px;right:10px}
+
+/* spreads */
+.sp-pick{margin:20px 0 6px}
+.sp-head{margin-top:22px}
+.sp-head h2{font-size:1.9rem}
+.sp-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px;font-size:.88rem;color:var(--muted)}
+.sp-use{margin-top:10px;max-width:64ch}
+.sp-act{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:20px 0}
+.chk{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted)}
+.chk input{width:18px;height:18px;accent-color:var(--accent)}
+.sp-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.diagram{--u:64px;position:relative;margin-inline:auto;width:calc((var(--mx) * 1.4 + 1) * var(--u));height:calc((var(--my) * 1.85 + 1.9) * var(--u));max-width:100%}
+.slot{position:absolute;left:calc(var(--x) * 1.4 * var(--u));top:calc(var(--y) * 1.85 * var(--u));width:var(--u);padding:0;border:0;background:none;color:inherit;cursor:default}
+.slot.on{cursor:pointer}
+.slot.cross{transform:rotate(90deg);z-index:2}
+.slot.cross .badge{transform:rotate(-90deg)}
+.badge{position:absolute;top:-8px;left:-8px;z-index:3;min-width:22px;height:22px;border-radius:11px;background:var(--accent);color:var(--accent-ink);font-size:.75rem;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.slot.cross .badge{top:auto;bottom:-8px;left:-8px}
+@media (prefers-reduced-motion:no-preference){
+  .slot .tcard.fresh{animation:pop .45s ease both;animation-delay:calc(var(--i) * 90ms)}
+  @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+}
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.pitem{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.pitem .n{width:26px;height:26px;border-radius:13px;background:var(--accent);color:var(--accent-ink);font-size:.8rem;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.pitem h3{font-size:1.2rem}
+.pitem .d{color:var(--muted);font-size:.9rem}
+.res{margin-top:8px;padding:10px 12px;border-left:3px solid var(--c,var(--accent));background:var(--surface);border-radius:0 6px 6px 0}
+.res .nm{font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.res p{font-size:.92rem;margin-top:4px}
+.linkb{background:none;border:0;padding:0;color:var(--accent);font-size:.85rem;cursor:pointer;text-decoration:underline;margin-top:4px}
+.note{margin-top:20px;font-size:.85rem;color:var(--muted);max-width:66ch}
+
+/* quiz */
+.quiz{max-width:640px;margin-top:20px}
+.qbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.qprog{font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:12px}
+.qopts{display:grid;gap:10px;margin-top:16px}
+.qopt{text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:12px 14px;font-size:.98rem;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.qopt:hover:not(:disabled){border-color:var(--muted)}
+.qopt:disabled{cursor:default}
+.qopt.ok{border-color:var(--c-pents);background:color-mix(in srgb,var(--c-pents) 16%,var(--bg))}
+.qopt.bad{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--bg))}
+.qopt small{color:var(--muted)}
+.qfb{margin-top:16px;font-size:.95rem}
+.score{font-family:var(--f-display);font-size:3rem;font-weight:700;line-height:1}
+.wrong{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+/* basics */
+.basics{display:grid;gap:36px;margin-top:22px}
+.suits4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:14px}
+.suitbox{border:1px solid var(--line);border-top:3px solid var(--c);border-radius:8px;padding:14px;background:var(--surface)}
+.suitbox .sy{width:34px;height:34px;color:var(--c);display:flex}
+.suitbox .sy svg{width:100%;height:100%}
+.suitbox h3{font-size:1.35rem;margin-top:6px}
+.suitbox .el{font-size:.8rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.suitbox p{font-size:.92rem;margin-top:6px}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl th,.tbl td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-weight:600;color:var(--muted);font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+.tbl td:first-child{white-space:nowrap;font-weight:600}
+.scroll-x{overflow-x:auto}
+.steps{margin:10px 0 0;padding-left:1.2em;display:grid;gap:8px;max-width:64ch}
+.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
+.qa div{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--surface);font-size:.92rem}
+.qa h3{font-size:1.15rem;margin-bottom:6px}
+.qa ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
+footer{border-top:1px solid var(--line);padding-block:20px 36px;color:var(--muted);font-size:.85rem}
+
+@media (max-width:760px){
+  .brand h1{font-size:1.7rem}
+  .sp-body{grid-template-columns:minmax(0,1fr)}
+  .dgrid{grid-template-columns:minmax(0,1fr)}
+  .dcard{width:150px}
+  .dlg{padding:20px 16px}
+  .dh{padding-right:36px}
+}
+[hidden]{display:none!important}
+img{max-width:100%}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><h1>Sổ Tay Tarot</h1><p>78 lá bài, các cách trải bài và bài ôn luyện bằng tiếng Việt</p></div>
+    <nav class="nav" aria-label="Các mục">
+      <a href="#tra-cuu" data-nav="tra-cuu">Tra cứu lá bài</a>
+      <a href="#trai-bai" data-nav="trai-bai">Cách trải bài</a>
+      <a href="#on-luyen" data-nav="on-luyen">Ôn luyện</a>
+      <a href="#kien-thuc" data-nav="kien-thuc">Kiến thức nền</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-tra-cuu">
+    <h2 class="section-h">Tra cứu lá bài</h2>
+    <p class="lead">Tìm theo tên tiếng Anh (Emperor, Ace of Cups), tên tiếng Việt hoặc từ khóa như “tình yêu”, “khởi đầu”. Bấm vào một lá để xem ý nghĩa xuôi và ngược.</p>
+    <div class="tools">
+      <div>
+        <label class="lbl" for="q">Tìm lá bài</label>
+        <input id="q" class="search" type="search" placeholder="Ví dụ: nữ hoàng, tiền bạc, wands" autocomplete="off">
+      </div>
+      <div class="chips" id="filters" role="group" aria-label="Lọc theo bộ"></div>
+      <div class="count" id="count" aria-live="polite"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>Không có lá nào khớp. Thử từ khóa ngắn hơn, ví dụ: tình yêu, khởi đầu, Hoàng Đế.</div>
+  </section>
+
+  <section class="view" id="v-trai-bai" hidden>
+    <h2 class="section-h">Cách trải bài</h2>
+    <p class="lead">Chọn một kiểu trải, đọc ý nghĩa từng vị trí, rồi rút bài thử để luyện cách ghép lá bài với vị trí.</p>
+    <div class="chips sp-pick" id="spChips" role="group" aria-label="Chọn kiểu trải bài"></div>
+    <div class="sp-head">
+      <h2 id="spName"></h2>
+      <div class="sp-meta" id="spMeta"></div>
+      <p class="sp-use" id="spUse"></p>
+    </div>
+    <div class="sp-act">
+      <button class="btn" id="drawBtn" type="button">Xáo và rút bài</button>
+      <button class="btn ghost" id="resetBtn" type="button" hidden>Úp bài lại</button>
+      <label class="chk" for="allowRev"><input type="checkbox" id="allowRev" checked>Có bài ngược</label>
+    </div>
+    <div class="sp-body">
+      <div id="diagramHost"></div>
+      <ol class="plist" id="plist"></ol>
+    </div>
+    <p class="note">Lá bài được rút ngẫu nhiên bằng máy tính, chỉ để luyện đọc và suy ngẫm. Kết quả không phải dự đoán chắc chắn về tương lai.</p>
+  </section>
+
+  <section class="view" id="v-on-luyen" hidden>
+    <h2 class="section-h">Ôn luyện</h2>
+    <p class="lead">Mỗi lượt gồm 10 câu. Bạn sẽ thấy các từ khóa và chọn đúng lá bài tương ứng.</p>
+    <div class="chips" style="margin-top:16px" id="quizModes" role="group" aria-label="Phạm vi ôn luyện">
+      <button class="chip" type="button" data-qm="major" aria-pressed="true">22 lá Ẩn Chính</button>
+      <button class="chip" type="button" data-qm="all" aria-pressed="false">Cả 78 lá</button>
+    </div>
+    <div class="quiz" id="quiz"></div>
+  </section>
+
+  <section class="view" id="v-kien-thuc" hidden>
+    <h2 class="section-h">Kiến thức nền</h2>
+    <p class="lead">Những điều cần nắm trước khi đọc bài: cấu trúc bộ bài, ý nghĩa con số và cách đọc từng bước.</p>
+    <div class="basics">
+      <div>
+        <h3>Bộ bài gồm 78 lá</h3>
+        <p class="lead">22 lá Ẩn Chính (Major Arcana) nói về những bước ngoặt và bài học lớn. 56 lá Ẩn Phụ (Minor Arcana) chia thành 4 bộ, nói về việc hằng ngày. Mỗi bộ có 14 lá: Át đến Mười và 4 lá hình người.</p>
+        <div class="suits4" id="suits4"></div>
+      </div>
+      <div class="twocol">
+        <div>
+          <h3>Ý nghĩa con số (Át đến Mười)</h3>
+          <div class="scroll-x"><table class="tbl" style="margin-top:10px"><thead><tr><th>Số</th><th>Chủ đề chung</th></tr></thead><tbody>
+            <tr><td>Át</td><td>Hạt giống, khởi đầu, cơ hội</td></tr>
+            <tr><td>Hai</td><td>Lựa chọn, cân bằng, đôi bên</td></tr>
+            <tr><td>Ba</td><td>Phát triển, hợp tác, thành hình</td></tr>
+            <tr><td>Bốn</td><td>Ổn định, giữ gìn, dừng lại</td></tr>
+            <tr><td>Năm</td><td>Xung đột, thử thách, mất mát</td></tr>
+            <tr><td>Sáu</td><td>Hòa hợp, chuyển tiếp, cho và nhận</td></tr>
+            <tr><td>Bảy</td><td>Đánh giá, thử thách ý chí</td></tr>
+            <tr><td>Tám</td><td>Chuyển động, rèn luyện, thay đổi hướng</td></tr>
+            <tr><td>Chín</td><td>Gần hoàn thành, nội lực, tự chủ</td></tr>
+            <tr><td>Mười</td><td>Hoàn tất, trọn vẹn hoặc quá tải</td></tr>
+          </tbody></table></div>
+        </div>
+        <div>
+          <h3>Bốn lá hình người</h3>
+          <div class="scroll-x"><table class="tbl" style="margin-top:10px"><thead><tr><th>Lá</th><th>Thường gợi ý</th></tr></thead><tbody>
+            <tr><td>Thị Đồng</td><td>Người đang học, tin tức, bước đầu thử nghiệm</td></tr>
+            <tr><td>Kỵ Sĩ</td><td>Hành động và chuyển động, cách tiến tới mục tiêu</td></tr>
+            <tr><td>Nữ Hoàng</td><td>Làm chủ bên trong, chăm sóc, thấu hiểu</td></tr>
+            <tr><td>Vua</td><td>Làm chủ bên ngoài, lãnh đạo, chịu trách nhiệm</td></tr>
+          </tbody></table></div>
+          <p class="note">Lá hình người có thể chỉ một người thật, một tính cách hoặc một cách hành xử. Hãy xem ngữ cảnh câu hỏi để chọn cách hiểu.</p>
+        </div>
+      </div>
+      <div>
+        <h3>Đọc một lá bài theo 6 bước</h3>
+        <ol class="steps">
+          <li>Đặt câu hỏi mở, bắt đầu bằng “Mình cần chú ý điều gì về…” hoặc “Điều gì đang ảnh hưởng đến…”.</li>
+          <li>Nhìn tên lá và từ khóa trước, chưa vội đọc lời giải thích dài.</li>
+          <li>Xét vị trí của lá trong kiểu trải: cùng một lá ở vị trí “Quá khứ” và “Lời khuyên” mang nghĩa khác nhau.</li>
+          <li>Xét bài xuôi hay ngược. Bài ngược thường là năng lượng bị chặn, quá mức, hoặc đang chuyển hóa.</li>
+          <li>Nối các lá thành một câu chuyện ngắn. Đừng đọc từng lá rời rạc.</li>
+          <li>Kết thúc bằng một việc nhỏ có thể làm, thay vì chỉ đoán điều sẽ xảy ra.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Đặt câu hỏi sao cho tốt</h3>
+        <div class="qa">
+          <div><h3>Nên hỏi</h3><ul>
+            <li>Mình nên chú ý điều gì trong công việc tuần này?</li>
+            <li>Điều gì đang cản trở mình trong mối quan hệ này?</li>
+            <li>Mình có thể làm gì để tiến gần hơn đến mục tiêu?</li>
+          </ul></div>
+          <div><h3>Nên tránh</h3><ul>
+            <li>Câu hỏi đoán suy nghĩ người khác, như “Anh ấy có yêu mình không?”.</li>
+            <li>Câu hỏi có đáp án chắc chắn như trúng số, bệnh tật, kiện tụng.</li>
+            <li>Hỏi đi hỏi lại cùng một câu cho đến khi ưng ý.</li>
+          </ul></div>
+        </div>
+      </div>
+      <p class="note">Nội dung theo cách hiểu phổ biến của hệ Rider–Waite–Smith. Ý nghĩa và nguyên tố của từng bộ có thể khác nhau giữa các bộ bài và trường phái. Tarot phù hợp để suy ngẫm và tự đặt câu hỏi cho bản thân, không thay thế tư vấn y tế, pháp lý hay tài chính.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Sổ Tay Tarot. Dùng để học và suy ngẫm, không dùng để đưa ra quyết định quan trọng thay cho chuyên gia.<br>Hình bài: bộ Rider–Waite–Smith (Pamela Colman Smith, 1909), bản quét từ Wikimedia Commons, lấy từ kho mã nguồn mở rws-tarot-learning trên GitHub.</div>
+</footer>
+
+<div class="ov" id="ov" hidden>
+  <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dName">
+    <button class="btn ghost xbtn" id="dClose" type="button" aria-label="Đóng">Đóng</button>
+    <div class="dgrid">
+      <div><div class="dcard" id="dCard"></div></div>
+      <div>
+        <div class="dh"><h2 id="dName"></h2><div class="en" id="dEn"></div></div>
+        <div class="meta" id="dMeta"></div>
+        <div class="kws" id="dKw"></div>
+        <div class="mean"><h3><span>Trong tranh</span></h3><p id="dDesc"></p></div>
+        <div class="mean"><h3><span>Xuôi</span><span class="tag">Upright</span></h3><p id="dUp"></p></div>
+        <div class="mean"><h3><span>Ngược</span><span class="tag">Reversed</span></h3><p id="dRev"></p></div>
+      </div>
+    </div>
+    <div class="dnav">
+      <button class="btn ghost" id="dPrev" type="button">Lá trước</button>
+      <button class="btn ghost" id="dNext" type="button">Lá sau</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- Dữ liệu ---------- */
+const ROMAN=['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'];
+const SUITS={
+  major:{label:'Ẩn Chính',en:'Major Arcana',el:'Hành trình lớn',theme:'Những bước ngoặt và bài học lớn của cuộc đời.'},
+  wands:{label:'Gậy',en:'Wands',el:'Lửa',theme:'Đam mê, hành động, sáng tạo, tham vọng. Thường liên quan đến công việc sáng tạo và động lực.'},
+  cups:{label:'Cốc',en:'Cups',el:'Nước',theme:'Cảm xúc, tình cảm, trực giác, các mối quan hệ.'},
+  swords:{label:'Kiếm',en:'Swords',el:'Khí',theme:'Tư duy, lời nói, quyết định, xung đột và sự thật.'},
+  pents:{label:'Tiền',en:'Pentacles',el:'Đất',theme:'Tiền bạc, công việc, sức khỏe, vật chất và sự bền vững.'}
+};
+const MAJOR=[
+"Chàng Khờ|The Fool|Khởi đầu mới, tự do, ngây thơ, liều lĩnh|Bước đầu của một hành trình mới. Hãy tin vào trực giác và sẵn sàng thử điều chưa biết.|Hấp tấp, thiếu cân nhắc, hoặc sợ bắt đầu và bỏ qua rủi ro.",
+"Nhà Ảo Thuật|The Magician|Ý chí, kỹ năng, hành động, tài nguyên|Bạn đang có đủ công cụ và khả năng. Đã đến lúc biến ý định thành hành động.|Lãng phí tài năng, thao túng, thiếu tập trung.",
+"Nữ Tư Tế|The High Priestess|Trực giác, bí ẩn, nội tâm, tiềm thức|Hãy lắng nghe tiếng nói bên trong. Chưa phải lúc hành động vội, sự thật nằm dưới bề mặt.|Phớt lờ trực giác, bí mật bị che giấu, mất kết nối với nội tâm.",
+"Nữ Hoàng|The Empress|Nuôi dưỡng, sung túc, sáng tạo, thiên nhiên|Giai đoạn nảy nở và thịnh vượng. Chăm sóc bản thân và những điều bạn đang vun trồng.|Phụ thuộc, bỏ bê bản thân, sáng tạo bị chững lại.",
+"Hoàng Đế|The Emperor|Quyền lực, trật tự, cấu trúc, kỷ luật|Xây nền móng vững chắc, đặt ranh giới rõ ràng và dẫn dắt bằng lý trí.|Cứng nhắc, độc đoán, lạm dụng quyền lực hoặc thiếu kỷ luật.",
+"Giáo Hoàng|The Hierophant|Truyền thống, niềm tin, học hỏi, chuẩn mực|Học từ người thầy hoặc một tổ chức, làm theo quy chuẩn đã được kiểm chứng.|Phá khuôn mẫu, nghi ngờ niềm tin cũ, đi theo con đường riêng.",
+"Người Yêu|The Lovers|Tình yêu, lựa chọn, giá trị, hòa hợp|Một mối quan hệ đồng điệu, hoặc một lựa chọn quan trọng phản ánh giá trị của bạn.|Mất cân bằng trong quan hệ, lựa chọn trái với giá trị, do dự.",
+"Cỗ Xe|The Chariot|Quyết tâm, chiến thắng, kiểm soát, tiến lên|Tiến về mục tiêu nhờ ý chí và kỷ luật, điều hòa các lực đối nghịch.|Mất phương hướng, hung hăng, thiếu kiểm soát.",
+"Sức Mạnh|Strength|Can đảm, kiên nhẫn, lòng trắc ẩn, nội lực|Sức mạnh mềm. Dùng sự kiên nhẫn và thấu cảm để vượt qua khó khăn.|Tự ti, nóng nảy, cạn kiệt năng lượng.",
+"Ẩn Sĩ|The Hermit|Chiêm nghiệm, cô độc, tìm kiếm, dẫn đường|Thời gian lùi lại, tự soi chiếu và tìm câu trả lời từ bên trong.|Cô lập quá mức, né tránh bản thân, hoặc không chịu lắng nghe lời khuyên.",
+"Bánh Xe Vận Mệnh|Wheel of Fortune|Chu kỳ, thay đổi, cơ hội, vận may|Mọi thứ đang chuyển động và một bước ngoặt sắp đến. Hãy thích nghi với dòng chảy.|Xui rủi tạm thời, chống lại thay đổi, lặp lại vòng cũ.",
+"Công Lý|Justice|Công bằng, sự thật, nhân quả, cân nhắc|Một quyết định công bằng, và việc chịu trách nhiệm cho hành động của mình.|Bất công, né tránh trách nhiệm, thiếu trung thực.",
+"Người Treo Ngược|The Hanged Man|Buông bỏ, góc nhìn mới, chờ đợi, hy sinh|Tạm dừng để nhìn mọi thứ từ một góc khác. Hãy buông bớt nhu cầu kiểm soát.|Trì hoãn vô ích, hy sinh không cần thiết, bám vào cái cũ.",
+"Thần Chết|Death|Kết thúc, chuyển hóa, buông bỏ, tái sinh|Một chương khép lại để chương mới mở ra. Lá này hiếm khi nói về cái chết thật.|Chống cự thay đổi, níu kéo quá khứ, chuyển hóa bị trì hoãn.",
+"Tiết Chế|Temperance|Cân bằng, điều độ, hòa hợp, kiên nhẫn|Tìm điểm giữa, pha trộn hài hòa, đi chậm mà chắc.|Mất cân bằng, thái quá, thiếu kiên nhẫn.",
+"Ác Quỷ|The Devil|Ràng buộc, cám dỗ, nghiện, bóng tối|Nhận ra điều đang trói buộc mình, như thói quen, mối quan hệ hay nỗi sợ. Xiềng xích thường do chính mình giữ.|Thoát khỏi ràng buộc, lấy lại quyền tự chủ, đối diện với bóng tối.",
+"Tòa Tháp|The Tower|Biến động, sụp đổ, bừng tỉnh, sự thật|Một biến cố bất ngờ phá vỡ cấu trúc không vững và mở đường cho nền móng thật.|Tránh hoặc trì hoãn khủng hoảng, sợ thay đổi, hậu quả kéo dài.",
+"Ngôi Sao|The Star|Hy vọng, chữa lành, cảm hứng, bình yên|Sau giông bão là phục hồi và niềm tin. Hãy mở lòng đón nhận.|Mất niềm tin, thất vọng, nghi ngờ bản thân.",
+"Mặt Trăng|The Moon|Ảo giác, nỗi sợ, tiềm thức, bất định|Mọi thứ chưa rõ ràng, cảm xúc và nỗi lo có thể bóp méo nhận thức. Hãy đi chậm.|Sự thật dần lộ rõ, nỗi sợ nguôi bớt, hoặc sự tự lừa dối bị bóc trần.",
+"Mặt Trời|The Sun|Niềm vui, thành công, sức sống, rõ ràng|Năng lượng tích cực, thành quả và sự minh bạch.|Lạc quan quá mức, niềm vui bị che mờ tạm thời.",
+"Phán Xét|Judgement|Thức tỉnh, đánh giá, tha thứ, tiếng gọi|Nhìn lại quá khứ một cách trung thực và đón nhận tiếng gọi thay đổi.|Tự phán xét khắt khe, bỏ qua bài học, do dự trước tiếng gọi.",
+"Thế Giới|The World|Hoàn thành, trọn vẹn, tích hợp, thành tựu|Kết thúc một chu kỳ với thành tựu, sẵn sàng cho cánh cửa mới.|Gần xong nhưng thiếu một mảnh, trì hoãn việc kết thúc."
+];
+/* Mô tả hình ảnh trên từng lá, theo thứ tự: 22 Ẩn Chính, rồi Wands, Cups, Swords, Pentacles */
+const DESC=[
+"Chàng trai trẻ bước tới mép vực, mắt nhìn lên trời. Vai vác túi nhỏ buộc vào gậy, tay cầm bông hoa trắng, chú chó chạy theo bên chân và mặt trời tỏa sáng phía sau.",
+"Một người đứng, tay phải giơ cây đũa lên trời, tay trái chỉ xuống đất. Trên bàn có bốn biểu tượng của bốn bộ bài, trên đầu là dấu vô cực, xung quanh nở hoa hồng và hoa huệ.",
+"Người phụ nữ ngồi giữa hai cột đen và trắng, đội mão có trăng ba pha, tay ôm cuộn giấy. Sau lưng là tấm màn thêu quả lựu.",
+"Người phụ nữ ngồi thoải mái trên ghế đệm giữa cánh đồng lúa chín, đội vương miện mười hai ngôi sao. Bên cạnh có dòng suối và khu rừng.",
+"Vị vua râu bạc ngồi trên ngai đá khắc đầu cừu, mặc giáp dưới áo choàng đỏ, tay cầm cây thập ai cập (ankh) và quả cầu. Sau lưng là núi đá khô cằn.",
+"Vị giáo chủ ngồi giữa hai cột đá, giơ tay ban phước. Hai tu sĩ quỳ trước mặt, dưới chân là hai chiếc chìa khóa chéo.",
+"Một người nam và một người nữ đứng trần, thiên thần dang tay ở phía trên. Sau lưng người nữ là cây có rắn, sau lưng người nam là cây có ngọn lửa, xa xa là ngọn núi.",
+"Người chiến binh đội vương miện đứng trong cỗ xe, phía trước là hai nhân sư đen và trắng. Cỗ xe không có dây cương, sau lưng là dòng sông và thành phố.",
+"Người phụ nữ mặc đồ trắng, trên đầu có dấu vô cực, nhẹ nhàng khép hàm một con sư tử đỏ mà không dùng sức.",
+"Ông lão mặc áo choàng xám đứng trên đỉnh núi tuyết, một tay cầm đèn có ngôi sao sáu cánh, tay kia chống gậy.",
+"Bánh xe lớn khắc chữ và ký hiệu đang quay giữa trời. Một con rắn ở một bên, thần Anubis ở bên kia, nhân sư cầm kiếm ngồi trên cao, bốn sinh vật có cánh đọc sách ở bốn góc.",
+"Người ngồi giữa hai cột trước tấm màn đỏ, tay cầm thanh kiếm dựng đứng và tay kia cầm cán cân.",
+"Người đàn ông treo ngược một chân vào cây chữ T, chân kia gập lại, hai tay buộc sau lưng. Gương mặt bình thản và có vầng sáng quanh đầu.",
+"Bộ xương mặc giáp cưỡi ngựa trắng, cầm lá cờ có hoa hồng trắng. Nhà vua ngã xuống, những người khác quỳ hoặc cầu xin, phía xa mặt trời mọc giữa hai ngọn tháp.",
+"Thiên thần có cánh, một chân đứng trong nước và một chân trên đất, rót nước giữa hai chiếc cốc. Một con đường dẫn tới ngọn núi xa có vầng sáng như vương miện.",
+"Con quỷ có sừng và cánh dơi ngồi trên bệ. Bên dưới là một người nam và một người nữ trần, có sừng nhỏ, bị xích ở cổ nhưng xích khá lỏng.",
+"Ngọn tháp cao bị sét đánh bật chiếc vương miện trên đỉnh, lửa phụt ra từ cửa sổ, hai người rơi xuống giữa bầu trời đen.",
+"Người phụ nữ trần quỳ bên hồ, đổ nước từ hai bình xuống ao và xuống đất. Trên trời có một ngôi sao lớn tám cánh và bảy ngôi sao nhỏ.",
+"Mặt trăng có gương mặt nhìn xuống một chú chó và một con sói đang tru, con tôm hùm bò lên từ hồ. Con đường dẫn giữa hai ngọn tháp.",
+"Mặt trời có gương mặt chiếu sáng, một em bé trần cưỡi ngựa trắng và cầm cờ đỏ. Sau lưng là bức tường và những bông hướng dương.",
+"Thiên thần thổi kèn từ đám mây. Bên dưới, người nam, người nữ và đứa trẻ đứng dậy từ quan tài, giơ tay lên.",
+"Một người đang nhảy múa giữa vòng nguyệt quế, cầm hai cây đũa. Bốn góc là bốn sinh vật: người, đại bàng, bò và sư tử.",
+"Bàn tay từ đám mây nâng một cây gậy đang nảy lộc non. Phía dưới là phong cảnh đồi và lâu đài ở xa.",
+"Người đứng trên tường lâu đài, tay cầm quả địa cầu nhỏ, một cây gậy cắm bên cạnh và tay kia giữ cây gậy thứ hai, nhìn ra biển.",
+"Người đứng quay lưng trên vách đá, một tay giữ cây gậy, nhìn ra biển với những con thuyền. Hai cây gậy khác cắm bên cạnh.",
+"Bốn cây gậy dựng thành cổng kết hoa. Bên dưới, hai người giơ hoa mừng nhau, phía sau là lâu đài.",
+"Năm thanh niên cầm gậy đang vung vẩy, giống như đang đánh nhau hoặc tập luyện lộn xộn.",
+"Người cưỡi ngựa trắng, đội vòng nguyệt quế, cầm gậy có vòng nguyệt quế, đi giữa đám đông cầm gậy.",
+"Người đứng trên đồi giơ gậy phòng thủ, bên dưới có sáu cây gậy chĩa lên từ phía kia.",
+"Tám cây gậy bay chéo qua bầu trời trên cảnh sông và đồng.",
+"Người băng đầu, tựa vào một cây gậy với vẻ mệt mỏi nhưng cảnh giác. Phía sau là tám cây gậy dựng thành hàng rào.",
+"Người cúi đầu ôm mười cây gậy trên vai, bước về phía ngôi nhà ở xa.",
+"Chàng trai trẻ mặc áo họa tiết kỳ nhông, đội mũ lông, cầm gậy và nhìn lên, đứng giữa sa mạc có kim tự tháp.",
+"Hiệp sĩ mặc giáp cưỡi ngựa đang nhấc chân trước, cầm gậy, áo choàng họa tiết kỳ nhông, sau lưng là sa mạc.",
+"Nữ hoàng ngồi trên ngai có hình sư tử, tay cầm cây gậy và một bông hướng dương. Con mèo đen ngồi dưới chân.",
+"Vua ngồi trên ngai có hình sư tử và kỳ nhông, tay cầm cây gậy đã nảy lộc. Một con kỳ nhông nhỏ nằm dưới chân.",
+"Bàn tay từ đám mây nâng chiếc cốc, nước tuôn thành năm dòng xuống hồ có hoa sen. Chim bồ câu thả một chiếc bánh nhỏ vào cốc.",
+"Một người nam và một người nữ trao cốc cho nhau. Phía trên là đầu sư tử có cánh cùng trượng hai con rắn.",
+"Ba người phụ nữ đội vòng hoa nâng cốc ăn mừng, quanh chân là trái cây mùa thu hoạch.",
+"Người ngồi khoanh tay dưới gốc cây, nhìn ba chiếc cốc trước mặt. Một bàn tay từ đám mây đưa ra chiếc cốc thứ tư mà họ chưa để ý.",
+"Người mặc áo choàng đen cúi đầu nhìn ba cốc đã đổ, hai cốc còn đứng sau lưng. Phía xa là cây cầu và lâu đài.",
+"Sáu chiếc cốc chứa đầy hoa trong khoảng sân làng. Một đứa trẻ đưa cốc hoa cho đứa trẻ khác.",
+"Bảy chiếc cốc nổi trên mây, mỗi cốc chứa một thứ khác nhau như lâu đài, ngọc, rồng và vòng nguyệt quế. Một bóng người đứng nhìn.",
+"Người cầm gậy rời xa tám chiếc cốc xếp chồng, đi về phía núi dưới ánh trăng.",
+"Người đàn ông đội mũ đỏ ngồi khoanh tay, sau lưng là chín chiếc cốc xếp trên kệ cong.",
+"Cầu vồng mười chiếc cốc trên trời. Bên dưới, cặp vợ chồng giơ tay, hai đứa trẻ nhảy múa trước ngôi nhà.",
+"Chàng trai đứng bên bờ biển, cầm chiếc cốc có con cá nhô đầu ra.",
+"Hiệp sĩ cưỡi ngựa trắng đi chậm, tay đưa chiếc cốc ra phía trước. Bên cạnh là dòng sông.",
+"Nữ hoàng ngồi trên ngai bên bờ biển, chăm chú ngắm chiếc cốc có nắp tinh xảo.",
+"Vua ngồi trên ngai nổi giữa biển, một tay cầm cốc và tay kia cầm quyền trượng. Cá bay lên và có con thuyền ở xa.",
+"Bàn tay từ đám mây nâng thanh kiếm, mũi kiếm xuyên qua vương miện và vòng nguyệt quế. Phía dưới là núi non.",
+"Người phụ nữ bịt mắt ngồi, hai tay bắt chéo cầm hai thanh kiếm. Phía sau là mặt biển phẳng và vầng trăng khuyết.",
+"Trái tim đỏ bị ba thanh kiếm đâm xuyên, nền trời mưa và mây xám.",
+"Hình người nằm trên quan tài đá trong nhà thờ, ba thanh kiếm treo trên tường và một thanh nằm dưới quan tài. Có ô cửa kính màu.",
+"Một người cầm ba thanh kiếm, nhìn hai người khác bỏ đi. Hai thanh kiếm nằm dưới đất, bầu trời nhiều mây.",
+"Người chèo thuyền đưa người phụ nữ và đứa trẻ trùm khăn đi qua mặt nước. Sáu thanh kiếm cắm đứng trong thuyền.",
+"Người đàn ông rón rén rời khỏi trại, mang theo năm thanh kiếm và để lại hai thanh cắm trên đất.",
+"Người phụ nữ bịt mắt, bị trói nhẹ, đứng giữa tám thanh kiếm cắm quanh. Nước ngập chân, lâu đài ở xa.",
+"Người ngồi bật dậy trên giường, hai tay ôm mặt. Chín thanh kiếm treo trên nền tối.",
+"Người nằm sấp, mười thanh kiếm cắm trên lưng, bầu trời tối nhưng có ánh bình minh ở chân trời.",
+"Chàng trai trẻ giơ cao thanh kiếm, đứng trên đồi, mây và gió cuốn quanh.",
+"Hiệp sĩ phi ngựa trắng, giơ kiếm lên cao. Cây cối nghiêng đi vì gió mạnh.",
+"Nữ hoàng ngồi trên ngai ở trên cao, một tay giơ kiếm thẳng, tay kia đưa ra. Mây phía sau.",
+"Vua ngồi thẳng trên ngai, cầm thanh kiếm dựng đứng, áo choàng xanh. Mây và chim phía sau.",
+"Bàn tay từ đám mây nâng đồng xu có ngôi sao năm cánh. Bên dưới là khu vườn và cổng vòm hoa.",
+"Người nhảy múa tung hai đồng xu nối với nhau bằng vòng vô cực. Phía sau là sóng lớn và những con tàu.",
+"Người thợ đá làm việc trên bệ, hai người khác đứng bên cạnh cầm bản vẽ. Phía trên vòm có ba đồng xu.",
+"Người ngồi ôm một đồng xu trước ngực, giẫm lên hai đồng xu và đội thêm một đồng trên đầu. Thành phố ở xa.",
+"Hai người nghèo, một người chống nạng, đi qua cửa sổ kính màu có năm đồng xu, tuyết rơi bên ngoài.",
+"Người thương gia cầm cán cân, phát đồng xu cho hai người nghèo đang quỳ.",
+"Người nông dân dựa vào cái cuốc, nhìn bụi cây có bảy đồng xu.",
+"Người thợ thủ công ngồi khắc đồng xu bên ghế, những đồng đã làm xong được treo thành hàng.",
+"Người phụ nữ trong khu vườn nho, trên tay đeo găng có chú chim ưng đậu. Quanh bà là các đồng xu.",
+"Ông lão ngồi cùng chú chó, một cặp vợ chồng và đứa trẻ dưới cổng vòm. Mười đồng xu xếp thành hình.",
+"Chàng trai đứng giữa cánh đồng, nâng đồng xu lên và nhìn chăm chú.",
+"Hiệp sĩ cưỡi ngựa đen đứng yên, cầm đồng xu, giữa cánh đồng đã cày.",
+"Nữ hoàng ngồi trên ngai trong khu vườn hoa, ôm đồng xu, chú thỏ nhỏ ở bên cạnh.",
+"Vua ngồi trên ngai khắc đầu bò, áo thêu nho, tay cầm quyền trượng và đồng xu. Lâu đài ở phía sau."
+];
+const RANKS=[['Át','Ace','A'],['Hai','Two','2'],['Ba','Three','3'],['Bốn','Four','4'],['Năm','Five','5'],['Sáu','Six','6'],['Bảy','Seven','7'],['Tám','Eight','8'],['Chín','Nine','9'],['Mười','Ten','10'],['Thị Đồng','Page','TĐ'],['Kỵ Sĩ','Knight','KS'],['Nữ Hoàng','Queen','NH'],['Vua','King','V']];
+const MINOR={
+wands:[
+"Khởi đầu sáng tạo, nguồn cảm hứng, đam mê mới|Một tia lửa ý tưởng hoặc cơ hội mới, kèm năng lượng để bắt đầu.|Thiếu động lực, ý tưởng chưa thành hình, bị trì hoãn.",
+"Lập kế hoạch, quyết định, tầm nhìn|Đứng giữa hai hướng đi, bạn đang vạch kế hoạch cho chặng đường xa hơn.|Sợ bước ra khỏi vùng an toàn, kế hoạch thiếu rõ ràng.",
+"Mở rộng, chờ thành quả, tầm nhìn xa|Kế hoạch bắt đầu có kết quả và cơ hội mở rộng hơn.|Cản trở, chậm trễ, kỳ vọng không thành.",
+"Ăn mừng, ổn định, cộng đồng|Một cột mốc đáng mừng, không khí hòa hợp và mái ấm.|Bất ổn trong nhà hoặc nhóm, buổi ăn mừng bị hoãn.",
+"Cạnh tranh, xung đột nhỏ, va chạm ý kiến|Nhiều ý kiến trái chiều. Cạnh tranh có thể thúc đẩy bạn tiến bộ.|Tránh xung đột, mâu thuẫn âm ỉ, hoặc xung đột được hóa giải.",
+"Chiến thắng, được công nhận, tự tin|Thành công được ghi nhận và lòng tự tin tăng lên.|Thiếu sự công nhận, kiêu ngạo, sợ thất bại.",
+"Giữ vững lập trường, phòng thủ, kiên cường|Bạn đang bảo vệ vị trí của mình trước áp lực. Hãy giữ vững.|Kiệt sức, nhượng bộ quá sớm, bị áp đảo.",
+"Tốc độ, tin nhắn, tiến triển nhanh|Mọi việc chuyển động nhanh, tin tức hoặc hành động dồn dập.|Chậm trễ, hiểu lầm, vội vàng.",
+"Kiên trì, bền bỉ, sắp cán đích|Dù mệt và từng bị thử thách, bạn vẫn còn sức đi nốt đoạn cuối.|Kiệt sức, nghi ngờ, bỏ cuộc sát đích.",
+"Gánh nặng, trách nhiệm, làm quá sức|Bạn đang ôm quá nhiều việc. Hãy xem lại điều nào thật sự phải mang.|Buông bớt gánh nặng, ủy thác bớt, hoặc suy sụp vì quá tải.",
+"Tò mò, khám phá, tin tốt về sáng tạo|Năng lượng mới đầy hứng khởi, muốn thử và học điều mới.|Thiếu kiên nhẫn, ý tưởng bồng bột, tin tức đến chậm.",
+"Hăng hái, phiêu lưu, bốc đồng|Hành động nhanh, nhiều nhiệt huyết, dám lao vào.|Nóng vội, thiếu kế hoạch, mất kiên nhẫn.",
+"Tự tin, ấm áp, quyến rũ, độc lập|Dẫn dắt bằng sức hút và sự nhiệt tình, tự tin với bản thân.|Ghen tị, thiếu tự tin, nóng tính.",
+"Tầm nhìn, lãnh đạo, truyền cảm hứng|Người dẫn dắt có tầm nhìn, biết biến ý tưởng thành hiện thực.|Độc đoán, kỳ vọng phi thực tế, thiếu kiên nhẫn."],
+cups:[
+"Cảm xúc mới, tình yêu, trực giác|Một dòng cảm xúc mới chảy vào: tình cảm, lòng biết ơn, sự cởi mở.|Cảm xúc bị nén, tình cảm chưa được đáp lại, cảm giác trống rỗng.",
+"Kết nối, hòa hợp, cân bằng đôi bên|Sự đồng điệu và mối quan hệ dựa trên tôn trọng lẫn nhau.|Mất cân bằng, hiểu lầm, rạn nứt.",
+"Tình bạn, ăn mừng, cộng đồng|Niềm vui bên bạn bè hoặc người thân, cùng sự hỗ trợ từ cộng đồng.|Tin đồn, bị loại ra ngoài, hưởng thụ quá đà.",
+"Chán chường, suy ngẫm, bỏ lỡ cơ hội|Bạn mải suy nghĩ nên chưa thấy điều đang được đưa tới.|Thoát khỏi trì trệ, nhận ra cơ hội, mở lòng lại.",
+"Mất mát, nuối tiếc, nhìn lại phía sau|Bạn đang chú ý vào điều đã mất, trong khi vẫn còn những chiếc cốc đứng vững sau lưng.|Chấp nhận, bước tiếp, tha thứ.",
+"Hoài niệm, tuổi thơ, sự ngây thơ|Ký ức đẹp, người quen cũ, lòng tốt giản dị.|Mắc kẹt trong quá khứ, thực tế phũ phàng, ảo tưởng về ngày xưa.",
+"Nhiều lựa chọn, ảo tưởng, mơ mộng|Quá nhiều khả năng khiến bạn rối. Hãy phân biệt mơ ước với kế hoạch thực.|Nhìn rõ hơn, đưa ra lựa chọn, hoặc rối trí kéo dài.",
+"Rời đi, tìm ý nghĩa, buông bỏ|Bạn rời khỏi điều không còn thỏa mãn để tìm điều sâu sắc hơn.|Do dự ở lại, sợ bỏ đi, hoặc bỏ chạy mà không giải quyết gì.",
+"Mãn nguyện, ước nguyện thành, hài lòng|Điều bạn mong muốn được thực hiện. Hãy tận hưởng thành quả.|Hài lòng hời hợt, chạy theo vật chất, ước muốn chưa đủ đầy.",
+"Hạnh phúc gia đình, trọn vẹn cảm xúc|Sự viên mãn trong các mối quan hệ và mái ấm hài hòa.|Gia đình bất hòa, kỳ vọng không khớp thực tế.",
+"Tin vui, cảm xúc nhạy cảm, sáng tạo|Một thông điệp tử tế hoặc cảm hứng nghệ thuật. Hãy mở lòng với trực giác.|Nhạy cảm quá mức, chưa trưởng thành về cảm xúc, tin chưa tới.",
+"Lãng mạn, lời mời, theo đuổi cảm xúc|Một đề nghị hoặc cử chỉ tình cảm, sống theo trái tim.|Mơ mộng, hứa hẹn suông, thất thường.",
+"Thấu cảm, nuôi dưỡng, trực giác|Người biết lắng nghe và chăm sóc, với trái tim rộng mở.|Phụ thuộc cảm xúc, bị cảm xúc lấn át, hy sinh quá mức.",
+"Điềm tĩnh, trưởng thành cảm xúc, bao dung|Biết kiểm soát cảm xúc và dẫn dắt bằng sự thấu hiểu.|Thao túng cảm xúc, kìm nén, thất thường."],
+swords:[
+"Sự thật, rõ ràng, đột phá tư duy|Ý tưởng sắc bén, thấy rõ vấn đề, quyết định dứt khoát.|Rối trí, lời nói gay gắt, thiếu rõ ràng.",
+"Bế tắc, do dự, né tránh lựa chọn|Bạn đang che mắt trước một quyết định khó. Cần thêm thông tin hoặc dũng khí.|Hết do dự, thông tin lộ ra, hoặc càng thêm rối.",
+"Đau lòng, tổn thương, nỗi buồn|Nỗi đau có thật và cần được thừa nhận. Chữa lành bắt đầu từ việc chấp nhận.|Hồi phục, tha thứ, nhưng cũng có thể là đè nén nỗi đau.",
+"Nghỉ ngơi, hồi phục, tĩnh lặng|Một quãng nghỉ cần thiết để lấy lại sức.|Kiệt sức, nghỉ quá lâu, hoặc quay lại hoạt động.",
+"Xung đột, thắng thua, ích kỷ|Chiến thắng có thể phải trả giá. Hãy xem xét liệu có đáng không.|Hòa giải, hối hận, rút lui khỏi cuộc cãi vã.",
+"Chuyển tiếp, rời xa rắc rối, bình yên dần|Bạn đang rời vùng sóng gió đến nơi yên ổn hơn, dù còn mang theo hành lý cũ.|Chưa buông được quá khứ, giai đoạn chuyển tiếp bị kẹt.",
+"Chiến lược, lén lút, né tránh|Hãy cẩn thận với sự không trung thực, hoặc bạn đang chọn cách hành động kín đáo.|Thú nhận, bị lộ, lương tâm cắn rứt.",
+"Bị mắc kẹt, tự giới hạn, sợ hãi|Cảm giác bị trói buộc phần lớn đến từ suy nghĩ của mình. Lối thoát có thể gần hơn bạn nghĩ.|Tự giải thoát, nhìn ra lối ra, lấy lại quyền chủ động.",
+"Lo âu, mất ngủ, tự dằn vặt|Nỗi lo ban đêm phóng đại vấn đề. Hãy nói chuyện với ai đó.|Nỗi lo giảm bớt, tìm được trợ giúp, hoặc nỗi sợ ẩn sâu hơn.",
+"Kết thúc đau đớn, chạm đáy, giải thoát|Giai đoạn tệ nhất đã đi qua và từ đây chỉ có thể đi lên.|Hồi phục chậm, níu giữ đau khổ, né tránh sự kết thúc.",
+"Tò mò trí tuệ, cảnh giác, học hỏi|Muốn tìm hiểu, đặt câu hỏi và nói thẳng.|Nói quá nhiều, chỉ trích, tin đồn.",
+"Nhanh trí, quyết liệt, thẳng thắn|Hành động mạnh mẽ vì mục tiêu, tư duy nhanh.|Vội vàng, lời nói sắc làm tổn thương, thiếu suy xét.",
+"Sáng suốt, độc lập, trung thực|Nhìn thấu vấn đề, giao tiếp rõ ràng và giữ ranh giới.|Lạnh lùng, cay nghiệt, khép kín.",
+"Lý trí, công bằng, quyền uy trí tuệ|Quyết định dựa trên logic và đạo đức.|Thiếu cảm thông, lạm dụng quyền lực, thao túng bằng lời nói."],
+pents:[
+"Cơ hội vật chất, nền tảng mới, thịnh vượng|Một cơ hội cụ thể về tiền bạc, công việc hoặc sức khỏe.|Cơ hội bị bỏ lỡ, kế hoạch tài chính thiếu nền tảng.",
+"Cân bằng, linh hoạt, xoay xở|Bạn đang xoay xở nhiều việc cùng lúc. Sắp xếp ưu tiên là chìa khóa.|Quá tải, mất cân bằng, quản lý kém.",
+"Hợp tác, tay nghề, làm việc nhóm|Chất lượng đến từ sự phối hợp và kỹ năng.|Thiếu hợp tác, làm qua loa, bị xem nhẹ.",
+"Giữ gìn, an toàn, kiểm soát|Bảo vệ tài nguyên của mình, nhưng cẩn thận kẻo thành bám chặt.|Tiêu xài buông thả, hoặc ngược lại là bủn xỉn vì sợ mất.",
+"Khó khăn, thiếu thốn, cô lập|Một giai đoạn thiếu thốn. Sự giúp đỡ có thể ở ngay gần nếu bạn dám tìm.|Hồi phục, nhận được trợ giúp, vượt qua khó khăn.",
+"Cho và nhận, hào phóng, công bằng|Dòng chảy cho đi và nhận lại. Hãy để ý sự cân bằng trong trao đổi.|Nợ nần, quan hệ cho nhận mất cân bằng, điều kiện kèm theo.",
+"Kiên nhẫn, đánh giá, đầu tư dài hạn|Đã gieo hạt, giờ là lúc chờ và xem xét kết quả.|Thiếu kiên nhẫn, công sức không đạt kỳ vọng, đánh giá lại hướng đi.",
+"Chăm chỉ, rèn luyện, tinh thông|Dành thời gian luyện tay nghề, tập trung cải thiện từng chút.|Cầu toàn, công việc nhàm chán, thiếu tâm huyết.",
+"Độc lập, thành quả, tự chủ|Hưởng thành quả từ sự nỗ lực của bản thân.|Phụ thuộc, khoe khoang, kiệt quệ vì làm việc.",
+"Di sản, gia đình, bền vững lâu dài|Sự ổn định lâu dài, truyền thống và tài sản chung.|Xung đột gia sản, bất ổn tài chính, thiếu nền tảng.",
+"Học hỏi, mục tiêu thực tế, bắt đầu cụ thể|Người học chăm chỉ với kế hoạch nhỏ nhưng thực tế.|Thiếu tập trung, lười biếng, mục tiêu chưa rõ.",
+"Chăm chỉ, đáng tin cậy, kiên trì|Tiến từng bước chắc chắn. Đáng tin nhưng chậm.|Trì trệ, cứng nhắc, nhàm chán.",
+"Thực tế, nuôi dưỡng, thịnh vượng|Quản lý tài nguyên khéo léo và chăm sóc chu đáo.|Quá lo về vật chất, bỏ bê bản thân, ghen tị.",
+"Thành đạt, ổn định, hào phóng|Xây dựng cơ nghiệp vững chắc và lãnh đạo thực tế.|Tham lam, cố chấp, bám víu vào tiền bạc."]
+};
+
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'d').toLowerCase();
+const CARDS=[];
+MAJOR.forEach((s,i)=>{const [vi,en,kw,up,rev]=s.split('|');CARDS.push({id:'m'+i,suit:'major',vi,en,kw:kw.split(', '),up,rev,top:ROMAN[i],tag:'Ẩn Chính • '+ROMAN[i],img:'cards/major-'+String(i).padStart(2,'0')+'.webp',desc:DESC[CARDS.length]})});
+['wands','cups','swords','pents'].forEach(k=>{
+  MINOR[k].forEach((s,i)=>{
+    const [kw,up,rev]=s.split('|'); const r=RANKS[i]; const S=SUITS[k];
+    CARDS.push({id:k+i,suit:k,vi:r[0]+' '+S.label,en:r[1]+' of '+S.en,kw:kw.split(', '),up,rev,top:r[2],tag:'Bộ '+S.label,img:'cards/'+(k==='pents'?'pentacles':k)+'-'+String(i+1).padStart(2,'0')+'.webp',desc:DESC[CARDS.length]});
+  });
+});
+CARDS.forEach(c=>{c.search=norm(c.vi+' '+c.en+' '+c.kw.join(' ')+' '+SUITS[c.suit].label+' '+SUITS[c.suit].en)});
+const byId=Object.fromEntries(CARDS.map(c=>[c.id,c]));
+
+const SYM={
+  major:'<circle cx="24" cy="24" r="7"/><path d="M24 4v8M24 36v8M4 24h8M36 24h8M10 10l5 5M33 33l5 5M38 10l-5 5M15 33l-5 5"/>',
+  wands:'<path d="M12 41L33 10" stroke-width="3.2"/><path d="M33 9c5 0 8 3 8 7-5 0-8-3-8-7zM26 19c-4-1-7 1-8 5 4 1 7-1 8-5z" fill="currentColor"/>',
+  cups:'<path d="M12 11h24c0 10-4 17-12 17S12 21 12 11z"/><path d="M24 28v9M16 39h16"/>',
+  swords:'<path d="M24 4l4 6v20h-8V10z"/><path d="M14 30h20M24 30v13"/>',
+  pents:'<circle cx="24" cy="24" r="18"/><path d="M24 11l7 22-18-13.500h22L17 33z" stroke-width="2.2"/>'
+};
+const symSvg=k=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SYM[k]}</svg>`;
+const backSvg='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M24 4v8M24 36v8M4 24h8M36 24h8M10 10l5 5M33 33l5 5M38 10l-5 5M15 33l-5 5"/></svg>';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+function face(c,rev,extra){
+  return `<div class="tcard s-${c.suit}${rev?' rev':''}${extra?' '+extra:''}"><img src="${c.img}" alt="${esc(c.en)}${rev?' (ngược)':''}" loading="lazy" decoding="async"></div>`;
+}
+function rand(){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ---------- Tra cứu ---------- */
+let filter='all',query='',curList=CARDS;
+const FILTERS=[['all','Tất cả'],['major','Ẩn Chính'],['wands','Gậy'],['cups','Cốc'],['swords','Kiếm'],['pents','Tiền']];
+function renderFilters(){
+  $('#filters').innerHTML=FILTERS.map(([k,l])=>{
+    const n=k==='all'?CARDS.length:CARDS.filter(c=>c.suit===k).length;
+    return `<button type="button" class="chip${k!=='all'?' s-'+k:''}" data-f="${k}" aria-pressed="${k===filter}">${k!=='all'?'<span class="dot"></span>':''}${l} <span style="opacity:.7">${n}</span></button>`;
+  }).join('');
+}
+function renderGrid(){
+  const nq=norm(query.trim());
+  curList=CARDS.filter(c=>(filter==='all'||c.suit===filter)&&(!nq||c.search.includes(nq)));
+  $('#grid').innerHTML=curList.map(c=>`<button type="button" class="gcard" data-id="${c.id}" aria-label="${esc(c.vi)}, ${esc(c.en)}">${face(c)}<span class="cap"><b>${esc(c.en)}</b><br>${esc(c.vi)}</span></button>`).join('');
+  $('#empty').hidden=curList.length>0;
+  $('#count').textContent=`Hiển thị ${curList.length} trên ${CARDS.length} lá`;
+}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;renderFilters();renderGrid()});
+$('#q').addEventListener('input',e=>{query=e.target.value;renderGrid()});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;openCard(b.dataset.id,curList)});
+
+/* ---------- Chi tiết lá bài ---------- */
+let dList=[],dIdx=0,lastFocus=null;
+function openCard(id,list){
+  dList=(list&&list.some(c=>c.id===id))?list:[byId[id]];
+  dIdx=dList.findIndex(c=>c.id===id);
+  if(!$('#ov').hidden===false){lastFocus=document.activeElement}
+  fillCard();
+  $('#ov').hidden=false;
+  $('#dClose').focus();
+}
+function fillCard(){
+  const c=dList[dIdx],S=SUITS[c.suit];
+  $('#dCard').innerHTML=face(c);
+  $('#dName').textContent=c.en;
+  $('#dEn').textContent=c.vi;
+  $('#dDesc').textContent=c.desc;
+  $('#dMeta').innerHTML=`<span><b>${c.suit==='major'?'Nhóm':'Bộ'}:</b> ${esc(S.label)}</span>`+(c.suit==='major'?`<span><b>Số:</b> ${esc(c.top)}</span>`:`<span><b>Nguyên tố:</b> ${esc(S.el)}</span>`);
+  $('#dKw').innerHTML=c.kw.map(k=>`<span class="kw s-${c.suit}">${esc(k)}</span>`).join('');
+  $('#dUp').textContent=c.up;
+  $('#dRev').textContent=c.rev;
+  $('#dPrev').disabled=dList.length<2;
+  $('#dNext').disabled=dList.length<2;
+  $('#dlg').scrollTop=0;
+}
+function step(d){if(dList.length<2)return;dIdx=(dIdx+d+dList.length)%dList.length;fillCard()}
+function closeCard(){$('#ov').hidden=true;if(lastFocus&&document.contains(lastFocus))lastFocus.focus();lastFocus=null}
+$('#dClose').addEventListener('click',closeCard);
+$('#dPrev').addEventListener('click',()=>step(-1));
+$('#dNext').addEventListener('click',()=>step(1));
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeCard()});
+document.addEventListener('keydown',e=>{
+  if($('#ov').hidden)return;
+  if(e.key==='Escape'){closeCard();return}
+  if(e.key==='ArrowLeft'){step(-1);return}
+  if(e.key==='ArrowRight'){step(1);return}
+  if(e.key==='Tab'){
+    const f=$$('button:not([disabled])',$('#dlg'));if(!f.length)return;
+    const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  }
+});
+/* mở từ nơi khác: ghi nhớ nơi đã bấm */
+document.addEventListener('click',e=>{if(e.target.closest('[data-id],[data-open]'))lastFocus=e.target.closest('button')},true);
+
+/* ---------- Cách trải bài ---------- */
+const SPREADS=[
+ {id:'mot',name:'Một lá bài',sub:'Thông điệp trong ngày',level:'Dễ',
+  use:'Dùng khi cần một gợi ý nhanh cho ngày hôm nay hoặc một câu hỏi đơn giản. Đây là cách tốt nhất để làm quen với từng lá bài: mỗi sáng rút một lá và ghi lại cảm nhận.',
+  pos:[{l:'Thông điệp',d:'Điều đáng chú ý nhất lúc này, hoặc năng lượng bạn nên mang theo.',x:0,y:0}]},
+ {id:'ba-thoi-gian',name:'Ba lá: Quá khứ, Hiện tại, Tương lai',sub:'Nhìn một tình huống theo dòng thời gian',level:'Dễ',
+  use:'Dùng để xem một tình huống đã đến đây bằng cách nào và đang hướng về đâu. Lá cuối chỉ là xu hướng nếu mọi thứ giữ nguyên, bạn vẫn có thể thay đổi.',
+  pos:[{l:'Quá khứ',d:'Những điều đã góp phần tạo nên tình huống hiện tại.',x:0,y:0},{l:'Hiện tại',d:'Trạng thái và năng lượng đang diễn ra.',x:1,y:0},{l:'Tương lai gần',d:'Xu hướng có thể xảy ra, không phải kết quả cố định.',x:2,y:0}]},
+ {id:'ba-hanh-dong',name:'Ba lá: Tình huống, Thách thức, Lời khuyên',sub:'Tìm hướng hành động cho một vấn đề',level:'Dễ',
+  use:'Dùng khi bạn đang vướng một việc cụ thể và muốn biết nên làm gì. Lá thứ ba cho hướng hành động thay vì dự đoán.',
+  pos:[{l:'Tình huống',d:'Bức tranh thật của việc bạn đang hỏi.',x:0,y:0},{l:'Thách thức',d:'Điều đang cản trở hoặc cần được xử lý.',x:1,y:0},{l:'Lời khuyên',d:'Cách tiếp cận hoặc thái độ nên chọn.',x:2,y:0}]},
+ {id:'quan-he',name:'Mối quan hệ (5 lá)',sub:'Hai người và điều nằm giữa họ',level:'Trung bình',
+  use:'Dùng cho tình yêu, bạn bè, đồng nghiệp hay gia đình. Hãy tránh hỏi người kia nghĩ gì, mà hỏi về điều bạn có thể hiểu và làm trong mối quan hệ.',
+  pos:[{l:'Bạn',d:'Vị trí, cảm xúc và nhu cầu của bạn trong mối quan hệ.',x:0,y:0},{l:'Người kia',d:'Cách người kia xuất hiện trong mối quan hệ, nhìn từ góc độ của bạn.',x:2,y:0},{l:'Mối quan hệ',d:'Trạng thái chung hiện nay giữa hai người.',x:1,y:1},{l:'Thách thức',d:'Điểm cần chú ý hoặc cải thiện.',x:0,y:2},{l:'Hướng phát triển',d:'Điều có thể nảy nở nếu hai bên cùng nỗ lực.',x:2,y:2}]},
+ {id:'lua-chon',name:'Chọn giữa hai hướng (5 lá)',sub:'So sánh con đường A và con đường B',level:'Trung bình',
+  use:'Dùng khi bạn đứng trước hai lựa chọn rõ ràng. Mỗi con đường có một lá cho diễn biến và một lá cho kết quả. Đừng xem một bên là đúng tuyệt đối, hãy so với giá trị của bạn.',
+  pos:[{l:'Tình huống hiện tại',d:'Bạn đang đứng ở đâu khi phải chọn.',x:1,y:0},{l:'Con đường A',d:'Điều sẽ diễn ra nếu chọn hướng A.',x:0,y:1},{l:'Kết quả A',d:'Nơi hướng A có thể dẫn tới.',x:0,y:2},{l:'Con đường B',d:'Điều sẽ diễn ra nếu chọn hướng B.',x:2,y:1},{l:'Kết quả B',d:'Nơi hướng B có thể dẫn tới.',x:2,y:2}]},
+ {id:'mong-ngua',name:'Móng ngựa (7 lá)',sub:'Cái nhìn toàn cảnh về một vấn đề',level:'Trung bình',
+  use:'Dùng khi muốn một bức tranh đầy đủ hơn ba lá nhưng đơn giản hơn Chữ Thập Celtic. Các lá xếp theo hình chữ U, đọc từ trái sang phải.',
+  pos:[{l:'Quá khứ',d:'Nền tảng đã dẫn đến hiện tại.',x:0,y:0},{l:'Hiện tại',d:'Tình hình đang diễn ra.',x:0.3,y:1.1},{l:'Ảnh hưởng ẩn',d:'Điều chưa được nói ra hoặc chưa nhìn thấy.',x:1.2,y:2},{l:'Bạn',d:'Thái độ và vai trò của bạn trong việc này.',x:2.2,y:2.4},{l:'Môi trường xung quanh',d:'Người và hoàn cảnh bên ngoài ảnh hưởng đến bạn.',x:3.2,y:2},{l:'Trở ngại',d:'Điều cần vượt qua hoặc cân nhắc.',x:4.1,y:1.1},{l:'Kết quả',d:'Hướng có khả năng xảy ra nếu giữ nguyên.',x:4.4,y:0}]},
+ {id:'celtic',name:'Chữ Thập Celtic (10 lá)',sub:'Kiểu trải kinh điển, đọc kỹ từng tầng',level:'Nâng cao',
+  use:'Dùng cho những câu hỏi lớn, cần nhìn nhiều tầng: nội tâm, ngoại cảnh, quá khứ và hướng đi. Lá số 2 đặt nằm ngang, vắt ngang lá số 1. Hãy đọc theo thứ tự số.',
+  pos:[{l:'Hiện tại',d:'Cốt lõi của tình huống đang diễn ra.',x:1,y:1.5},{l:'Thách thức',d:'Điều đang vắt ngang, cản trở hoặc bổ sung cho lá số 1.',x:1,y:1.5,cross:true},{l:'Nền tảng',d:'Gốc rễ, điều nằm bên dưới tình huống.',x:1,y:2.5},{l:'Quá khứ gần',d:'Điều vừa đi qua hoặc đang rời đi.',x:0,y:1.5},{l:'Mục tiêu, ý thức',d:'Điều bạn đang hướng tới hoặc nhận thức được.',x:1,y:0.5},{l:'Tương lai gần',d:'Điều sắp bước vào.',x:2,y:1.5},{l:'Bản thân',d:'Thái độ, vị thế của bạn.',x:3.4,y:3},{l:'Môi trường',d:'Người và hoàn cảnh xung quanh.',x:3.4,y:2},{l:'Hy vọng và nỗi sợ',d:'Điều bạn mong và lo, hai điều này thường nằm cùng một chỗ.',x:3.4,y:1},{l:'Kết quả',d:'Hướng có khả năng xảy ra nếu giữ nguyên.',x:3.4,y:0}]}
+];
+let sp=SPREADS[1],drawn=null;
+function renderSpChips(){
+  $('#spChips').innerHTML=SPREADS.map(s=>`<button type="button" class="chip" data-sp="${s.id}" aria-pressed="${s.id===sp.id}">${esc(s.name)}</button>`).join('');
+}
+function renderSpread(){
+  $('#spName').textContent=sp.name;
+  $('#spMeta').innerHTML=`<span>${sp.pos.length} lá</span><span>Mức độ: ${esc(sp.level)}</span><span>${esc(sp.sub)}</span>`;
+  $('#spUse').textContent=sp.use;
+  $('#resetBtn').hidden=!drawn;
+  $('#drawBtn').textContent=drawn?'Rút lại':'Xáo và rút bài';
+  const mx=Math.max(...sp.pos.map(p=>p.x)),my=Math.max(...sp.pos.map(p=>p.y));
+  const slots=sp.pos.map((p,i)=>{
+    const d=drawn&&drawn[i];
+    const inner=d?face(d.card,d.rev,'fresh'):`<div class="tback">${backSvg}</div>`;
+    return `<button type="button" class="slot${p.cross?' cross':''}${d?' on':''}" style="--x:${p.x};--y:${p.y};--i:${i}" ${d?`data-open="${d.card.id}"`:'tabindex="-1" aria-disabled="true"'} aria-label="Vị trí ${i+1}: ${esc(p.l)}${d?', '+esc(d.card.en)+(d.rev?', ngược':', xuôi'):''}"><span class="badge">${i+1}</span>${inner}</button>`;
+  }).join('');
+  $('#diagramHost').innerHTML=`<div class="diagram" id="diagram" style="--mx:${mx};--my:${my}">${slots}</div>`;
+  $('#plist').innerHTML=sp.pos.map((p,i)=>{
+    const d=drawn&&drawn[i];
+    const res=d?`<div class="res s-${d.card.suit}"><div class="nm"><span>${esc(d.card.en)}</span><span class="tag">${d.rev?'Ngược':'Xuôi'}</span></div><p>${esc(d.rev?d.card.rev:d.card.up)}</p><button type="button" class="linkb" data-open="${d.card.id}">Xem chi tiết lá bài</button></div>`:'';
+    return `<li class="pitem"><span class="n">${i+1}</span><div><h3>${esc(p.l)}</h3><div class="d">${esc(p.d)}</div>${res}</div></li>`;
+  }).join('');
+  layoutSpread();
+}
+function layoutSpread(){
+  const dg=$('#diagram'),host=$('#diagramHost');
+  if(!dg||!host||$('#v-trai-bai').hidden)return;
+  const mx=parseFloat(dg.style.getPropertyValue('--mx')),W=host.clientWidth||320;
+  const cap=sp.pos.length<=3?104:88;
+  const u=Math.max(40,Math.min(cap,Math.floor((W-6)/(mx*1.4+1))));
+  dg.style.setProperty('--u',u+'px');
+  dg.classList.toggle('compact',u<76);
+}
+$('#spChips').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;sp=SPREADS.find(s=>s.id===b.dataset.sp);drawn=null;renderSpChips();renderSpread()});
+$('#drawBtn').addEventListener('click',()=>{
+  const deck=shuffle(CARDS.slice()),allow=$('#allowRev').checked;
+  drawn=sp.pos.map((p,i)=>({card:deck[i],rev:allow&&rand()<0.5}));
+  renderSpread();
+});
+$('#resetBtn').addEventListener('click',()=>{drawn=null;renderSpread()});
+function openFromSpread(e){
+  const b=e.target.closest('[data-open]');if(!b)return;
+  const id=b.dataset.open;
+  const list=drawn?drawn.map(d=>d.card):[byId[id]];
+  openCard(id,list);
+}
+$('#diagramHost').addEventListener('click',openFromSpread);
+$('#plist').addEventListener('click',openFromSpread);
+if('ResizeObserver' in window){new ResizeObserver(()=>layoutSpread()).observe($('#diagramHost'))}
+else{window.addEventListener('resize',layoutSpread)}
+
+/* ---------- Ôn luyện ---------- */
+let qMode='major',Q=null;
+function startQuiz(){
+  const pool=qMode==='major'?CARDS.filter(c=>c.suit==='major'):CARDS;
+  const picks=shuffle(pool.slice()).slice(0,10);
+  Q={items:picks.map(a=>{
+    const same=CARDS.filter(c=>c.suit===a.suit&&c.id!==a.id);
+    const opts=shuffle([a,...shuffle(same.slice()).slice(0,3)]);
+    return {a,opts};
+  }),i:0,score:0,answered:false,wrong:[]};
+  renderQuiz();
+}
+function renderQuiz(){
+  const el=$('#quiz');
+  if(!Q){el.innerHTML=`<div class="qbox"><p>Sẵn sàng chưa? Bạn sẽ thấy 4 từ khóa đầu tiên của một lá bài và chọn tên lá đúng.</p><p style="margin-top:14px"><button class="btn" type="button" id="qStart">Bắt đầu 10 câu</button></p></div>`;return}
+  if(Q.i>=Q.items.length){
+    el.innerHTML=`<div class="qbox"><div class="qprog"><span>Hoàn thành</span></div><div class="score">${Q.score}/${Q.items.length}</div><p style="margin-top:8px">${Q.wrong.length?'Những lá cần ôn lại:':'Bạn đã trả lời đúng tất cả.'}</p>${Q.wrong.length?`<div class="wrong">${Q.wrong.map(c=>`<button type="button" class="chip s-${c.suit}" data-open="${c.id}"><span class="dot"></span>${esc(c.en)}</button>`).join('')}</div>`:''}<p style="margin-top:18px"><button class="btn" type="button" id="qStart">Làm lượt mới</button></p></div>`;return;
+  }
+  const it=Q.items[Q.i],a=it.a;
+  const hint=a.suit==='major'?'':` <span class="tag">${esc(SUITS[a.suit].label)}</span>`;
+  el.innerHTML=`<div class="qbox"><div class="qprog"><span>Câu ${Q.i+1}/${Q.items.length}</span><span>Đúng: ${Q.score}</span></div><p>Lá bài nào có các từ khóa sau?${hint}</p><div class="kws">${a.kw.slice(0,4).map(k=>`<span class="kw s-${a.suit}">${esc(k)}</span>`).join('')}</div><div class="qopts">${it.opts.map(o=>`<button type="button" class="qopt" data-ans="${o.id}"><span>${esc(o.en)}</span><small>${esc(o.vi)}</small></button>`).join('')}</div><div class="qfb" id="qfb" aria-live="polite"></div></div>`;
+}
+$('#quiz').addEventListener('click',e=>{
+  if(e.target.closest('#qStart')){startQuiz();return}
+  const o=e.target.closest('[data-ans]');
+  if(o&&Q&&!Q.answered){
+    Q.answered=true;
+    const it=Q.items[Q.i],ok=o.dataset.ans===it.a.id;
+    if(ok)Q.score++;else Q.wrong.push(it.a);
+    $$('.qopt').forEach(b=>{b.disabled=true;if(b.dataset.ans===it.a.id)b.classList.add('ok');else if(b===o)b.classList.add('bad')});
+    const last=Q.i===Q.items.length-1;
+    $('#qfb').innerHTML=`<p><b>${ok?'Đúng rồi.':'Chưa đúng. Đáp án là '+esc(it.a.en)+'.'}</b> ${esc(it.a.up)}</p><p style="margin-top:12px"><button type="button" class="btn" id="qNext">${last?'Xem kết quả':'Câu tiếp'}</button></p>`;
+    $('#qNext').focus();
+    return;
+  }
+  if(e.target.closest('#qNext')){Q.i++;Q.answered=false;renderQuiz();return}
+  const op=e.target.closest('[data-open]');
+  if(op)openCard(op.dataset.open,[byId[op.dataset.open]]);
+});
+$('#quizModes').addEventListener('click',e=>{
+  const b=e.target.closest('[data-qm]');if(!b)return;
+  qMode=b.dataset.qm;
+  $$('#quizModes .chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  Q=null;renderQuiz();
+});
+
+/* ---------- Kiến thức nền ---------- */
+$('#suits4').innerHTML=['wands','cups','swords','pents'].map(k=>{
+  const S=SUITS[k];
+  return `<div class="suitbox s-${k}"><div class="sy">${symSvg(k)}</div><h3>${esc(S.label)}</h3><div class="el">${esc(S.en)} • ${esc(S.el)}</div><p>${esc(S.theme)}</p></div>`;
+}).join('');
+
+/* ---------- Điều hướng ---------- */
+const VIEWS=['tra-cuu','trai-bai','on-luyen','kien-thuc'];
+function route(){
+  let h=location.hash.slice(1);if(!VIEWS.includes(h))h='tra-cuu';
+  VIEWS.forEach(v=>{$('#v-'+v).hidden=v!==h;const a=$('[data-nav="'+v+'"]');if(v===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(h==='trai-bai')layoutSpread();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+renderFilters();renderGrid();renderSpChips();renderSpread();renderQuiz();route();
+</script>
+</body>
+</html>
