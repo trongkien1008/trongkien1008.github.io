@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sổ Tay Lá Trà</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bitter:wght@600;700&display=swap">
+<style>
+/* Layout: sticky tab bar over four views. Symbols are tiles with a glyph; the cup is drawn top-down in three rings with the handle on the right. */
+:root{
+  --bg:#e8eee9; --surface:#f5f8f4; --ink:#16231d; --muted:#53635a; --line:#c7d3ca;
+  --accent:#8f5314; --accent-ink:#ffffff;
+  --good:#2c7a4b; --mid:#946510; --warn:#b3402e;
+  --z1:#f6f1e5; --z2:#ece5d3; --z3:#e0d7c0; --cup-line:#a99f86; --tea:#6b3d17;
+  --f-display:'Bitter',Georgia,'Times New Roman',serif;
+  --f-body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --f-emoji:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1a15; --surface:#16241d; --ink:#e6efe9; --muted:#9db0a5; --line:#28392f;
+    --accent:#e2a65b; --accent-ink:#1a1006;
+    --good:#6fcf97; --mid:#e0b44f; --warn:#f08a78;
+    --z1:#25382e; --z2:#1d2e26; --z3:#16241d; --cup-line:#4a6355; --tea:#c58d4d;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1a15; --surface:#16241d; --ink:#e6efe9; --muted:#9db0a5; --line:#28392f;
+  --accent:#e2a65b; --accent-ink:#1a1006;
+  --good:#6fcf97; --mid:#e0b44f; --warn:#f08a78;
+  --z1:#25382e; --z2:#1d2e26; --z3:#16241d; --cup-line:#4a6355; --tea:#c58d4d;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+img{max-width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.2;margin:0;text-wrap:balance}
+p{margin:0}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.emo{font-family:var(--f-emoji);font-style:normal;line-height:1}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-block:14px 6px}
+.brand h1{font-size:1.9rem}
+.brand p{color:var(--muted);font-size:.9rem}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem;padding:10px 12px;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+main{padding-block:24px 56px}
+.lead{color:var(--muted);max-width:64ch;margin-top:6px}
+.section-h{font-size:1.55rem;margin-bottom:6px}
+.note{margin-top:18px;font-size:.85rem;color:var(--muted);max-width:68ch}
+
+/* tone */
+.t-tt{--tc:var(--good)} .t-tl{--tc:var(--mid)} .t-cb{--tc:var(--warn)}
+.tone{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:var(--tc);border:1px solid var(--tc);border-radius:999px;padding:1px 10px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--tc,var(--muted));display:inline-block;flex:none}
+
+/* controls */
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 14px;border-radius:999px;font-size:.875rem;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip:hover{border-color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:10px 20px;border-radius:8px;font-weight:600;font-size:.95rem;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--muted)}
+.search{width:100%;max-width:420px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem}
+.lbl{display:block;font-size:.8rem;color:var(--muted);margin-bottom:4px;letter-spacing:.04em;text-transform:uppercase}
+
+/* dictionary */
+.tools{display:flex;flex-direction:column;gap:14px;margin:20px 0 22px}
+.count{color:var(--muted);font-size:.875rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px}
+.sym{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 10px 12px;color:inherit;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;transition:border-color .15s ease,transform .15s ease}
+.sym:hover{border-color:var(--tc);transform:translateY(-2px)}
+.sym .g{font-size:2.6rem;height:3.2rem;display:flex;align-items:center;justify-content:center}
+.sym .g.txt{font-family:var(--f-display);font-size:2.1rem;color:var(--accent)}
+.sym .n{font-weight:600;font-size:.95rem;line-height:1.3}
+.sym .e{font-size:.78rem;color:var(--muted);line-height:1.3}
+.sym .bar{width:28px;height:3px;border-radius:2px;background:var(--tc);margin-top:2px}
+.empty{padding:36px 0;color:var(--muted)}
+
+/* detail */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(6,12,9,.62);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.dlg{position:relative;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:100%;max-width:560px;max-height:100%;overflow:auto;padding:26px 24px 20px}
+.xbtn{position:absolute;top:10px;right:10px}
+.dglyph{font-size:4rem;height:5rem;display:flex;align-items:center}
+.dglyph.txt{font-family:var(--f-display);font-size:3.2rem;color:var(--accent)}
+.dlg h2{font-size:2rem}
+.dlg .en{color:var(--muted);font-size:.95rem}
+.dmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.kws{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.kw{border:1px solid var(--line);padding:2px 10px;border-radius:999px;font-size:.82rem}
+.mean{margin-top:18px}
+.mean h3{font-size:1.15rem;margin-bottom:2px}
+.tip{margin-top:16px;padding:10px 12px;border-left:3px solid var(--tc,var(--accent));background:var(--bg);border-radius:0 6px 6px 0;font-size:.9rem}
+.dnav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+
+/* cup */
+.cupwrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start;margin-top:20px}
+.cupsvg{width:100%;height:auto;display:block}
+.zone{cursor:pointer;transition:filter .15s ease}
+.zone:hover,.zone:focus-visible{filter:brightness(.93)}
+.zone[aria-pressed="true"] .zshape{stroke:var(--accent);stroke-width:3}
+.zshape{stroke:var(--cup-line);stroke-width:1.5}
+.zlbl{font-family:var(--f-body);font-size:11px;fill:var(--muted);pointer-events:none}
+.cuptxt{font-family:var(--f-body);font-size:12px;fill:var(--ink);pointer-events:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.panel h3{font-size:1.35rem}
+.panel .when{color:var(--accent);font-weight:600;font-size:.9rem;margin-top:4px}
+.panel p.d{margin-top:8px;max-width:58ch}
+.zbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.blocks{display:grid;gap:34px;margin-top:34px}
+.steps{margin:10px 0 0;padding-left:1.2em;display:grid;gap:9px;max-width:66ch}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:12px}
+.box{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--surface);font-size:.93rem}
+.box h3{font-size:1.1rem;margin-bottom:6px}
+.box ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
+
+/* practice cup */
+.pr-act{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin:18px 0}
+.sel{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:.92rem}
+.pr-body{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start}
+.pr-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.pr-item{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.pr-item .n{width:26px;height:26px;border-radius:13px;background:var(--accent);color:var(--accent-ink);font-size:.8rem;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.pr-item h3{font-size:1.1rem;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pr-item .where{color:var(--muted);font-size:.85rem}
+.pr-item p{font-size:.93rem;margin-top:3px}
+.linkb{background:none;border:0;padding:0;color:var(--accent);font-size:.85rem;cursor:pointer;text-decoration:underline;margin-top:3px}
+.sum{margin-top:6px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:.93rem}
+.ph{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border:1px dashed var(--line);border-radius:50%;color:var(--muted);text-align:center;padding:24px;font-size:.92rem}
+
+/* quiz */
+.quiz{max-width:640px;margin-top:20px}
+.qbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.qprog{font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:12px}
+.qg{font-size:4rem;height:5rem;display:flex;align-items:center}
+.qg.txt{font-family:var(--f-display);font-size:3.2rem;color:var(--accent)}
+.qopts{display:grid;gap:10px;margin-top:16px}
+.qopt{text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:12px 14px;font-size:.95rem;cursor:pointer}
+.qopt:hover:not(:disabled){border-color:var(--muted)}
+.qopt:disabled{cursor:default}
+.qopt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 16%,var(--bg))}
+.qopt.bad{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,var(--bg))}
+.qfb{margin-top:16px;font-size:.95rem}
+.score{font-family:var(--f-display);font-size:3rem;font-weight:700;line-height:1}
+.wrong{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+footer{border-top:1px solid var(--line);padding-block:20px 36px;color:var(--muted);font-size:.85rem}
+
+@media (max-width:760px){
+  .brand h1{font-size:1.65rem}
+  .cupwrap,.pr-body{grid-template-columns:minmax(0,1fr)}
+  .cupsvg{max-width:360px;margin-inline:auto}
+  .dlg{padding:22px 16px 16px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+}
+@media (prefers-reduced-motion:reduce){.sym,.zone{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><h1>Sổ Tay Lá Trà</h1><p>Biểu tượng, cách đọc chén và luyện đọc bằng tiếng Việt</p></div>
+    <nav class="nav" aria-label="Các mục">
+      <a href="#bieu-tuong" data-nav="bieu-tuong">Biểu tượng</a>
+      <a href="#doc-chen" data-nav="doc-chen">Cách đọc chén</a>
+      <a href="#chen-thu" data-nav="chen-thu">Chén thử</a>
+      <a href="#on-luyen" data-nav="on-luyen">Ôn luyện</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-bieu-tuong">
+    <h2 class="section-h">Từ điển biểu tượng</h2>
+    <p class="lead">Những hình hay gặp khi nhìn vào bã trà còn lại trong chén. Tìm theo tên tiếng Việt, tiếng Anh hoặc từ khóa như “tin tức”, “tiền bạc”. Bấm vào một biểu tượng để xem ý nghĩa.</p>
+    <div class="tools">
+      <div>
+        <label class="lbl" for="q">Tìm biểu tượng</label>
+        <input id="q" class="search" type="search" placeholder="Ví dụ: chim, anchor, may mắn" autocomplete="off">
+      </div>
+      <div class="chips" id="filters" role="group" aria-label="Lọc theo nhóm"></div>
+      <div class="count" id="count" aria-live="polite"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>Không có biểu tượng nào khớp. Thử từ khóa ngắn hơn, ví dụ: chim, nhà, tình yêu.</div>
+    <p class="note">Màu thanh nhỏ dưới mỗi ô cho biết sắc thái thường gặp: xanh là thuận, vàng là tùy bối cảnh, đỏ là cần lưu ý. Đó chỉ là cách hiểu phổ biến, hình dạng và vị trí trong chén luôn quan trọng hơn.</p>
+  </section>
+
+  <section class="view" id="v-doc-chen" hidden>
+    <h2 class="section-h">Cách đọc chén</h2>
+    <p class="lead">Chén được chia thành vùng theo độ cao và theo vị trí so với quai. Bấm vào từng vùng trên hình để xem cách hiểu thường dùng.</p>
+    <div class="cupwrap">
+      <div id="cupHost"></div>
+      <div>
+        <div class="zbtns" id="zbtns" role="group" aria-label="Chọn vùng của chén"></div>
+        <div class="panel" id="zpanel" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="blocks">
+      <div>
+        <h3>Chuẩn bị chén để đọc</h3>
+        <ol class="steps">
+          <li>Dùng trà lá rời, không dùng túi lọc, để có bã trà đủ lớn tạo hình. Chọn chén lòng rộng, màu sáng ở bên trong để dễ nhìn.</li>
+          <li>Pha trà và uống chậm, chừa lại một chút nước cuối chén, đủ để bã trà ướt.</li>
+          <li>Cầm chén, xoay nhẹ ba vòng để bã trà trải ra thành thân chén. Nhiều người xoay theo chiều kim đồng hồ.</li>
+          <li>Úp chén lên đĩa, để nước chảy hết trong vài phút, rồi lật chén lại.</li>
+          <li>Đặt chén sao cho quai hướng về phía người hỏi, rồi bắt đầu đọc.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Đọc theo thứ tự này</h3>
+        <ol class="steps">
+          <li>Nhìn tổng thể trước: lá dày hay thưa, dồn một chỗ hay rải đều. Dày và rối thường được hiểu là nhiều việc cùng lúc, thưa và gọn là mọi thứ khá rõ ràng.</li>
+          <li>Tìm những hình rõ nhất, rồi xem hình đó nằm ở vùng nào của chén.</li>
+          <li>Tra ý nghĩa trong mục Biểu tượng, chọn nghĩa hợp với câu hỏi của bạn.</li>
+          <li>Ghép các hình gần nhau thành một câu chuyện ngắn, thay vì đọc từng hình rời rạc.</li>
+          <li>Kết thúc bằng một gợi ý có thể làm, thay vì chỉ đoán điều sẽ xảy ra.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Đọc hình hay chỉ nhìn đốm lá?</h3>
+        <div class="twocol">
+          <div class="box"><h3>Nên làm</h3><ul>
+            <li>Nhìn thoáng cả chén rồi mới nhìn gần. Hình thường hiện rõ khi bạn không soi quá kỹ.</li>
+            <li>Tin vào hình bạn thấy đầu tiên, rồi mới đối chiếu với từ điển.</li>
+            <li>Ghi lại hình và câu hỏi để so lại sau vài tuần.</li>
+          </ul></div>
+          <div class="box"><h3>Nên tránh</h3><ul>
+            <li>Cố nhìn ra hình mình mong muốn, đây là lỗi dễ gặp nhất.</li>
+            <li>Đọc để quyết định chuyện sức khỏe, pháp lý hay tài chính.</li>
+            <li>Nhìn ra điềm xấu rồi lo lắng. Một hình cảnh báo cạnh hình thuận thường chỉ là điều cần lưu ý.</li>
+          </ul></div>
+        </div>
+      </div>
+      <p class="note">Các vùng và mốc thời gian ở trên là cách hiểu phổ biến trong truyền thống đọc lá trà. Mỗi người hoặc trường phái có thể chia khác nhau, và chưa có bằng chứng khoa học cho việc đoán tương lai bằng bã trà. Hãy xem đây là hoạt động để thư giãn, trò chuyện và suy ngẫm.</p>
+    </div>
+  </section>
+
+  <section class="view" id="v-chen-thu" hidden>
+    <h2 class="section-h">Chén thử</h2>
+    <p class="lead">Máy tính “pha” một chén ngẫu nhiên với vài biểu tượng. Bạn xem vị trí của từng hình, rồi đọc lời gợi ý để luyện cách kết hợp biểu tượng với vùng trong chén.</p>
+    <div class="pr-act">
+      <button class="btn" id="brewBtn" type="button">Pha và úp chén</button>
+      <div>
+        <label class="lbl" for="nSym">Số biểu tượng</label>
+        <select class="sel" id="nSym"><option value="3">3 biểu tượng</option><option value="4" selected>4 biểu tượng</option><option value="5">5 biểu tượng</option></select>
+      </div>
+    </div>
+    <div class="pr-body">
+      <div id="prHost"></div>
+      <div>
+        <ol class="pr-list" id="prList"></ol>
+        <div class="sum" id="prSum" hidden></div>
+      </div>
+    </div>
+    <p class="note">Các biểu tượng được chọn ngẫu nhiên bằng máy tính, chỉ dùng để luyện đọc. Chén thật có hình mơ hồ hơn nhiều, và kết quả ở đây không dự đoán điều gì về bạn.</p>
+  </section>
+
+  <section class="view" id="v-on-luyen" hidden>
+    <h2 class="section-h">Ôn luyện</h2>
+    <p class="lead">Mỗi lượt gồm 10 câu. Bạn thấy một biểu tượng và chọn nhóm từ khóa khớp với nó.</p>
+    <div class="quiz" id="quiz"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Sổ Tay Lá Trà. Nội dung theo cách hiểu phổ biến, mang tính truyền thống và giải trí, không thay thế tư vấn y tế, pháp lý hay tài chính.</div>
+</footer>
+
+<div class="ov" id="ov" hidden>
+  <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dName">
+    <button class="btn ghost xbtn" id="dClose" type="button" aria-label="Đóng">Đóng</button>
+    <div class="dglyph" id="dGlyph"></div>
+    <h2 id="dName"></h2>
+    <div class="en" id="dEn"></div>
+    <div class="dmeta" id="dMeta"></div>
+    <div class="kws" id="dKw"></div>
+    <div class="mean"><h3>Ý nghĩa thường gặp</h3><p id="dMean"></p></div>
+    <div class="tip" id="dTip"></div>
+    <div class="dnav">
+      <button class="btn ghost" id="dPrev" type="button">Trước</button>
+      <button class="btn ghost" id="dNext" type="button">Sau</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- Dữ liệu: glyph|tên Việt|tên Anh|nhóm|sắc thái|từ khóa|ý nghĩa ---------- */
+const CATS=[['all','Tất cả'],['dv','Động vật'],['dd','Đồ vật'],['tn','Thiên nhiên'],['hk','Hình khối'],['cs','Chữ và số'],['ng','Người và cơ thể']];
+const TONE={tt:'Thường thuận',tl:'Tùy bối cảnh',cb:'Cần lưu ý'};
+const RAW=[
+"🐦|Chim|Bird|dv|tt|tin tức, tự do, chuyến đi|Tin tức đang tới, cơ hội tự do hoặc một chuyến đi. Chim bay lên thường gợi tin vui, chim đậu yên gợi sự chờ đợi.",
+"🐍|Rắn|Snake|dv|cb|đề phòng, khôn ngoan, chuyển hóa|Nhắc bạn cẩn thận với sự thiếu thành thật hoặc đối thủ ngầm. Rắn cũng là biểu tượng của sự khôn ngoan và lột xác, nên hãy xem các hình bên cạnh.",
+"🐱|Mèo|Cat|dv|tl|độc lập, tinh tế, đề phòng|Sự độc lập và tinh ý. Đôi khi chỉ một người quen thân nhưng khó đoán, nên giữ khoảng cách vừa phải.",
+"🐶|Chó|Dog|dv|tt|trung thành, bạn bè, che chở|Người bạn đáng tin hoặc sự giúp đỡ. Chó gần miệng chén thường được hiểu là bạn bè sắp ghé thăm.",
+"🐴|Ngựa|Horse|dv|tt|tiến nhanh, nghị lực, hành trình|Mọi việc tiến triển nhanh, có người hoặc tin tức đang đến, hoặc cần nghị lực để đi tiếp.",
+"🐟|Cá|Fish|dv|tt|may mắn, dồi dào, tin từ xa|May mắn, sự dồi dào và tin tốt từ nơi xa. Nhiều cá gợi nhiều cơ hội.",
+"🦋|Bướm|Butterfly|dv|tl|thay đổi, nhẹ nhàng, niềm vui|Một giai đoạn thay đổi nhẹ nhàng và niềm vui. Cũng nhắc đừng quá phù phiếm trong lựa chọn.",
+"🐢|Rùa|Turtle|dv|tl|chậm mà chắc, kiên nhẫn, bảo vệ|Tiến chậm nhưng vững, cần kiên nhẫn. Cũng có thể là nhu cầu thu mình để bảo vệ bản thân.",
+"🐘|Voi|Elephant|dv|tt|sức mạnh, bền vững, trí nhớ|Sự hỗ trợ vững chắc và thành công bền lâu. Điều bạn đang xây có nền tảng tốt.",
+"🦉|Cú|Owl|dv|tl|suy xét, bí mật, trí tuệ|Hãy suy xét kỹ trước khi quyết định, hoặc có điều chưa được nói ra. Một số nơi xem cú là điềm cảnh giác, số khác xem là sự khôn ngoan.",
+"🐓|Gà trống|Rooster|dv|tt|báo tin, khởi đầu, tự tin|Tin tức mới hoặc lời nhắc bắt đầu một ngày, một giai đoạn mới. Cũng có thể là sự khoe khoang hay tranh cãi.",
+"🦢|Thiên nga|Swan|dv|tt|hòa hợp, duyên dáng, tình cảm|Mối quan hệ hài hòa, vẻ đẹp và sự trưởng thành lặng lẽ.",
+"🐇|Thỏ|Rabbit|dv|tl|nhút nhát, nhanh nhẹn, sinh sôi|Cần mạnh dạn hơn một chút, hoặc cơ hội nhỏ đang nảy nở nhanh.",
+"🕷️|Nhện|Spider|dv|tt|kiên nhẫn, sáng tạo, tài lộc|Thành quả được dệt dần bằng sự kiên nhẫn, thường gắn với tiền bạc từ lao động. Cũng có thể nói đến cảm giác bị vướng mắc.",
+"🐀|Chuột|Mouse|dv|cb|lo lắng nhỏ, hao hụt, cẩn thận|Những lo lắng nhỏ gặm mòn dần, hoặc hao hụt nhẹ về tiền và đồ đạc. Nên kiểm tra những việc vặt bị bỏ quên.",
+"🦅|Đại bàng|Eagle|dv|tt|tầm nhìn, thành tựu, vươn cao|Tầm nhìn xa, tham vọng và khả năng đạt thành tựu lớn.",
+"🐻|Gấu|Bear|dv|tl|mạnh mẽ, bảo vệ, nóng nảy|Sức mạnh và sự bảo vệ, nhưng cũng nhắc kiểm soát tính nóng.",
+"🦌|Hươu|Deer|dv|tt|dịu dàng, nhạy cảm, thanh nhã|Sự dịu dàng và nhạy cảm. Một thời gian nên đi chậm, lắng nghe bản thân.",
+"🐑|Cừu|Sheep|dv|tl|hiền lành, đi theo, dễ bị dẫn dắt|Tính hiền hòa, nhưng hãy chắc rằng bạn đang tự chọn, không chỉ đi theo đám đông.",
+"🐂|Bò|Ox|dv|tt|cần cù, ổn định, gánh vác|Chăm chỉ, ổn định, tài chính vững dần nhờ làm việc đều đặn.",
+"🐝|Ong|Bee|dv|tt|chăm chỉ, cộng đồng, thành quả ngọt|Công sức bền bỉ và làm việc nhóm sẽ cho kết quả ngọt. Cũng có thể gợi một tin đồn rộn ràng.",
+"🐌|Ốc sên|Snail|dv|tl|chậm, kiên trì, thu mình|Tiến độ chậm hơn mong muốn. Cần kiên nhẫn và đừng so sánh với người khác.",
+"🐉|Rồng|Dragon|dv|tt|uy quyền, may mắn, thay đổi lớn|Trong văn hóa Á Đông là biểu tượng của quyền lực và may mắn. Một bước chuyển lớn có thể đang đến.",
+"⚓|Neo|Anchor|dd|tt|vững vàng, an toàn, bám trụ|Sự ổn định và nơi neo đậu an toàn. Neo gần đáy chén gợi nền tảng vững.",
+"🔑|Chìa khóa|Key|dd|tt|cơ hội, lời giải, mở cửa|Cơ hội hoặc lời giải cho một vấn đề đang bế tắc. Nhiều chìa khóa có thể gợi nhiều lựa chọn.",
+"💍|Nhẫn|Ring|dd|tt|cam kết, trọn vẹn, gắn bó|Cam kết, hôn nhân hoặc sự gắn bó. Nhẫn bị đứt đoạn gợi cam kết đang lung lay.",
+"👑|Vương miện|Crown|dd|tt|thành tựu, danh dự, được công nhận|Thành tựu và sự công nhận. Cũng nhắc giữ khiêm tốn khi đạt được.",
+"🔔|Chuông|Bell|dd|tt|tin vui, lời mời, lời nhắc|Tin vui, lời mời hoặc điều đáng được chú ý đang đến.",
+"⏰|Đồng hồ|Clock|dd|tl|thời gian, hạn chót, chờ đợi|Thời gian đóng vai trò quan trọng, như hạn chót hoặc điều cần chờ đúng lúc.",
+"📖|Sách|Book|dd|tt|học hỏi, tri thức, câu chuyện|Học hỏi, nghiên cứu hoặc một câu chuyện đang mở ra. Sách mở gợi điều sắp được sáng tỏ.",
+"✂️|Kéo|Scissors|dd|cb|cắt đứt, tách ra, quyết định|Một sự tách rời hoặc quyết định dứt khoát. Có thể là cắt bỏ điều không còn phù hợp.",
+"🗡️|Dao kiếm|Sword|dd|cb|xung đột, ranh giới, bảo vệ|Tranh cãi, căng thẳng, hoặc nhu cầu đặt ranh giới rõ ràng.",
+"☂️|Ô|Umbrella|dd|tl|che chở, chuẩn bị, trở ngại|Sắp có giai đoạn cần chuẩn bị, nhưng bạn có sự che chở. Một người sẽ giúp bạn qua lúc khó.",
+"🏠|Nhà|House|dd|tt|gia đình, nơi ở, an toàn|Chuyện gia đình, nhà cửa và cảm giác an toàn. Nhà ở gần quai chén được hiểu là gần gũi hơn.",
+"⛵|Thuyền|Boat|dd|tt|hành trình, vượt qua, tiến tới|Một hành trình hoặc sự chuyển dịch. Thuyền cũng gợi bạn đang vượt qua giai đoạn khó.",
+"🌉|Cầu|Bridge|dd|tt|vượt qua, kết nối, chuyển tiếp|Vượt qua khó khăn, nối lại một mối quan hệ hoặc chuyển sang giai đoạn mới.",
+"🪜|Thang|Ladder|dd|tt|thăng tiến, từng bước, tham vọng|Tiến lên từng bước. Thang đủ nấc gợi thăng tiến suôn sẻ, thang thiếu nấc gợi đường chưa trọn vẹn.",
+"🎩|Mũ|Hat|dd|tl|vai trò, danh tiếng, địa vị|Một vai trò hay vị trí mới, hoặc cách người khác nhìn bạn.",
+"🔨|Búa|Hammer|dd|tl|nỗ lực, xây dựng, quyết đoán|Cần nỗ lực để xây dựng điều mình muốn, hoặc phải quyết đoán hơn.",
+"🕯️|Nến|Candle|dd|tt|hy vọng, soi sáng, tập trung|Hy vọng, sự soi sáng hoặc nhu cầu tập trung vào một việc.",
+"🪞|Gương|Mirror|dd|tl|tự soi, phản chiếu, nhìn lại|Cơ hội nhìn lại bản thân, hoặc điều bạn thấy ở người khác cũng phản chiếu chính bạn.",
+"🔒|Khóa|Lock|dd|cb|giữ kín, hạn chế, bị chặn|Một điều bị giữ kín hoặc đang bị chặn lại. Cần tìm đúng cách hoặc đúng lúc để mở.",
+"⚖️|Cán cân|Scales|dd|tl|công bằng, cân nhắc, thỏa thuận|Cần cân nhắc cẩn thận hoặc một thỏa thuận công bằng. Cán cân nghiêng gợi sự mất cân bằng.",
+"🎁|Quà|Gift|dd|tt|bất ngờ, món quà, may mắn|Một điều bất ngờ dễ chịu, có thể là món quà hoặc cơ hội không mong đợi.",
+"✉️|Thư|Letter|dd|tt|tin tức, giao tiếp, lời nhắn|Có tin hoặc lời nhắn đang đến. Thư có viền đen thường được hiểu là tin nghiêm trọng hơn.",
+"🛡️|Khiên|Shield|dd|tl|bảo vệ, phòng thủ, che chắn|Bạn được bảo vệ, hoặc đang cần dựng ranh giới để tự bảo vệ.",
+"🏺|Bình|Jar|dd|tl|chứa đựng, dự trữ, tích lũy|Điều đang được tích lũy hoặc giữ lại, như tiền, cảm xúc hay ý tưởng.",
+"🧭|La bàn|Compass|dd|tt|phương hướng, lựa chọn, định hướng|Sắp có lúc bạn cần chọn hướng đi và sẽ tìm ra phương hướng.",
+"🪙|Đồng xu|Coin|dd|tt|tiền bạc, giá trị, trao đổi|Tiền bạc hoặc giá trị vật chất. Nhiều đồng xu gợi sự dồi dào.",
+"☀️|Mặt trời|Sun|tn|tt|thành công, rõ ràng, sức sống|Thành công, sự rõ ràng và năng lượng tích cực. Mặt trời là một trong những hình thuận nhất.",
+"🌙|Trăng|Moon|tn|tl|trực giác, chu kỳ, thay đổi|Trực giác, cảm xúc và chu kỳ. Trăng khuyết gợi điều chưa trọn, trăng tròn gợi điều đầy đủ.",
+"⭐|Sao|Star|tn|tt|hy vọng, ước nguyện, may mắn|Hy vọng và điều ước có khả năng thành. Nhiều sao gợi may mắn hơn.",
+"☁️|Mây|Cloud|tn|cb|mơ hồ, nghi ngờ, chưa rõ|Một giai đoạn chưa rõ ràng hay nhiều nghi ngờ. Mây nhạt thường chỉ chậm trễ tạm thời, mây đặc gợi băn khoăn nặng hơn.",
+"🌳|Cây|Tree|tn|tt|phát triển, gốc rễ, sức khỏe|Sự phát triển bền vững, gốc rễ vững và sức sống. Cây nhiều cành gợi nhiều cơ hội.",
+"🌸|Hoa|Flower|tn|tt|niềm vui, tình cảm, thành quả|Niềm vui, tình cảm nảy nở hoặc thành quả của công sức.",
+"🍃|Lá|Leaf|tn|tt|khởi đầu, sinh trưởng, đổi mới|Một khởi đầu mới nhẹ nhàng hoặc sự đổi mới.",
+"⛰️|Núi|Mountain|tn|tl|thử thách lớn, mục tiêu cao, kiên trì|Một thử thách lớn hoặc mục tiêu cao cần kiên trì leo từng bước.",
+"🌊|Sóng|Wave|tn|tl|biến động, cảm xúc, thay đổi|Cảm xúc dâng lên hoặc giai đoạn nhiều biến động. Sóng nhẹ gợi thay đổi êm.",
+"🔥|Lửa|Fire|tn|tl|nhiệt huyết, nóng nảy, chuyển hóa|Nhiệt huyết và năng lượng mạnh, nhưng cũng nhắc kiểm soát cơn nóng.",
+"⚡|Sét|Lightning|tn|cb|bất ngờ, biến động, bừng tỉnh|Một biến động nhanh hoặc tin bất ngờ. Cũng có thể là khoảnh khắc nhận ra điều quan trọng.",
+"🌈|Cầu vồng|Rainbow|tn|tt|hy vọng, sau khó khăn, hòa giải|Hy vọng sau một giai đoạn khó và sự hòa giải.",
+"❄️|Bông tuyết|Snowflake|tn|tl|tĩnh lặng, chậm lại, lạnh nhạt|Một quãng chậm lại, tĩnh lặng, hoặc mối quan hệ nguội đi. Mỗi bông tuyết là một điều độc đáo.",
+"💧|Giọt nước|Drop|tn|tl|cảm xúc, nước mắt, tích tụ|Cảm xúc đang tích tụ hoặc cần được giải tỏa. Cũng có thể là những việc nhỏ cộng dồn.",
+"❤️|Trái tim|Heart|hk|tt|tình cảm, yêu thương, trái tim|Tình cảm, tình yêu hoặc điều bạn thật lòng quan tâm. Trái tim nứt gợi sự tổn thương cần chữa lành.",
+"⭕|Vòng tròn|Circle|hk|tl|trọn vẹn, chu kỳ, hoàn thành|Điều gì đó được hoàn thành hoặc lặp lại theo chu kỳ. Vòng hở gợi việc chưa trọn.",
+"🔺|Tam giác|Triangle|hk|tl|ba điều, sáng tạo, hướng lên hay xuống|Thường gắn với số ba và sự sáng tạo. Hướng lên gợi cơ hội, hướng xuống gợi nên cẩn trọng.",
+"⬜|Hình vuông|Square|hk|tl|ổn định, che chắn, hạn chế|Sự ổn định và che chắn, nhưng đôi khi là cảm giác bị bó hẹp.",
+"✝️|Chữ thập|Cross|hk|tl|thử thách, gánh nặng, che chở|Có thể là một thử thách hay gánh nặng, cũng có thể là sự che chở, tùy bối cảnh và truyền thống của người đọc.",
+"🌀|Xoắn ốc|Spiral|hk|tl|vòng lặp, rối bời, tiến hóa|Cảm giác quay vòng, rối hoặc một quá trình tiến triển qua nhiều vòng.",
+"〰️|Đường lượn sóng|Wavy line|hk|tl|đường đi không thẳng|Hành trình có nhiều khúc quanh, kết quả vẫn đến nhưng không theo đường thẳng.",
+"➖|Đường thẳng|Straight line|hk|tt|mục tiêu rõ, thẳng tiến|Con đường rõ ràng và tiến thẳng tới mục tiêu.",
+"⋯|Dấu chấm|Dots|hk|tl|việc nhỏ, tiền bạc, tích lũy|Những việc nhỏ cộng dồn, thường gắn với tiền bạc hoặc cơ hội nhỏ.",
+"✖️|Chữ X|Cross mark|hk|cb|dừng lại, chướng ngại, lựa chọn|Một điều cần dừng hoặc xem lại, hay chướng ngại tạm thời cần vượt.",
+"Aa|Chữ cái|Letter|cs|tl|tên, chữ cái đầu, người|Thường được hiểu là chữ cái đầu tên một người hay địa điểm. Chữ gần quai nói về người thân cận.",
+"123|Con số|Number|cs|tl|số lượng, thời gian, mốc|Có thể chỉ số ngày, tuần hay tháng, hoặc số lượng người và việc. Hãy đối chiếu với vùng của chén.",
+"?|Dấu hỏi|Question mark|cs|tl|chưa rõ, cần thêm thông tin|Còn thiếu thông tin hoặc bạn đang băn khoăn. Hãy hỏi thêm trước khi quyết định.",
+"👁️|Mắt|Eye|ng|tl|quan sát, cảnh giác, nhìn rõ|Cần quan sát kỹ hoặc có người đang để ý. Cũng gợi khả năng nhìn rõ sự thật.",
+"✋|Bàn tay|Hand|ng|tl|giúp đỡ, trao nhận, giữ chặt|Sự giúp đỡ hoặc trao nhận. Bàn tay mở gợi sự cho đi, bàn tay nắm gợi sự giữ chặt.",
+"👣|Dấu chân|Footprints|ng|tl|hành trình, theo dấu, lối đi|Hành trình đã và đang đi, hoặc một lối đi người khác đã đi qua.",
+"🧍|Hình người|Figure|ng|tl|gặp ai đó, vai trò, nhân vật|Có một người sắp xuất hiện hoặc có vai trò quan trọng. Hình gần quai thường là người quen."
+];
+const SYMS=RAW.map((s,i)=>{const [g,vi,en,cat,tone,kw,mean]=s.split('|');return {id:i,g,vi,en,cat,tone,kw:kw.split(', '),mean,txt:/^[A-Za-z0-9?]/.test(g)}});
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'d').toLowerCase();
+SYMS.forEach(s=>{s.search=norm(s.vi+' '+s.en+' '+s.kw.join(' '))});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+function rand(){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const glyph=(s,cls)=>s.txt?`<span class="${cls||''} txt">${esc(s.g)}</span>`:`<span class="emo">${s.g}</span>`;
+
+/* ---------- Từ điển ---------- */
+let filter='all',query='',cur=SYMS;
+function renderFilters(){
+  $('#filters').innerHTML=CATS.map(([k,l])=>{
+    const n=k==='all'?SYMS.length:SYMS.filter(s=>s.cat===k).length;
+    return `<button type="button" class="chip" data-f="${k}" aria-pressed="${k===filter}">${l} <span style="opacity:.7">${n}</span></button>`;
+  }).join('');
+}
+function renderGrid(){
+  const nq=norm(query.trim());
+  cur=SYMS.filter(s=>(filter==='all'||s.cat===filter)&&(!nq||s.search.includes(nq)));
+  $('#grid').innerHTML=cur.map(s=>`<button type="button" class="sym t-${s.tone}" data-id="${s.id}" aria-label="${esc(s.vi)}, ${esc(s.en)}"><span class="g${s.txt?' txt':''}">${s.txt?esc(s.g):'<span class="emo">'+s.g+'</span>'}</span><span class="n">${esc(s.vi)}</span><span class="e">${esc(s.en)}</span><span class="bar"></span></button>`).join('');
+  $('#empty').hidden=cur.length>0;
+  $('#count').textContent=`Hiển thị ${cur.length} trên ${SYMS.length} biểu tượng`;
+}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;renderFilters();renderGrid()});
+$('#q').addEventListener('input',e=>{query=e.target.value;renderGrid()});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openSym(+b.dataset.id,cur)});
+
+/* ---------- Chi tiết ---------- */
+let dList=[],dIdx=0,lastFocus=null;
+const TIPS={tt:'Đây thường là hình thuận. Hãy xem hình nằm ở vùng nào của chén để biết điều đó liên quan tới thời gian nào.',tl:'Ý nghĩa của hình này thay đổi nhiều theo bối cảnh. Hãy dựa vào câu hỏi của bạn và các hình xung quanh để chọn nghĩa hợp lý.',cb:'Hình này thường là lời nhắc cần lưu ý, không phải kết cục chắc chắn. Nếu nó nằm cạnh hình thuận, hãy đọc thành lời khuyên chuẩn bị.'};
+function openSym(id,list){
+  dList=(list&&list.some(s=>s.id===id))?list:[SYMS[id]];
+  dIdx=dList.findIndex(s=>s.id===id);
+  lastFocus=document.activeElement;
+  fillSym();
+  $('#ov').hidden=false;
+  $('#dClose').focus();
+}
+function fillSym(){
+  const s=dList[dIdx];
+  $('#dlg').className='dlg t-'+s.tone;
+  $('#dGlyph').className='dglyph'+(s.txt?' txt':'');
+  $('#dGlyph').innerHTML=s.txt?esc(s.g):'<span class="emo">'+s.g+'</span>';
+  $('#dName').textContent=s.vi;
+  $('#dEn').textContent=s.en;
+  $('#dMeta').innerHTML=`<span class="tone t-${s.tone}"><span class="dot"></span>${TONE[s.tone]}</span><span class="en">${esc(CATS.find(c=>c[0]===s.cat)[1])}</span>`;
+  $('#dKw').innerHTML=s.kw.map(k=>`<span class="kw">${esc(k)}</span>`).join('');
+  $('#dMean').textContent=s.mean;
+  $('#dTip').textContent=TIPS[s.tone];
+  $('#dPrev').disabled=$('#dNext').disabled=dList.length<2;
+  $('#dlg').scrollTop=0;
+}
+function stepSym(d){if(dList.length<2)return;dIdx=(dIdx+d+dList.length)%dList.length;fillSym()}
+function closeSym(){$('#ov').hidden=true;if(lastFocus&&document.contains(lastFocus))lastFocus.focus();lastFocus=null}
+$('#dClose').addEventListener('click',closeSym);
+$('#dPrev').addEventListener('click',()=>stepSym(-1));
+$('#dNext').addEventListener('click',()=>stepSym(1));
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeSym()});
+document.addEventListener('keydown',e=>{
+  if($('#ov').hidden)return;
+  if(e.key==='Escape'){closeSym();return}
+  if(e.key==='ArrowLeft'){stepSym(-1);return}
+  if(e.key==='ArrowRight'){stepSym(1);return}
+  if(e.key==='Tab'){
+    const f=$$('button:not([disabled])',$('#dlg'));if(!f.length)return;
+    const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+    else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+  }
+});
+
+/* ---------- Sơ đồ chén ---------- */
+const ZONES={
+  rim:{name:'Miệng chén',when:'Hiện tại và rất gần, thường hiểu là trong vài ngày tới',d:'Những hình sát miệng chén nói về điều đang diễn ra hoặc sắp đến rất sớm. Một số trường phái kéo dài khoảng này tới vài tuần.',r0:84,r1:126,short:'Hiện tại, vài ngày tới'},
+  mid:{name:'Thân chén',when:'Tương lai gần, khoảng vài tuần đến vài tháng',d:'Phần giữa của chén cho thấy những việc đang hình thành. Đây là vùng người ta đọc nhiều nhất vì hình thường rõ ở đây.',r0:42,r1:84,short:'Vài tuần đến vài tháng'},
+  bottom:{name:'Đáy chén',when:'Tương lai xa hơn, hoặc điều nằm sâu bên trong',d:'Hình ở đáy thường nói về nền tảng, mối bận tâm lâu năm hoặc điều chưa đến nhưng đang chuẩn bị. Một số người xem đây là cái gốc của câu hỏi.',r0:0,r1:42,short:'Xa hơn, nền tảng'},
+  handle:{name:'Quai chén',when:'Bạn, người hỏi, và chuyện trong nhà',d:'Hình nằm gần quai thường liên quan tới bản thân và gia đình. Phía đối diện quai nói về người ngoài, công việc và những điều bên ngoài.',short:'Bạn và chuyện trong nhà'}
+};
+const ZORDER=['rim','mid','bottom','handle'];
+function cupSvg(opts){
+  opts=opts||{};
+  const CX=150,CY=150;
+  let s=`<svg class="cupsvg" viewBox="0 0 330 300" role="img" aria-label="${opts.label||'Chén trà nhìn từ trên xuống, quai chén ở bên phải'}">`;
+  /* quai */
+  const hActive=opts.interactive?`class="zone" data-z="handle" tabindex="0" role="button" aria-pressed="${opts.sel==='handle'}" aria-label="Quai chén"`:'';
+  s+=`<g ${hActive}><rect class="zshape" x="270" y="128" width="46" height="44" rx="20" fill="var(--z3)"/><rect x="278" y="138" width="30" height="24" rx="12" fill="var(--bg)" stroke="var(--cup-line)" stroke-width="1.5"/></g>`;
+  const ring=(k,r0,r1,fill)=>{
+    const attr=opts.interactive?` class="zone" data-z="${k}" tabindex="0" role="button" aria-pressed="${opts.sel===k}" aria-label="${ZONES[k].name}"`:'';
+    if(r0===0)return `<g${attr}><circle class="zshape" cx="${CX}" cy="${CY}" r="${r1}" fill="${fill}"/></g>`;
+    const p=`M${CX-r1},${CY} a${r1},${r1} 0 1,0 ${2*r1},0 a${r1},${r1} 0 1,0 ${-2*r1},0 Z M${CX-r0},${CY} a${r0},${r0} 0 1,1 ${2*r0},0 a${r0},${r0} 0 1,1 ${-2*r0},0 Z`;
+    return `<g${attr}><path class="zshape" fill-rule="evenodd" d="${p}" fill="${fill}"/></g>`;
+  };
+  s+=ring('rim',84,126,'var(--z1)')+ring('mid',42,84,'var(--z2)')+ring('bottom',0,42,'var(--z3)');
+  if(opts.labels){
+    s+=`<text class="zlbl" x="${CX}" y="${CY-105}" text-anchor="middle">Miệng chén</text><text class="zlbl" x="${CX}" y="${CY-63}" text-anchor="middle">Thân chén</text><text class="zlbl" x="${CX}" y="${CY+4}" text-anchor="middle">Đáy</text><text class="zlbl" x="293" y="190" text-anchor="middle">Quai</text>`;
+  }
+  s+=(opts.inner||'')+'</svg>';
+  return s;
+}
+let zsel='rim';
+function renderCupView(){
+  $('#cupHost').innerHTML=cupSvg({interactive:true,sel:zsel,labels:true});
+  $('#zbtns').innerHTML=ZORDER.map(k=>`<button type="button" class="chip" data-z="${k}" aria-pressed="${k===zsel}">${ZONES[k].name}</button>`).join('');
+  const z=ZONES[zsel];
+  $('#zpanel').innerHTML=`<h3>${z.name}</h3><div class="when">${z.when}</div><p class="d">${z.d}</p>`;
+}
+function pickZone(k){if(!ZONES[k])return;zsel=k;renderCupView()}
+$('#cupHost').addEventListener('click',e=>{const g=e.target.closest('[data-z]');if(g)pickZone(g.dataset.z)});
+$('#cupHost').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('[data-z]');if(g){e.preventDefault();pickZone(g.dataset.z);const n=$('#cupHost [data-z="'+g.dataset.z+'"]');if(n)n.focus()}});
+$('#zbtns').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b)pickZone(b.dataset.z)});
+
+/* ---------- Chén thử ---------- */
+let cup=null;
+const SIDE={near:{n:'gần quai',t:'liên quan tới bạn và chuyện trong nhà'},far:{n:'xa quai',t:'liên quan tới người ngoài và việc bên ngoài'},mid:{n:'bên cạnh quai',t:'nằm giữa chuyện của bạn và người ngoài'}};
+function brew(){
+  const n=+$('#nSym').value;
+  const picks=shuffle(SYMS.slice()).slice(0,n);
+  const placed=[];
+  const R={rim:105,mid:63,bottom:0};
+  const rings=shuffle(['rim','mid','bottom','rim','mid']).slice(0,n);
+  picks.forEach((s,i)=>{
+    const z=rings[i];let ang=0,x=0,y=0;
+    for(let t=0;t<40;t++){
+      ang=rand()*Math.PI*2;
+      const r=z==='bottom'?(placed.some(p=>p.z==='bottom')?18:0):R[z];
+      x=150+r*Math.cos(ang);y=150+r*Math.sin(ang);
+      if(placed.every(p=>Math.hypot(p.x-x,p.y-y)>38))break;
+    }
+    let a=((ang*180/Math.PI)+360)%360; if(a>180)a-=360;
+    const aa=Math.abs(a);
+    const side=z==='bottom'?null:(aa<=55?'near':(aa>=125?'far':'mid'));
+    placed.push({s,z,x,y,side});
+  });
+  placed.sort((a,b)=>ZORDER.indexOf(a.z)-ZORDER.indexOf(b.z));
+  const specks=[];
+  for(let i=0;i<70;i++){
+    const a=rand()*Math.PI*2,r=Math.sqrt(rand())*122;
+    specks.push({x:150+r*Math.cos(a),y:150+r*Math.sin(a),w:1.5+rand()*3.5,h:1+rand()*2.2,rot:Math.round(rand()*180)});
+  }
+  cup={placed,specks};
+  renderBrew();
+}
+function renderBrew(){
+  if(!cup){
+    $('#prHost').innerHTML='<div class="ph">Bấm “Pha và úp chén” để xem một chén ngẫu nhiên.</div>';
+    $('#prList').innerHTML='';$('#prSum').hidden=true;return;
+  }
+  const sp=cup.specks.map(p=>`<ellipse cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" rx="${p.w.toFixed(1)}" ry="${p.h.toFixed(1)}" transform="rotate(${p.rot} ${p.x.toFixed(1)} ${p.y.toFixed(1)})" fill="var(--tea)" opacity=".55"/>`).join('');
+  const marks=cup.placed.map((p,i)=>{
+    const g=p.s.txt?`<text x="${p.x.toFixed(1)}" y="${(p.y+7).toFixed(1)}" text-anchor="middle" font-size="22" font-weight="700" fill="var(--accent)" font-family="Bitter,Georgia,serif">${esc(p.s.g)}</text>`:`<text x="${p.x.toFixed(1)}" y="${(p.y+9).toFixed(1)}" text-anchor="middle" font-size="26" font-family="var(--f-emoji)">${p.s.g}</text>`;
+    return `<g>${g}<circle cx="${(p.x+14).toFixed(1)}" cy="${(p.y-14).toFixed(1)}" r="8.5" fill="var(--accent)"/><text x="${(p.x+14).toFixed(1)}" y="${(p.y-10.5).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--accent-ink)" font-family="Be Vietnam Pro,sans-serif">${i+1}</text></g>`;
+  }).join('');
+  $('#prHost').innerHTML=cupSvg({inner:sp+marks,label:'Chén trà ngẫu nhiên với '+cup.placed.length+' biểu tượng, quai chén ở bên phải'});
+  $('#prList').innerHTML=cup.placed.map((p,i)=>{
+    const z=ZONES[p.z];
+    const where=z.name+' ('+z.short.toLowerCase()+')'+(p.side?', '+SIDE[p.side].n:'');
+    const read=p.s.mean+' Ở '+z.name.toLowerCase()+', điều này nói về '+z.short.toLowerCase()+'.'+(p.side?' Hình '+SIDE[p.side].n+' nên '+SIDE[p.side].t+'.':'');
+    return `<li class="pr-item"><span class="n">${i+1}</span><div><h3><span>${esc(p.s.vi)}</span><span class="tone t-${p.s.tone}"><span class="dot"></span>${TONE[p.s.tone]}</span></h3><div class="where">${esc(where)}</div><p>${esc(read)}</p><button type="button" class="linkb" data-open="${p.s.id}">Xem chi tiết biểu tượng</button></div></li>`;
+  }).join('');
+  const c={tt:0,tl:0,cb:0};cup.placed.forEach(p=>c[p.s.tone]++);
+  let t='Chén này có '+c.tt+' hình thuận, '+c.tl+' hình tùy bối cảnh và '+c.cb+' hình cần lưu ý. ';
+  if(c.cb===0&&c.tt>=c.tl)t+='Nhìn chung bức tranh nghiêng về thuận.';
+  else if(c.cb>=2)t+='Có vài lời nhắc cần chú ý. Hãy đọc chúng như lời khuyên chuẩn bị, không phải điềm xấu.';
+  else t+='Bức tranh khá cân bằng, câu trả lời nằm ở cách bạn ghép các hình lại.';
+  $('#prSum').hidden=false;$('#prSum').textContent=t;
+}
+$('#brewBtn').addEventListener('click',brew);
+$('#prList').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openSym(+b.dataset.open,cup?cup.placed.map(p=>p.s):null)});
+
+/* ---------- Ôn luyện ---------- */
+let Q=null;
+function startQuiz(){
+  const picks=shuffle(SYMS.slice()).slice(0,10);
+  Q={items:picks.map(a=>{
+    const pool=shuffle(SYMS.filter(s=>s.id!==a.id&&s.kw[0]!==a.kw[0]));
+    const opts=[a];
+    for(const s of pool){if(opts.length>=4)break;if(!opts.some(o=>o.kw.slice(0,3).join(', ')===s.kw.slice(0,3).join(', ')))opts.push(s)}
+    return {a,opts:shuffle(opts)};
+  }),i:0,score:0,answered:false,wrong:[]};
+  renderQuiz();
+}
+function renderQuiz(){
+  const el=$('#quiz');
+  if(!Q){el.innerHTML='<div class="qbox"><p>Bạn sẽ thấy một biểu tượng và chọn nhóm từ khóa đúng với nó. Sau mỗi câu có phần giải thích.</p><p style="margin-top:14px"><button class="btn" type="button" id="qStart">Bắt đầu 10 câu</button></p></div>';return}
+  if(Q.i>=Q.items.length){
+    el.innerHTML=`<div class="qbox"><div class="qprog"><span>Hoàn thành</span></div><div class="score">${Q.score}/${Q.items.length}</div><p style="margin-top:8px">${Q.wrong.length?'Những biểu tượng cần ôn lại:':'Bạn đã trả lời đúng tất cả.'}</p>${Q.wrong.length?`<div class="wrong">${Q.wrong.map(s=>`<button type="button" class="chip" data-open="${s.id}">${glyph(s)} ${esc(s.vi)}</button>`).join('')}</div>`:''}<p style="margin-top:18px"><button class="btn" type="button" id="qStart">Làm lượt mới</button></p></div>`;return;
+  }
+  const it=Q.items[Q.i],a=it.a;
+  el.innerHTML=`<div class="qbox"><div class="qprog"><span>Câu ${Q.i+1}/${Q.items.length}</span><span>Đúng: ${Q.score}</span></div><div class="qg${a.txt?' txt':''}">${a.txt?esc(a.g):'<span class="emo">'+a.g+'</span>'}</div><p>Biểu tượng <b>${esc(a.vi)}</b> thường gợi điều gì?</p><div class="qopts">${it.opts.map(o=>`<button type="button" class="qopt" data-ans="${o.id}">${esc(o.kw.slice(0,3).join(', '))}</button>`).join('')}</div><div class="qfb" id="qfb" aria-live="polite"></div></div>`;
+}
+$('#quiz').addEventListener('click',e=>{
+  if(e.target.closest('#qStart')){startQuiz();return}
+  const o=e.target.closest('[data-ans]');
+  if(o&&Q&&!Q.answered){
+    Q.answered=true;
+    const it=Q.items[Q.i],ok=+o.dataset.ans===it.a.id;
+    if(ok)Q.score++;else Q.wrong.push(it.a);
+    $$('.qopt').forEach(b=>{b.disabled=true;if(+b.dataset.ans===it.a.id)b.classList.add('ok');else if(b===o)b.classList.add('bad')});
+    const last=Q.i===Q.items.length-1;
+    $('#qfb').innerHTML=`<p><b>${ok?'Đúng rồi.':'Chưa đúng. Đáp án là: '+esc(it.a.kw.slice(0,3).join(', '))+'.'}</b> ${esc(it.a.mean)}</p><p style="margin-top:12px"><button type="button" class="btn" id="qNext">${last?'Xem kết quả':'Câu tiếp'}</button></p>`;
+    $('#qNext').focus();return;
+  }
+  if(e.target.closest('#qNext')){Q.i++;Q.answered=false;renderQuiz();return}
+  const op=e.target.closest('[data-open]');
+  if(op)openSym(+op.dataset.open,[SYMS[+op.dataset.open]]);
+});
+
+/* ---------- Điều hướng ---------- */
+const VIEWS=['bieu-tuong','doc-chen','chen-thu','on-luyen'];
+function route(){
+  let h=location.hash.slice(1);if(!VIEWS.includes(h))h='bieu-tuong';
+  VIEWS.forEach(v=>{$('#v-'+v).hidden=v!==h;const a=$('[data-nav="'+v+'"]');if(v===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+renderFilters();renderGrid();renderCupView();renderBrew();renderQuiz();route();
+</script>
+</body>
+</html>
