@@ -142,6 +142,43 @@ main{padding-block:24px 56px}
 .sum{margin-top:6px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:.93rem}
 .ph{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border:1px dashed var(--line);border-radius:50%;color:var(--muted);text-align:center;padding:24px;font-size:.92rem}
 
+/* spreads */
+.t3-pick{margin:20px 0 6px}
+.t3-head{margin-top:20px}
+.t3-head h3{font-size:1.6rem}
+.t3-head p{margin-top:6px;max-width:66ch}
+.t3-opts{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end}
+.note a{color:var(--accent)}
+.mini{border:1px solid var(--line);border-bottom:3px solid var(--tc,var(--line));background:var(--surface);border-radius:8px;padding:6px 3px 5px;text-align:center;cursor:pointer;color:inherit;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.mini:hover{border-color:var(--muted);border-bottom-color:var(--tc,var(--muted))}
+.mini .g{font-size:1.6rem;height:2rem;display:flex;align-items:center;justify-content:center}
+.mini .g.txt{font-family:var(--f-display);font-size:1.4rem;color:var(--accent)}
+.mini .n{font-size:.7rem;line-height:1.2;overflow-wrap:anywhere}
+.mini.big{padding:10px 4px 8px}
+.mini.big .g{font-size:2.5rem;height:3rem}
+.mini.big .g.txt{font-size:2.1rem}
+.mini.big .n{font-size:.82rem;font-weight:500}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px}
+.mb{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.mb h4{font-family:var(--f-display);font-size:1.05rem;margin:0 0 8px}
+.minis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.msum{margin-top:8px;font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px}
+.msum span{display:inline-flex;align-items:center;gap:5px}
+.row7{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:10px;margin-top:18px}
+.t3-list{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px;max-width:72ch}
+.t3-list li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.t3-list .n{width:26px;height:26px;border-radius:13px;background:var(--accent);color:var(--accent-ink);font-size:.8rem;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.t3-list h4{font-family:var(--f-display);font-size:1.05rem;margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.t3-list p{font-size:.92rem;margin-top:2px}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:20px}
+.pyr .rowl{font-size:.82rem;color:var(--muted);text-align:center;margin-bottom:6px}
+.pyr .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pyr .mini{width:104px}
+.house{border:2px solid var(--accent);border-radius:10px;padding:12px 28px;text-align:center;background:var(--surface)}
+.house .hn{font-family:var(--f-display);font-size:1.4rem;font-weight:700}
+.house .he{font-size:.8rem;color:var(--muted)}
+.t3-sum{margin-top:18px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:.93rem;max-width:72ch}
+
 /* quiz */
 .quiz{max-width:640px;margin-top:20px}
 .qbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
@@ -174,10 +211,11 @@ footer{border-top:1px solid var(--line);padding-block:20px 36px;color:var(--mute
 
 <header class="top">
   <div class="wrap">
-    <div class="brand"><h1>Sổ Tay Lá Trà</h1><p>Biểu tượng, cách đọc chén và luyện đọc bằng tiếng Việt</p></div>
+    <div class="brand"><h1>Sổ Tay Lá Trà</h1><p>Biểu tượng, cách đọc chén, trải bài và luyện đọc bằng tiếng Việt</p></div>
     <nav class="nav" aria-label="Các mục">
       <a href="#bieu-tuong" data-nav="bieu-tuong">Biểu tượng</a>
       <a href="#doc-chen" data-nav="doc-chen">Cách đọc chén</a>
+      <a href="#trai-bai" data-nav="trai-bai">Trải bài</a>
       <a href="#chen-thu" data-nav="chen-thu">Chén thử</a>
       <a href="#on-luyen" data-nav="on-luyen">Ôn luyện</a>
     </nav>
@@ -188,6 +226,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 36px;color:var(--mute
   <section class="view" id="v-bieu-tuong">
     <h2 class="section-h">Từ điển biểu tượng</h2>
     <p class="lead">Những hình hay gặp khi nhìn vào bã trà còn lại trong chén. Tìm theo tên tiếng Việt, tiếng Anh hoặc từ khóa như “tin tức”, “tiền bạc”. Bấm vào một biểu tượng để xem ý nghĩa.</p>
+    <p class="lead">Danh sách bao quát phần lớn tên biểu tượng trong bộ bài Tea Leaf Fortune Cards, cùng vài hình khác như Rắn hay Neo. Ý nghĩa do trang tự viết theo cách hiểu phổ biến, không sao chép từ sách.</p>
     <div class="tools">
       <div>
         <label class="lbl" for="q">Tìm biểu tượng</label>
@@ -249,6 +288,22 @@ footer{border-top:1px solid var(--line);padding-block:20px 36px;color:var(--mute
       </div>
       <p class="note">Các vùng và mốc thời gian ở trên là cách hiểu phổ biến trong truyền thống đọc lá trà. Mỗi người hoặc trường phái có thể chia khác nhau, và chưa có bằng chứng khoa học cho việc đoán tương lai bằng bã trà. Hãy xem đây là hoạt động để thư giãn, trò chuyện và suy ngẫm.</p>
     </div>
+  </section>
+
+  <section class="view" id="v-trai-bai" hidden>
+    <h2 class="section-h">Trải bài</h2>
+    <p class="lead">Ba cách đọc theo cách làm của bộ bài Tea Leaf Fortune Cards: năm tới, tuần tới và kim tự tháp Astral House. Mỗi lần rút, trang lấy ngẫu nhiên các biểu tượng trong từ điển, để bạn luyện cách đọc nhiều hình cùng lúc.</p>
+    <div class="chips t3-pick" id="t3Chips" role="group" aria-label="Chọn cách trải bài"></div>
+    <div class="t3-head">
+      <h3 id="t3Name"></h3>
+      <p id="t3Desc"></p>
+    </div>
+    <div class="pr-act">
+      <div class="t3-opts" id="t3Opts"></div>
+      <button class="btn" id="t3Draw" type="button">Rút bài</button>
+    </div>
+    <div id="t3Res"></div>
+    <p class="note">Cách trải được mô tả theo trang giới thiệu bộ bài tại <a href="https://tarot.vn/tea-leaf-fortune-cards-sach-huong-dan-boi-tra/" target="_blank" rel="noopener">tarot.vn</a> (chỉ nêu tên ba cách) và các bài điểm sách, chưa phải nội dung sách gốc của Rae Hepburn. Nếu bạn có sách, hãy đối chiếu với sách. Các biểu tượng và ý nghĩa trên trang do trang này tự viết, không sao chép từ sách hay hình bài.</p>
   </section>
 
   <section class="view" id="v-chen-thu" hidden>
@@ -318,7 +373,7 @@ const RAW=[
 "🦢|Thiên nga|Swan|dv|tt|hòa hợp, duyên dáng, tình cảm|Mối quan hệ hài hòa, vẻ đẹp và sự trưởng thành lặng lẽ.",
 "🐇|Thỏ|Rabbit|dv|tl|nhút nhát, nhanh nhẹn, sinh sôi|Cần mạnh dạn hơn một chút, hoặc cơ hội nhỏ đang nảy nở nhanh.",
 "🕷️|Nhện|Spider|dv|tt|kiên nhẫn, sáng tạo, tài lộc|Thành quả được dệt dần bằng sự kiên nhẫn, thường gắn với tiền bạc từ lao động. Cũng có thể nói đến cảm giác bị vướng mắc.",
-"🐀|Chuột|Mouse|dv|cb|lo lắng nhỏ, hao hụt, cẩn thận|Những lo lắng nhỏ gặm mòn dần, hoặc hao hụt nhẹ về tiền và đồ đạc. Nên kiểm tra những việc vặt bị bỏ quên.",
+"🐁|Chuột nhắt|Mouse|dv|cb|lo lắng nhỏ, hao hụt, cẩn thận|Những lo lắng nhỏ gặm mòn dần, hoặc hao hụt nhẹ về tiền và đồ đạc. Nên kiểm tra những việc vặt bị bỏ quên.",
 "🦅|Đại bàng|Eagle|dv|tt|tầm nhìn, thành tựu, vươn cao|Tầm nhìn xa, tham vọng và khả năng đạt thành tựu lớn.",
 "🐻|Gấu|Bear|dv|tl|mạnh mẽ, bảo vệ, nóng nảy|Sức mạnh và sự bảo vệ, nhưng cũng nhắc kiểm soát tính nóng.",
 "🦌|Hươu|Deer|dv|tt|dịu dàng, nhạy cảm, thanh nhã|Sự dịu dàng và nhạy cảm. Một thời gian nên đi chậm, lắng nghe bản thân.",
@@ -348,7 +403,7 @@ const RAW=[
 "🔒|Khóa|Lock|dd|cb|giữ kín, hạn chế, bị chặn|Một điều bị giữ kín hoặc đang bị chặn lại. Cần tìm đúng cách hoặc đúng lúc để mở.",
 "⚖️|Cán cân|Scales|dd|tl|công bằng, cân nhắc, thỏa thuận|Cần cân nhắc cẩn thận hoặc một thỏa thuận công bằng. Cán cân nghiêng gợi sự mất cân bằng.",
 "🎁|Quà|Gift|dd|tt|bất ngờ, món quà, may mắn|Một điều bất ngờ dễ chịu, có thể là món quà hoặc cơ hội không mong đợi.",
-"✉️|Thư|Letter|dd|tt|tin tức, giao tiếp, lời nhắn|Có tin hoặc lời nhắn đang đến. Thư có viền đen thường được hiểu là tin nghiêm trọng hơn.",
+"✉️|Thư|Mail|dd|tt|tin tức, giao tiếp, lời nhắn|Có tin hoặc lời nhắn đang đến. Thư có viền đen thường được hiểu là tin nghiêm trọng hơn.",
 "🛡️|Khiên|Shield|dd|tl|bảo vệ, phòng thủ, che chắn|Bạn được bảo vệ, hoặc đang cần dựng ranh giới để tự bảo vệ.",
 "🏺|Bình|Jar|dd|tl|chứa đựng, dự trữ, tích lũy|Điều đang được tích lũy hoặc giữ lại, như tiền, cảm xúc hay ý tưởng.",
 "🧭|La bàn|Compass|dd|tt|phương hướng, lựa chọn, định hướng|Sắp có lúc bạn cần chọn hướng đi và sẽ tìm ra phương hướng.",
@@ -383,7 +438,147 @@ const RAW=[
 "👁️|Mắt|Eye|ng|tl|quan sát, cảnh giác, nhìn rõ|Cần quan sát kỹ hoặc có người đang để ý. Cũng gợi khả năng nhìn rõ sự thật.",
 "✋|Bàn tay|Hand|ng|tl|giúp đỡ, trao nhận, giữ chặt|Sự giúp đỡ hoặc trao nhận. Bàn tay mở gợi sự cho đi, bàn tay nắm gợi sự giữ chặt.",
 "👣|Dấu chân|Footprints|ng|tl|hành trình, theo dấu, lối đi|Hành trình đã và đang đi, hoặc một lối đi người khác đã đi qua.",
-"🧍|Hình người|Figure|ng|tl|gặp ai đó, vai trò, nhân vật|Có một người sắp xuất hiện hoặc có vai trò quan trọng. Hình gần quai thường là người quen."
+"🧍|Hình người|Figure|ng|tl|gặp ai đó, vai trò, nhân vật|Có một người sắp xuất hiện hoặc có vai trò quan trọng. Hình gần quai thường là người quen.",
+"😇|Thiên thần|Angel|ng|tt|che chở, tin tốt, dẫn dắt|Cảm giác được che chở hoặc một người giúp đỡ đến đúng lúc. Thường là tin tốt.",
+"🐜|Kiến|Ant|dv|tt|chăm chỉ, kiên trì, làm việc nhóm|Công việc đều đặn và sự phối hợp nhóm sẽ cho kết quả dần dần.",
+"🍎|Táo|Apple|tn|tt|sức khỏe, học hỏi, cám dỗ|Sự học hỏi và sức khỏe, đôi khi là một cám dỗ ngọt ngào cần cân nhắc.",
+"🏛️|Cổng vòm|Archway|dd|tt|ngưỡng cửa, chuyển tiếp, cơ hội|Bạn đang đứng trước một ngưỡng cửa để bước sang giai đoạn mới.",
+"🏹|Mũi tên|Arrow|dd|tl|hướng đi, mục tiêu, tin nhanh|Một hướng đi rõ ràng hoặc tin đến nhanh. Hãy xem mũi tên chỉ về đâu.",
+"🪓|Rìu|Axe|dd|cb|cắt bỏ, dứt khoát, dọn đường|Cần cắt bỏ điều thừa hoặc đưa ra quyết định dứt khoát.",
+"👜|Túi|Bag|dd|tl|mang theo, trách nhiệm, dự trữ|Điều bạn đang mang theo, như trách nhiệm, đồ đạc hay cơ hội.",
+"🛢️|Thùng gỗ|Barrel|dd|tl|dự trữ, ủ dần, tích lũy|Điều đang được tích trữ hoặc ủ dần theo thời gian.",
+"🧺|Giỏ|Basket|dd|tt|thu hoạch, đủ đầy, chia sẻ|Thu hoạch hoặc sự đủ đầy, có thứ đáng để chia sẻ.",
+"🦇|Dơi|Bat|dv|tl|điều ẩn, thay đổi âm thầm, nhìn qua bề ngoài|Có điều chưa rõ ràng, hoặc một thay đổi đang diễn ra âm thầm. Hãy nhìn qua vẻ bề ngoài.",
+"🪲|Bọ cánh cứng|Beetle|dv|tl|bền bỉ, chậm mà chắc, bảo vệ|Sự bền bỉ và tiến chậm. Một việc nhỏ cần được chú ý đúng lúc.",
+"🕊️|Chim bay|Bird – Flying|dv|tt|tin tức, tự do, chuyến đi|Tin đang đến hoặc cơ hội thoát khỏi sự gò bó, đi xa.",
+"🐤|Chim đậu|Bird – Perched|dv|tl|chờ đợi, quan sát, nghỉ ngơi|Điều đang chờ đúng thời điểm, hoặc một tin chưa tới.",
+"🥾|Giày bốt|Boot|dd|tl|hành trình, bước đi, việc nặng|Một chặng đường cần bền bỉ hoặc một việc nặng nhọc.",
+"💐|Bó hoa|Bouquet|tn|tt|chúc mừng, tình cảm, quà tặng|Lời chúc mừng, món quà hoặc tình cảm được gửi tới.",
+"🎀|Cung hoặc nơ|Bow|dd|tl|mục tiêu, món quà, gắn kết|Hình có thể là cây cung hoặc chiếc nơ. Cây cung gợi mục tiêu, chiếc nơ gợi món quà hoặc sự gắn kết. Hãy chọn nghĩa hợp với hình bạn thấy.",
+"🥣|Bát|Bowl|dd|tt|nuôi dưỡng, đủ đầy, chia sẻ|Sự nuôi dưỡng và đủ đầy.",
+"📦|Hộp|Box|dd|tl|giữ kín, món quà, cất giữ|Một điều được giữ kín hoặc một món quà chưa mở.",
+"🍞|Bánh mì|Bread|dd|tt|đủ ăn, cơ bản, chia sẻ|Những nhu cầu cơ bản được đáp ứng.",
+"🚧|Cầu gãy|Broken Bridge|dd|cb|gián đoạn, trở ngại, đi đường vòng|Một kết nối bị gián đoạn. Cần tìm đường khác thay vì cố đi thẳng.",
+"💔|Nhẫn đứt|Broken Ring|dd|cb|cam kết lung lay, chia xa, tổn thương|Một cam kết đang lung lay hoặc mối quan hệ cần được xem lại.",
+"🦴|Xương cầu may gãy|Broken Wishbone|dd|cb|điều ước chưa thành, thất vọng, đổi hướng|Một mong muốn khó thành như dự tính. Có thể cần đổi cách tiếp cận.",
+"🧹|Chổi|Broom|dd|tl|dọn dẹp, bắt đầu lại, kết thúc|Dọn bớt điều cũ để có chỗ cho điều mới.",
+"🐪|Lạc đà|Camel|dv|tl|bền sức, hành trình dài, gánh vác|Cần sức bền cho một chặng đường dài và biết tiết kiệm nguồn lực.",
+"🦯|Gậy chống|Cane|dd|tl|điểm tựa, nâng đỡ, cần giúp|Cần một điểm tựa hoặc sự hỗ trợ từ người khác.",
+"🚃|Xe ngựa|Carriage|dd|tt|hành trình, đồng hành, thoải mái|Một chuyến đi có người đồng hành hoặc việc tiến triển êm.",
+"🥕|Cà rốt|Carrot|tn|tl|động lực, phần thưởng, dụ dỗ|Một phần thưởng thúc đẩy bạn tiến lên. Hãy cân nhắc có đáng để đánh đổi không.",
+"⚰️|Quan tài|Casket|dd|cb|kết thúc, chia tay, chuyển hóa|Một chương khép lại. Hình này hiếm khi nói về cái chết thật.",
+"🐛|Sâu bướm|Caterpillar|dv|tt|chuẩn bị, kiên nhẫn, chuyển hóa|Một giai đoạn chuẩn bị âm thầm trước một thay đổi lớn.",
+"⛓️|Xích|Chain|dd|cb|ràng buộc, gắn kết, chuỗi sự kiện|Sự ràng buộc, trách nhiệm hoặc những việc nối tiếp nhau.",
+"🪑|Ghế trống|Chair – Empty|dd|tl|vắng mặt, chờ đợi, vị trí còn trống|Có người vắng mặt hoặc một vị trí đang chờ được lấp.",
+"💺|Ghế có người|Chair – Filled|dd|tl|có mặt, khách, vị trí đã có người|Có người xuất hiện hoặc vị trí đã có người ngồi.",
+"🦀|Móng vuốt|Claw|dv|cb|níu giữ, tranh giành, đau nhói|Điều đang níu giữ hoặc một tranh giành có thể gây tổn thương.",
+"♣️|Chùy hoặc chất Chuồn|Club|hk|tl|sức mạnh, nỗ lực, tranh đấu|Hình có thể là cây chùy hoặc ký hiệu lá bài. Gợi sức mạnh, nỗ lực hoặc một cuộc tranh đấu.",
+"🕸️|Mạng nhện|Cobweb|dv|cb|vướng mắc, bỏ quên, rắc rối nhỏ|Một việc bị bỏ quên lâu hoặc cảm giác bị vướng víu.",
+"⚱️|Cốc nứt|Cracked Cup|dd|cb|tình cảm rạn nứt, chưa trọn, cần sửa|Tình cảm hay mối quan hệ có vết rạn cần được quan tâm.",
+"🛏️|Nôi|Crib|dd|tt|trẻ nhỏ, khởi đầu mới, chăm sóc|Một đứa trẻ hoặc một dự án mới cần được chăm sóc.",
+"☕|Chén|Cup|dd|tt|nhận, tình cảm, chia sẻ|Điều đang được rót đầy: tình cảm, cơ hội hoặc sự chia sẻ.",
+"👨‍🦱|Người đàn ông tóc sẫm|Dark Man|ng|tl|một người đàn ông, quan hệ, ảnh hưởng|Một người đàn ông trong đời bạn, đang hoặc sắp có ảnh hưởng. Theo cách gọi truyền thống, “sẫm” hay “sáng” thường nói về màu tóc hoặc nét ngoại hình để phân biệt hai người, không hàm ý phẩm chất. Hình gần quai thường là người quen.",
+"👩‍🦱|Người phụ nữ tóc sẫm|Dark Woman|ng|tl|một người phụ nữ, quan hệ, ảnh hưởng|Một người phụ nữ trong đời bạn, đang hoặc sắp có ảnh hưởng. Cách gọi “sẫm” thường chỉ để phân biệt nét ngoại hình, không hàm ý phẩm chất. Hình gần quai thường là người quen.",
+"🗄️|Bàn làm việc|Desk|dd|tl|công việc, giấy tờ, học tập|Việc văn phòng, giấy tờ hoặc học hành.",
+"💎|Kim cương|Diamond|dd|tt|quý giá, bền vững, giá trị|Một giá trị quý và bền, có thể là một mối quan hệ hay cơ hội.",
+"🐩|Nhiều chó|Dogs|dv|tt|nhóm bạn, cộng đồng, hỗ trợ|Nhóm bạn bè hoặc sự hỗ trợ từ nhiều phía.",
+"🐕|Chó sủa|Dog – barking|dv|cb|cảnh báo, tranh cãi, lời gọi|Có điều đang cố báo cho bạn, hoặc một cuộc tranh cãi ồn ào.",
+"🐕‍🦺|Chó ở gần|Dog – Close up|dv|tt|bạn ở gần, trung thành, hỗ trợ|Người bạn hay sự giúp đỡ đang ở rất gần.",
+"🦮|Chó ở xa|Dog – far away|dv|tl|bạn ở xa, liên lạc muộn, chờ đợi|Một người bạn hoặc sự giúp đỡ còn ở xa, hoặc cần chờ lâu hơn.",
+"🐬|Cá heo|Dolphin|dv|tt|niềm vui, thông minh, dẫn đường|Niềm vui, sự hòa hợp và một người dẫn đường thân thiện.",
+"🚪|Cửa|Door|dd|tt|cơ hội, lối vào, chuyển tiếp|Một cánh cửa mở ra hoặc một lựa chọn bước qua. Cửa đóng gợi chưa phải lúc.",
+"👂|Tai|Ear|ng|tl|lắng nghe, tin đồn, tiếp nhận|Hãy lắng nghe kỹ, hoặc có chuyện đang được truyền tai nhau.",
+"🥚|Trứng|Egg|dd|tt|khởi đầu, tiềm năng, mong manh|Một khởi đầu đầy tiềm năng nhưng cần được bảo vệ.",
+"👱‍♂️|Người đàn ông tóc sáng|Fair Man|ng|tl|một người đàn ông, quan hệ, ảnh hưởng|Một người đàn ông trong đời bạn, đang hoặc sắp có ảnh hưởng. Cách gọi “sáng” chỉ để phân biệt nét ngoại hình với hình người đàn ông tóc sẫm, không hàm ý phẩm chất.",
+"👱‍♀️|Người phụ nữ tóc sáng|Fair Woman|ng|tl|một người phụ nữ, quan hệ, ảnh hưởng|Một người phụ nữ trong đời bạn, đang hoặc sắp có ảnh hưởng. Cách gọi “sáng” chỉ để phân biệt nét ngoại hình, không hàm ý phẩm chất.",
+"🌬️|Quạt|Fan|dd|tl|làm dịu, che giấu, thay đổi|Làm dịu tình hình, hoặc một điều đang được che bớt.",
+"🪶|Lông vũ|Feather|dd|tl|nhẹ nhàng, tự do, lời nhắn|Sự nhẹ nhàng hoặc điều không nặng nề như bạn lo.",
+"☝️|Ngón tay|Finger|ng|tl|chỉ dẫn, chỉ trích, hướng chú ý|Một sự chỉ dẫn hoặc lời chỉ trích. Hãy xem ngón tay chỉ về đâu.",
+"🧨|Pháo|Firecracker|dd|tt|ăn mừng, ồn ào, bùng nổ|Tin vui ồn ào hoặc một cú nổ ngắn.",
+"🚩|Cờ|Flag|dd|tl|mục tiêu, lập trường, cảnh báo|Một mốc đã đạt, một lập trường, hoặc dấu hiệu cảnh báo.",
+"🎶|Sáo|Flute|dd|tt|hòa nhã, lời êm tai, thư thái|Sự hòa nhã, lời nói êm dịu.",
+"🪰|Ruồi|Fly|dv|cb|phiền toái nhỏ, quấy rầy, lặp lại|Những phiền toái nhỏ lặp đi lặp lại cần xử lý sớm.",
+"🌲|Rừng|Forest|tn|tl|lạc lối, che chở, thử thách|Một vùng rậm rạp: dễ lạc hướng nhưng cũng có chỗ che chở.",
+"🍀|Cỏ bốn lá|Four-leaf Clover|tn|tt|may mắn, hiếm có, cơ hội|May mắn hiếm có hoặc cơ hội bất ngờ.",
+"🦊|Cáo|Fox|dv|tl|khôn khéo, mưu mẹo, đề phòng|Sự khéo léo, nhưng cũng cần cẩn thận với người nói một đằng làm một nẻo.",
+"🍳|Chảo|Frying Pan|dd|tl|nóng nảy, việc bếp núc, gia đình|Tình huống nóng, hoặc việc bếp núc và chuyện trong nhà.",
+"🔻|Phễu|Funnel|dd|tl|thu hẹp, dẫn dòng, chọn lọc|Mọi thứ đang được thu hẹp và dẫn về một hướng. Cần chọn lọc điều quan trọng.",
+"🧑‍⚖️|Búa gỗ|Gavel|dd|tl|phán quyết, quyết định, pháp lý|Một quyết định cuối cùng hoặc chuyện giấy tờ, pháp lý.",
+"🥁|Cồng|Gong|dd|tt|thông báo, bắt đầu, vang xa|Một thông báo hoặc điều đáng chú ý sắp vang lên.",
+"🐠|Cá vàng|Goldfish|dv|tt|may mắn, tài lộc, nhẹ nhàng|May mắn và tài lộc nhỏ, một giai đoạn thư thái.",
+"🍇|Nho|Grapes|tn|tt|dồi dào, thu hoạch, niềm vui|Sự dồi dào và thành quả đã chín.",
+"🦗|Châu chấu|Grasshopper|dv|tt|bước nhảy, cơ hội, tiến nhanh|Một bước tiến nhảy vọt hoặc cơ hội cần nắm bắt nhanh.",
+"🏝️|Võng|Hammock|dd|tl|nghỉ ngơi, thư giãn, trì hoãn|Cần nghỉ ngơi, nhưng đừng nghỉ quá lâu.",
+"🤝|Bắt tay|Handshake|ng|tt|thỏa thuận, hợp tác, hòa giải|Một thỏa thuận hoặc sự hợp tác sắp thành.",
+"🎼|Đàn hạc|Harp|dd|tt|hòa hợp, dịu dàng, an ủi|Sự hòa hợp và an ủi, thường gắn với cảm xúc nhẹ nhàng.",
+"🌾|Đống rơm|Haystack|tn|tl|dự trữ, tìm trong đống lộn xộn, thu hoạch|Điều quý có thể nằm lẫn giữa nhiều thứ nhỏ, hoặc là dự trữ cho mùa sau.",
+"🌄|Đồi|Hills|tn|tl|chặng leo, tiến dần, tầm nhìn|Một chặng tiến lên từng bước, tầm nhìn sẽ rộng hơn khi lên cao.",
+"🧲|Móng ngựa|Horseshoe|dd|tt|may mắn, bảo hộ, bền vững|May mắn và sự che chở. Móng ngựa mở lên thường được xem là giữ được may mắn.",
+"🖋️|Lọ mực|Inkpot|dd|tl|viết lách, ý tưởng, giao ước|Ý tưởng sắp được viết ra hoặc một giao ước giấy tờ.",
+"🍶|Bình rót|Jug|dd|tt|rót đầy, chia sẻ, nuôi dưỡng|Có điều đang được rót đầy hoặc chia sẻ.",
+"🦘|Chuột túi|Kangaroo|dv|tt|nhảy vọt, chăm lo gia đình, tiến tới|Tiến về phía trước và chăm lo cho người thân.",
+"🪁|Diều|Kite|dd|tt|tự do, cao vọng, được nâng đỡ|Hoài bão bay cao khi có gió thuận, hãy giữ chắc sợi dây.",
+"🪢|Nút thắt|Knot|dd|cb|rắc rối, gắn bó, cần tháo gỡ|Một việc rối cần kiên nhẫn tháo gỡ, hoặc mối gắn bó chặt chẽ.",
+"🦵|Chân|Leg|ng|tl|di chuyển, nền tảng, bước đi|Sự di chuyển hoặc điểm tựa đang nâng đỡ bạn.",
+"🌼|Hoa huệ|Lily|tn|tt|thuần khiết, thanh thản, tưởng nhớ|Sự thanh thản, đôi khi là điều gợi nhớ người hoặc việc đã qua.",
+"🦁|Sư tử|Lion|dv|tt|dũng khí, lãnh đạo, uy quyền|Sự can đảm và vai trò dẫn dắt.",
+"🦞|Tôm hùm|Lobster|dv|tl|vỏ cứng, khó chạm, tự vệ|Bạn hoặc ai đó đang giữ lớp vỏ cứng. Cần kiên nhẫn để chạm tới điều bên trong.",
+"👨|Người đàn ông|Man|ng|tl|một người đàn ông, quan hệ, ảnh hưởng|Một người đàn ông trong đời bạn. Hình rõ và gần quai thường là người quen.",
+"💰|Đường tiền bạc|Money Path|hk|tt|tài lộc, thu nhập, cơ hội|Một đường đi liên quan đến tiền bạc và nguồn thu. Hãy xem đường thẳng hay quanh co.",
+"🛤️|Đường núi|Mountain Road|hk|tl|chặng khó, tiến lên, kiên trì|Một chặng đường nhiều dốc, cần kiên trì và đi từng bước.",
+"🐎|Con la|Mule|dv|tl|bướng bỉnh, bền bỉ, gánh nặng|Sự bướng bỉnh hoặc một gánh nặng cần mang, đổi lại là sự bền bỉ.",
+"🪡|Kim chỉ|Needle & Thread|dd|tl|sửa chữa, kết nối, khéo léo|Việc vá lại, kết nối hoặc một công việc tỉ mỉ.",
+"🐣|Tổ chim|Nest|dv|tt|gia đình, an toàn, ấp ủ|Một nơi an toàn và những điều đang được ấp ủ.",
+"👴|Người đàn ông lớn tuổi|Older Man|ng|tl|một người đàn ông lớn tuổi, kinh nghiệm, lời khuyên|Một người đàn ông có tuổi hoặc nhiều kinh nghiệm, có thể đưa ra lời khuyên.",
+"👵|Người phụ nữ lớn tuổi|Older Woman|ng|tl|một người phụ nữ lớn tuổi, kinh nghiệm, lời khuyên|Một người phụ nữ có tuổi hoặc nhiều kinh nghiệm, có thể đưa ra lời khuyên.",
+"🪣|Xô|Pail|dd|tl|mang nước, việc đều đặn, chứa đựng|Một việc đều đặn cần làm, hoặc điều đang được chứa đựng.",
+"🦜|Vẹt|Parrot|dv|tl|lời đồn, nhắc lại, giao tiếp|Chuyện được truyền miệng hoặc lời nói lặp lại. Hãy xem lại nguồn tin.",
+"🦚|Công|Peacock|dv|tl|phô trương, vẻ đẹp, tự hào|Vẻ đẹp và sự tự hào, nhưng nên cẩn thận với sự phô trương.",
+"🐖|Lợn|Pig|dv|tt|no đủ, sung túc, hưởng thụ|Sự no đủ và thịnh vượng, cũng nhắc đừng quá buông thả.",
+"🧷|Kim băng|Pin|dd|tl|giữ tạm, sửa tạm, chuyện nhỏ|Giữ mọi thứ lại với nhau tạm thời, hoặc một chuyện nhỏ gây khó chịu.",
+"🍍|Dứa|Pineapple|tn|tt|hiếu khách, chào đón, ngọt ngào|Sự chào đón và lòng hiếu khách.",
+"👛|Ví|Purse|dd|tl|tiền bạc, chi tiêu, riêng tư|Chuyện tiền bạc cá nhân.",
+"✒️|Bút lông ngỗng|Quill|dd|tt|viết, giấy tờ, giao ước|Một văn bản, lá thư hoặc giao ước sắp được viết.",
+"🐏|Cừu đực|Ram|dv|tl|dẫn đầu, quyết liệt, khởi xướng|Sự quyết liệt và vai trò khởi xướng, đôi khi hơi húc đầu.",
+"🌹|Hoa hồng|Rose|tn|tt|tình yêu, vẻ đẹp, gai góc|Tình cảm đẹp nhưng có thể có chút gai góc.",
+"🌊🐴|Cá ngựa|Sea Horse|dv|tt|nhẹ nhàng, bền bỉ, tình cảm|Sự dịu dàng và bền bỉ, thường gắn với tình cảm âm thầm.",
+"🦈|Cá mập|Shark|dv|cb|đối thủ, rủi ro, tham lam|Một đối thủ mạnh hoặc rủi ro tài chính cần đề phòng.",
+"💀|Đầu lâu|Skull|dd|cb|kết thúc, nguy hiểm, lời nhắc|Lời nhắc về giới hạn hoặc một điều cần chấm dứt. Hình này hiếm khi nói về cái chết thật.",
+"🔱|Giáo|Spear|dd|cb|xung đột, mục tiêu, tấn công|Một cuộc đối đầu hoặc sự nhắm thẳng vào mục tiêu.",
+"🪄|Quyền trượng|Staff|dd|tl|quyền lực, chống đỡ, dẫn đường|Một điểm tựa hoặc vai trò dẫn dắt.",
+"🍼|Cò|Stork|dv|tt|tin vui, người mới đến, khởi đầu|Tin vui hoặc sự xuất hiện của người, dự án mới.",
+"🌅|Bình minh|Sunrise|tn|tt|khởi đầu, hy vọng, ngày mới|Một ngày mới và sự khởi đầu đầy hy vọng.",
+"🍽️|Bàn|Table|dd|tt|sum họp, thỏa thuận, bữa ăn|Cuộc gặp mặt, bàn bạc hoặc bữa ăn chung.",
+"🍺|Cốc bia lớn|Tankard|dd|tt|tiệc tùng, bạn bè, thư giãn|Một buổi tụ họp, thư giãn cùng bạn bè.",
+"🎯|Tâm bia|Target|dd|tt|mục tiêu, tập trung, đạt được|Mục tiêu rõ ràng và sự tập trung.",
+"🫖|Ấm trà|Teapot|dd|tt|tiếp đón, trò chuyện, an ủi|Cuộc trò chuyện ấm áp hoặc việc chăm sóc lẫn nhau.",
+"⚜️|Ngai vàng|Throne|dd|tt|quyền lực, vị trí cao, trách nhiệm|Một vị trí cao đi kèm trách nhiệm.",
+"🐅|Hổ|Tiger|dv|tl|sức mạnh, nguy hiểm, quyết liệt|Sức mạnh dữ dội: hành động quyết liệt hoặc một đối thủ đáng gờm.",
+"🔦|Đuốc|Torch|dd|tt|soi sáng, dẫn đường, tìm kiếm|Sự soi sáng và dẫn đường trong lúc chưa rõ.",
+"🗼|Tháp|Tower|dd|tl|tham vọng, vị trí cao, nguy cơ|Hoài bão vươn cao, nhưng cũng nhắc nền móng phải vững.",
+"🌷|Hoa tulip|Tulip|tn|tt|tình cảm, nở rộ, mùa xuân|Tình cảm và niềm vui đang nở rộ.",
+"🦃|Gà tây|Turkey|dv|tl|sum họp, tự hào, dịp lễ|Một dịp sum họp hoặc sự phô trương nhẹ.",
+"🦄|Kỳ lân|Unicorn|dv|tt|điều kỳ diệu, thuần khiết, hiếm gặp|Một điều hiếm và đẹp, hoặc niềm tin nên giữ.",
+"V|Chữ V|V|cs|tl|chiến thắng, hướng lên, dấu hiệu|Có thể là chữ cái đầu của một tên, hoặc dấu hiệu chiến thắng và hướng lên.",
+"🏞️|Thung lũng|Valley|tn|tl|giai đoạn thấp, nghỉ ngơi, che chở|Một giai đoạn lắng xuống, vừa nghỉ ngơi vừa chuẩn bị leo lên.",
+"🪴|Lọ hoa|Vase|dd|tt|vẻ đẹp, giữ gìn, tặng quà|Một điều đẹp được giữ gìn hoặc món quà trang trí.",
+"🌿|Dây leo|Vine|tn|tt|phát triển, bám víu, gắn kết|Sự phát triển nhờ bám vào điều vững, hoặc sự gắn bó.",
+"🦤|Kền kền|Vulture|dv|cb|kẻ lợi dụng, hao hụt, chờ cơ hội|Cẩn thận với người chờ cơ hội lợi dụng, hoặc tài nguyên đang hao hụt.",
+"🧱|Tường|Wall|dd|cb|rào cản, bảo vệ, ngăn cách|Một rào cản hoặc ranh giới. Có thể là che chắn, cũng có thể là ngăn cách.",
+"📐|Cái nêm|Wedge|dd|tl|tách ra, chen vào, mở lối|Một thứ chen vào làm tách hai bên, hoặc mở ra một lối đi.",
+"🎋|Liễu rủ|Weeping Willow|tn|tl|buồn, tiếc nuối, chữa lành|Nỗi buồn lắng xuống cùng sự chữa lành chậm rãi.",
+"🕳️|Giếng|Well|dd|tl|nguồn, chiều sâu, ước nguyện|Một nguồn sâu: tình cảm, tiền bạc hay ý tưởng.",
+"🐋|Cá voi|Whale|dv|tt|tầm vóc lớn, chiều sâu, bao dung|Một điều lớn lao, chiều sâu cảm xúc hoặc sự hỗ trợ lớn.",
+"🎡|Bánh xe|Wheel|dd|tl|chu kỳ, vận may, tiến lên|Một chu kỳ đang xoay: có lúc lên, có lúc xuống.",
+"🎐|Chuông gió|Windchimes|dd|tt|nhẹ nhàng, tin lành, thư giãn|Tin lành nhẹ nhàng hoặc một khoảng thư giãn.",
+"🦴|Xương cầu may|Wishbone|dd|tt|điều ước, may mắn, hy vọng|Một điều ước có cơ hội thành.",
+"👩|Người phụ nữ|Woman|ng|tl|một người phụ nữ, quan hệ, ảnh hưởng|Một người phụ nữ trong đời bạn. Hình rõ và gần quai thường là người quen.",
+"🏵️|Vòng hoa|Wreath|tn|tl|chiến thắng, lễ kỷ niệm, tưởng nhớ|Một dịp chúc mừng hoặc tưởng nhớ, tùy hình đi kèm.",
+"🐮|Ách|Yoke|dd|cb|gánh nặng chung, ràng buộc, chung sức|Gánh nặng chia cho hai bên hoặc một trách nhiệm ràng buộc.",
+"🧑|Người đàn ông trẻ|Younger Man|ng|tl|một người trẻ, quan hệ, tin tức|Một người đàn ông trẻ trong đời bạn hoặc tin tức do người trẻ mang đến.",
+"🙍‍♀️|Người phụ nữ trẻ|Younger Woman|ng|tl|một người trẻ, quan hệ, tin tức|Một người phụ nữ trẻ trong đời bạn hoặc tin tức do người trẻ mang đến.",
+"⛺|Lều|Tent|dd|tl|tạm thời, nơi trú, di chuyển|Một chỗ trú tạm hoặc giai đoạn đang di chuyển, chưa ổn định lâu dài.",
+"🐀|Chuột cống|Rat|dv|cb|hao hụt, lén lút, lo toan|Hao hụt âm thầm hoặc một người không đáng tin. Hãy kiểm tra những chỗ bị bỏ quên."
 ];
 const SYMS=RAW.map((s,i)=>{const [g,vi,en,cat,tone,kw,mean]=s.split('|');return {id:i,g,vi,en,cat,tone,kw:kw.split(', '),mean,txt:/^[A-Za-z0-9?]/.test(g)}});
 const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'d').toLowerCase();
@@ -556,6 +751,72 @@ function renderBrew(){
 $('#brewBtn').addEventListener('click',brew);
 $('#prList').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openSym(+b.dataset.open,cup?cup.placed.map(p=>p.s):null)});
 
+/* ---------- Trải bài ---------- */
+const HOUSES=[['Tình yêu','Love'],['Hôn nhân','Marriage'],['Thành công','Success'],['Sự nghiệp','Career'],['Tài lộc','Wealth'],['Hạnh phúc','Happiness']];
+const SPREAD3=[
+  {id:'year',name:'Bói cho năm tới',desc:'Mỗi tháng trong 12 tháng tới nhận 4 biểu tượng. Hãy đọc 4 hình của cùng một tháng như một bức tranh nhỏ: tháng nào nghiêng về tiền bạc, quan hệ, may mắn hay trở ngại. Nên bắt đầu bằng cách trải này nếu bạn mới làm quen.'},
+  {id:'week',name:'Bói cho tuần tới',desc:'Rút 7 biểu tượng và đọc chúng như một câu chuyện liền mạch, không gán cứng mỗi hình cho một ngày. Hãy tìm xem câu chuyện bắt đầu thế nào, có bước ngoặt nào, và kết thúc ra sao.'},
+  {id:'astral',name:'Kim tự tháp Astral House',desc:'Chọn một lĩnh vực bạn muốn tìm hiểu làm đỉnh kim tự tháp, rồi rút ba hàng biểu tượng gồm 2, 3 và 4 hình bên dưới. Theo một bài điểm sách, mỗi hàng nói về điều có thể xảy ra trong khoảng thời gian tương ứng với số hình của hàng đó, còn đơn vị là ngày, tuần hay tháng thì do người đọc chọn.'}
+];
+let t3id='year',t3=null;
+const t3Count=a=>{const c={tt:0,tl:0,cb:0};a.forEach(s=>c[s.tone]++);return c};
+const t3Msum=a=>{const c=t3Count(a);return `<span class="t-tt"><span class="dot" style="background:var(--tc)"></span>${c.tt} thuận</span><span class="t-tl"><span class="dot" style="background:var(--tc)"></span>${c.tl} tùy</span><span class="t-cb"><span class="dot" style="background:var(--tc)"></span>${c.cb} lưu ý</span>`};
+const mini=(s,big)=>`<button type="button" class="mini t-${s.tone}${big?' big':''}" data-open="${s.id}" aria-label="${esc(s.vi)}, ${esc(s.en)}"><span class="g${s.txt?' txt':''}">${s.txt?esc(s.g):'<span class="emo">'+s.g+'</span>'}</span><span class="n">${esc(s.vi)}</span></button>`;
+function renderT3Opts(){
+  const el=$('#t3Opts');
+  if(t3id==='year'){
+    const now=new Date(),cur=now.getMonth(),yr=now.getFullYear();
+    const opts=Array.from({length:12},(_,i)=>{const m=(cur+i)%12,y=yr+Math.floor((cur+i)/12);return `<option value="${i}">Tháng ${m+1}/${y}</option>`}).join('');
+    el.innerHTML=`<div><label class="lbl" for="oStart">Bắt đầu từ</label><select class="sel" id="oStart">${opts}</select></div>`;
+  }else if(t3id==='astral'){
+    el.innerHTML=`<div><label class="lbl" for="oHouse">Lĩnh vực ở đỉnh</label><select class="sel" id="oHouse">${HOUSES.map((h,i)=>`<option value="${i}">${h[0]} (${h[1]})</option>`).join('')}</select></div><div><label class="lbl" for="oUnit">Đơn vị thời gian</label><select class="sel" id="oUnit"><option value="ngày">Ngày</option><option value="tuần" selected>Tuần</option><option value="tháng">Tháng</option></select></div>`;
+  }else el.innerHTML='';
+}
+function renderT3Head(){
+  const s=SPREAD3.find(x=>x.id===t3id);
+  $('#t3Name').textContent=s.name;$('#t3Desc').textContent=s.desc;
+  $('#t3Chips').innerHTML=SPREAD3.map(x=>`<button type="button" class="chip" data-t3="${x.id}" aria-pressed="${x.id===t3id}">${esc(x.name)}</button>`).join('');
+  renderT3Opts();
+}
+function drawT3(){
+  const deck=shuffle(SYMS.slice());
+  if(t3id==='year'){
+    t3={id:'year',months:Array.from({length:12},(_,i)=>deck.slice(i*4,i*4+4))};
+  }else if(t3id==='week'){
+    t3={id:'week',cards:deck.slice(0,7)};
+  }else{
+    t3={id:'astral',rows:[deck.slice(0,2),deck.slice(2,5),deck.slice(5,9)]};
+  }
+  renderT3Res();
+}
+function renderT3Res(){
+  const el=$('#t3Res');
+  if(!t3||t3.id!==t3id){el.innerHTML='<div class="empty">Bấm “Rút bài” để bắt đầu.</div>';return}
+  if(t3.id==='year'){
+    const start=+($('#oStart')?$('#oStart').value:0),now=new Date(),cur=now.getMonth(),yr=now.getFullYear();
+    el.innerHTML=`<div class="mgrid">${t3.months.map((arr,i)=>{
+      const k=(start+i),m=(cur+k)%12,y=yr+Math.floor((cur+k)/12);
+      return `<div class="mb"><h4>Tháng ${m+1}/${y}</h4><div class="minis">${arr.map(s=>mini(s)).join('')}</div><div class="msum">${t3Msum(arr)}</div></div>`;
+    }).join('')}</div>`;
+  }else if(t3.id==='week'){
+    const c=t3Count(t3.cards);
+    el.innerHTML=`<div class="row7">${t3.cards.map(s=>mini(s,true)).join('')}</div><ol class="t3-list">${t3.cards.map((s,i)=>`<li><span class="n">${i+1}</span><div><h4><span>${esc(s.vi)}</span><span class="tone t-${s.tone}"><span class="dot"></span>${TONE[s.tone]}</span></h4><p>${esc(s.mean)}</p></div></li>`).join('')}</ol><div class="t3-sum">Tuần này có ${c.tt} hình thuận, ${c.tl} hình tùy bối cảnh và ${c.cb} hình cần lưu ý. Hãy thử kể thành một câu chuyện ngắn từ hình số 1 đến hình số 7.</div>`;
+  }else{
+    const hi=+($('#oHouse')?$('#oHouse').value:0),unit=$('#oUnit')?$('#oUnit').value:'tuần',h=HOUSES[hi];
+    el.innerHTML=`<div class="pyr"><div class="house"><div class="hn">${h[0]}</div><div class="he">${h[1]}</div></div>${t3.rows.map(r=>`<div><div class="rowl">${r.length} hình, khoảng ${r.length} ${unit}</div><div class="row">${r.map(s=>mini(s,true)).join('')}</div></div>`).join('')}</div><div class="t3-sum">Đọc từ trên xuống: lĩnh vực ở đỉnh là chủ đề, ba hàng bên dưới cho thấy điều gì có thể diễn ra gần hay xa hơn. Cách gắn số hình với khoảng thời gian lấy từ một bài điểm sách, bạn nên đối chiếu với sách gốc.</div>`;
+  }
+}
+function t3Flat(){
+  if(!t3)return null;
+  if(t3.id==='year')return t3.months.flat();
+  if(t3.id==='week')return t3.cards;
+  return t3.rows.flat();
+}
+$('#t3Chips').addEventListener('click',e=>{const b=e.target.closest('[data-t3]');if(!b)return;t3id=b.dataset.t3;renderT3Head();renderT3Res()});
+$('#t3Draw').addEventListener('click',drawT3);
+$('#t3Opts').addEventListener('change',()=>{if(t3&&t3.id===t3id)renderT3Res()});
+$('#t3Res').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){lastFocus=b;openSym(+b.dataset.open,t3Flat())}});
+
 /* ---------- Ôn luyện ---------- */
 let Q=null;
 function startQuiz(){
@@ -595,14 +856,14 @@ $('#quiz').addEventListener('click',e=>{
 });
 
 /* ---------- Điều hướng ---------- */
-const VIEWS=['bieu-tuong','doc-chen','chen-thu','on-luyen'];
+const VIEWS=['bieu-tuong','doc-chen','trai-bai','chen-thu','on-luyen'];
 function route(){
   let h=location.hash.slice(1);if(!VIEWS.includes(h))h='bieu-tuong';
   VIEWS.forEach(v=>{$('#v-'+v).hidden=v!==h;const a=$('[data-nav="'+v+'"]');if(v===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
-renderFilters();renderGrid();renderCupView();renderBrew();renderQuiz();route();
+renderFilters();renderGrid();renderCupView();renderT3Head();renderT3Res();renderBrew();renderQuiz();route();
 </script>
 </body>
 </html>
