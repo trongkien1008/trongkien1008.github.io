@@ -472,143 +472,148 @@
             </div>
 
             <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Portfolio items will be dynamically added or filtered here -->
-                <div class="portfolio-item group" data-category="branding">
-                    <div class="relative overflow-hidden rounded-lg shadow-lg">
-                        <img src="assets/p_band2.png" alt="Dự án Branding"
-                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
-                        <div
-                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-white text-xl font-bold px-4 text-center"
-                                data-lang-key="portfolio.item1.title">Branding Collection</h3>
-                        </div>
+                <div class="portfolio-item" data-category="branding">
+                    <button type="button" class="portfolio-open" aria-haspopup="dialog" aria-labelledby="pf-title-1">
+                        <span class="portfolio-frame">
+                            <img src="assets/p_band2.png" alt="Bộ sưu tập logo cho nhiều thương hiệu và tổ chức" width="600" height="400" loading="lazy" decoding="async">
+                            <span class="portfolio-overlay" aria-hidden="true"><i data-lucide="zoom-in" class="w-8 h-8"></i></span>
+                        </span>
+                    </button>
+                    <div class="portfolio-caption">
+                        <h3 id="pf-title-1" class="portfolio-title text-lg font-bold text-slate-800" data-lang-key="portfolio.item1.title">Branding Collection</h3>
+                        <span class="portfolio-tag" data-lang-key="portfolio.filter.branding">Branding</span>
                     </div>
                 </div>
-                <div class="portfolio-item group" data-category="social">
-                    <div class="relative overflow-hidden rounded-lg shadow-lg">
-                        <img src="assets/p_band10.png" alt="Dự án Social Media"
-                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
-                        <div
-                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-white text-xl font-bold px-4 text-center"
-                                data-lang-key="portfolio.item2.title">Poster Sự Kiện</h3>
-                        </div>
+                <div class="portfolio-item" data-category="social">
+                    <button type="button" class="portfolio-open" aria-haspopup="dialog" aria-labelledby="pf-title-2">
+                        <span class="portfolio-frame">
+                            <img src="assets/p_band10.png" alt="Poster giải golf FIDT 2025 phần quà tài trợ và poster khuyến mãi golf" width="600" height="400" loading="lazy" decoding="async">
+                            <span class="portfolio-overlay" aria-hidden="true"><i data-lucide="zoom-in" class="w-8 h-8"></i></span>
+                        </span>
+                    </button>
+                    <div class="portfolio-caption">
+                        <h3 id="pf-title-2" class="portfolio-title text-lg font-bold text-slate-800" data-lang-key="portfolio.item2.title">Poster Golf &amp; Khuyến Mãi</h3>
+                        <span class="portfolio-tag" data-lang-key="portfolio.filter.social">Social Media</span>
                     </div>
                 </div>
-                <div class="portfolio-item group" data-category="pod">
-                    <div class="relative overflow-hidden rounded-lg shadow-lg">
-                        <img src="assets/p_band6.png" alt="Thiết kế áo"
-                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
-                        <div
-                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-white text-xl font-bold px-4 text-center"
-                                data-lang-key="portfolio.item3.title">Áo Local Brand</h3>
-                        </div>
+                <div class="portfolio-item" data-category="pod">
+                    <button type="button" class="portfolio-open" aria-haspopup="dialog" aria-labelledby="pf-title-3">
+                        <span class="portfolio-frame">
+                            <img src="assets/p_band6.png" alt="Thiết kế áo thun local brand A Kòi với hai nhân vật trên nền chữ A KÒI" width="600" height="400" loading="lazy" decoding="async">
+                            <span class="portfolio-overlay" aria-hidden="true"><i data-lucide="zoom-in" class="w-8 h-8"></i></span>
+                        </span>
+                    </button>
+                    <div class="portfolio-caption">
+                        <h3 id="pf-title-3" class="portfolio-title text-lg font-bold text-slate-800" data-lang-key="portfolio.item3.title">Áo Local Brand</h3>
+                        <span class="portfolio-tag" data-lang-key="portfolio.filter.pod">POD Design</span>
                     </div>
                 </div>
-                <div class="portfolio-item group" data-category="photo">
-                    <div class="relative overflow-hidden rounded-lg shadow-lg">
-                        <img src="assets/p_band3.png" alt="Ảnh chân dung"
-                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
-                        <div
-                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-white text-xl font-bold px-4 text-center"
-                                data-lang-key="portfolio.item4.title">Ảnh Chân Dung</h3>
-                        </div>
+                <div class="portfolio-item" data-category="photo">
+                    <button type="button" class="portfolio-open" aria-haspopup="dialog" aria-labelledby="pf-title-4">
+                        <span class="portfolio-frame">
+                            <img src="assets/p_band3.png" alt="Bộ ảnh chân dung và phong cảnh ghép dạng ảnh in treo tường" width="600" height="400" loading="lazy" decoding="async">
+                            <span class="portfolio-overlay" aria-hidden="true"><i data-lucide="zoom-in" class="w-8 h-8"></i></span>
+                        </span>
+                    </button>
+                    <div class="portfolio-caption">
+                        <h3 id="pf-title-4" class="portfolio-title text-lg font-bold text-slate-800" data-lang-key="portfolio.item4.title">Ảnh Chân Dung</h3>
+                        <span class="portfolio-tag" data-lang-key="portfolio.filter.photo">Nhiếp Ảnh</span>
                     </div>
                 </div>
-                <div class="portfolio-item group" data-category="social">
-                    <div class="relative overflow-hidden rounded-lg shadow-lg">
-                        <img src="assets/p_band11.png" alt="Poster Phim"
-                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
-                        <div
-                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-white text-xl font-bold px-4 text-center"
-                                data-lang-key="portfolio.item5.title">Poster Sự Kiện</h3>
-                        </div>
+                <div class="portfolio-item" data-category="social">
+                    <button type="button" class="portfolio-open" aria-haspopup="dialog" aria-labelledby="pf-title-5">
+                        <span class="portfolio-frame">
+                            <img src="assets/p_band11.png" alt="Poster sự kiện giải trí DJ và poster ngày hội tuyển dụng" width="600" height="400" loading="lazy" decoding="async">
+                            <span class="portfolio-overlay" aria-hidden="true"><i data-lucide="zoom-in" class="w-8 h-8"></i></span>
+                        </span>
+                    </button>
+                    <div class="portfolio-caption">
+                        <h3 id="pf-title-5" class="portfolio-title text-lg font-bold text-slate-800" data-lang-key="portfolio.item5.title">Poster Sự Kiện &amp; Tuyển Dụng</h3>
+                        <span class="portfolio-tag" data-lang-key="portfolio.filter.social">Social Media</span>
                     </div>
                 </div>
-                <div class="portfolio-item group" data-category="photo">
-                    <div class="relative overflow-hidden rounded-lg shadow-lg">
-                        <img src="assets/p_band4.png" alt="Ảnh ẩm thực"
-                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
-                        <div
-                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-white text-xl font-bold px-4 text-center"
-                                data-lang-key="portfolio.item6.title">Ảnh Ẩm Thực</h3>
-                        </div>
+                <div class="portfolio-item" data-category="photo">
+                    <button type="button" class="portfolio-open" aria-haspopup="dialog" aria-labelledby="pf-title-6">
+                        <span class="portfolio-frame">
+                            <img src="assets/p_band4.png" alt="Bộ ảnh ẩm thực các món salad, bít tết và đồ nướng" width="600" height="400" loading="lazy" decoding="async">
+                            <span class="portfolio-overlay" aria-hidden="true"><i data-lucide="zoom-in" class="w-8 h-8"></i></span>
+                        </span>
+                    </button>
+                    <div class="portfolio-caption">
+                        <h3 id="pf-title-6" class="portfolio-title text-lg font-bold text-slate-800" data-lang-key="portfolio.item6.title">Ảnh Ẩm Thực</h3>
+                        <span class="portfolio-tag" data-lang-key="portfolio.filter.photo">Nhiếp Ảnh</span>
                     </div>
                 </div>
-                <!-- Website Item 1 -->
-                <div class="portfolio-item group" data-category="website">
-                    <div class="relative overflow-hidden rounded-lg shadow-lg">
-                        <img src="assets/p_band7.png" alt="Dự án Website"
-                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
-                        <div
-                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-white text-xl font-bold px-4 text-center"
-                                data-lang-key="portfolio.item7.title">Thiết Kế Website</h3>
-                        </div>
+                <div class="portfolio-item" data-category="website">
+                    <button type="button" class="portfolio-open" aria-haspopup="dialog" aria-labelledby="pf-title-7">
+                        <span class="portfolio-frame">
+                            <img src="assets/p_band7.png" alt="Banner quảng bá dịch vụ nâng cấp website cho A.Yersin" width="600" height="400" loading="lazy" decoding="async">
+                            <span class="portfolio-overlay" aria-hidden="true"><i data-lucide="zoom-in" class="w-8 h-8"></i></span>
+                        </span>
+                    </button>
+                    <div class="portfolio-caption">
+                        <h3 id="pf-title-7" class="portfolio-title text-lg font-bold text-slate-800" data-lang-key="portfolio.item7.title">Banner Dịch Vụ Website</h3>
+                        <span class="portfolio-tag" data-lang-key="portfolio.filter.website">Website</span>
                     </div>
                 </div>
-                <!-- Website Item 2 -->
-                <div class="portfolio-item group" data-category="website">
-                    <div class="relative overflow-hidden rounded-lg shadow-lg">
-                        <img src="assets/p_band9.png" alt="Dự án Website"
-                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
-                        <div
-                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-white text-xl font-bold px-4 text-center"
-                                data-lang-key="portfolio.item8.title">Landing Page</h3>
-                        </div>
+                <div class="portfolio-item" data-category="website">
+                    <button type="button" class="portfolio-open" aria-haspopup="dialog" aria-labelledby="pf-title-8">
+                        <span class="portfolio-frame">
+                            <img src="assets/p_band9.png" alt="Bản thiết kế giao diện landing page khóa học trực tuyến iCLaaS" width="600" height="400" loading="lazy" decoding="async">
+                            <span class="portfolio-overlay" aria-hidden="true"><i data-lucide="zoom-in" class="w-8 h-8"></i></span>
+                        </span>
+                    </button>
+                    <div class="portfolio-caption">
+                        <h3 id="pf-title-8" class="portfolio-title text-lg font-bold text-slate-800" data-lang-key="portfolio.item8.title">Landing Page</h3>
+                        <span class="portfolio-tag" data-lang-key="portfolio.filter.website">Website</span>
                     </div>
                 </div>
-                <!-- Website Item 3 -->
-                <div class="portfolio-item group" data-category="website">
-                    <div class="relative overflow-hidden rounded-lg shadow-lg">
-                        <img src="assets/p_band8.png" alt="Dự án Website"
-                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
-                        <div
-                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-white text-xl font-bold px-4 text-center"
-                                data-lang-key="portfolio.item9.title">Blog Cá Nhân</h3>
-                        </div>
+                <div class="portfolio-item" data-category="website">
+                    <button type="button" class="portfolio-open" aria-haspopup="dialog" aria-labelledby="pf-title-9">
+                        <span class="portfolio-frame">
+                            <img src="assets/p_band8.png" alt="Giao diện blog cá nhân phong cách cửa sổ retro với ảnh hoàng hôn trên núi" width="600" height="400" loading="lazy" decoding="async">
+                            <span class="portfolio-overlay" aria-hidden="true"><i data-lucide="zoom-in" class="w-8 h-8"></i></span>
+                        </span>
+                    </button>
+                    <div class="portfolio-caption">
+                        <h3 id="pf-title-9" class="portfolio-title text-lg font-bold text-slate-800" data-lang-key="portfolio.item9.title">Blog Cá Nhân</h3>
+                        <span class="portfolio-tag" data-lang-key="portfolio.filter.website">Website</span>
                     </div>
                 </div>
-                <!-- POD Item 2 -->
-                <div class="portfolio-item group" data-category="pod">
-                    <div class="relative overflow-hidden rounded-lg shadow-lg">
-                        <img src="assets/p_band5.png" alt="Thiết kế cốc"
-                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
-                        <div
-                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-white text-xl font-bold px-4 text-center"
-                                data-lang-key="portfolio.item10.title">Ly Giữ Nhiệt</h3>
-                        </div>
+                <div class="portfolio-item" data-category="pod">
+                    <button type="button" class="portfolio-open" aria-haspopup="dialog" aria-labelledby="pf-title-10">
+                        <span class="portfolio-frame">
+                            <img src="assets/p_band5.png" alt="Thiết kế ly giữ nhiệt Viettel in chữ Good Morning với các dung tích 350, 500 và 700 ml" width="600" height="400" loading="lazy" decoding="async">
+                            <span class="portfolio-overlay" aria-hidden="true"><i data-lucide="zoom-in" class="w-8 h-8"></i></span>
+                        </span>
+                    </button>
+                    <div class="portfolio-caption">
+                        <h3 id="pf-title-10" class="portfolio-title text-lg font-bold text-slate-800" data-lang-key="portfolio.item10.title">Ly Giữ Nhiệt</h3>
+                        <span class="portfolio-tag" data-lang-key="portfolio.filter.pod">POD Design</span>
                     </div>
                 </div>
-                <!-- Branding Item 2 -->
-                <div class="portfolio-item group" data-category="branding">
-                    <div class="relative overflow-hidden rounded-lg shadow-lg">
-                        <img src="assets/p_band1.png" alt="Dự án Branding"
-                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
-                        <div
-                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-white text-xl font-bold px-4 text-center"
-                                data-lang-key="portfolio.item11.title">Branding CLB Truyền Thông YTC - NTU</h3>
-                        </div>
+                <div class="portfolio-item" data-category="branding">
+                    <button type="button" class="portfolio-open" aria-haspopup="dialog" aria-labelledby="pf-title-11">
+                        <span class="portfolio-frame">
+                            <img src="assets/p_band1.png" alt="Bộ nhận diện thương hiệu CLB Truyền Thông YTC - NTU gồm logo, bảng màu, font chữ, thẻ, mũ và áo" width="600" height="400" loading="lazy" decoding="async">
+                            <span class="portfolio-overlay" aria-hidden="true"><i data-lucide="zoom-in" class="w-8 h-8"></i></span>
+                        </span>
+                    </button>
+                    <div class="portfolio-caption">
+                        <h3 id="pf-title-11" class="portfolio-title text-lg font-bold text-slate-800" data-lang-key="portfolio.item11.title">Branding CLB Truyền Thông YTC - NTU</h3>
+                        <span class="portfolio-tag" data-lang-key="portfolio.filter.branding">Branding</span>
                     </div>
                 </div>
-                <!-- Social Media Item 3 -->
-                <div class="portfolio-item group" data-category="social">
-                    <div class="relative overflow-hidden rounded-lg shadow-lg">
-                        <img src="assets/p_band12.png" alt="Dự án Social Media"
-                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
-                        <div
-                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <h3 class="text-white text-xl font-bold px-4 text-center"
-                                data-lang-key="portfolio.item12.title">Phân tích Bản đồ sao cá nhân</h3>
-                        </div>
+                <div class="portfolio-item" data-category="social">
+                    <button type="button" class="portfolio-open" aria-haspopup="dialog" aria-labelledby="pf-title-12">
+                        <span class="portfolio-frame">
+                            <img src="assets/p_band12.png" alt="Bản phân tích bản đồ sao cá nhân gồm biểu đồ sao và phần hướng dẫn đọc" width="600" height="400" loading="lazy" decoding="async">
+                            <span class="portfolio-overlay" aria-hidden="true"><i data-lucide="zoom-in" class="w-8 h-8"></i></span>
+                        </span>
+                    </button>
+                    <div class="portfolio-caption">
+                        <h3 id="pf-title-12" class="portfolio-title text-lg font-bold text-slate-800" data-lang-key="portfolio.item12.title">Phân tích Bản đồ sao cá nhân</h3>
+                        <span class="portfolio-tag" data-lang-key="portfolio.filter.social">Social Media</span>
                     </div>
                 </div>
             </div>
@@ -680,6 +685,42 @@
     <!-- Custom Context Menu -->
     <div id="custom-context-menu"
         class="hidden fixed z-[100] bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-lg shadow-xl p-2 border border-slate-200 dark:border-slate-700">
+    </div>
+
+    <!-- Portfolio Lightbox -->
+    <div id="lightbox" class="hidden fixed inset-0 z-[120] items-center justify-center p-4" role="dialog"
+        aria-modal="true" aria-labelledby="lightbox-title">
+        <div id="lightbox-backdrop" class="absolute inset-0 bg-black/80"></div>
+        <div class="lightbox-panel relative w-full max-w-3xl rounded-xl shadow-2xl">
+            <button type="button" id="lightbox-close" class="lightbox-btn absolute top-3 right-3 z-10"
+                aria-label="Đóng">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="lightbox-stage relative flex items-center justify-center">
+                <img id="lightbox-img" alt="">
+                <button type="button" id="lightbox-prev" class="lightbox-btn absolute left-3 top-1/2 -translate-y-1/2"
+                    aria-label="Dự án trước">
+                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                </button>
+                <button type="button" id="lightbox-next" class="lightbox-btn absolute right-3 top-1/2 -translate-y-1/2"
+                    aria-label="Dự án tiếp theo">
+                    <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-5">
+                <div class="flex items-center justify-between gap-3 mb-2">
+                    <span id="lightbox-tag" class="portfolio-tag"></span>
+                    <span id="lightbox-counter" class="text-sm text-slate-500"></span>
+                </div>
+                <h3 id="lightbox-title" class="text-xl font-bold"></h3>
+                <p id="lightbox-desc" class="hidden mt-2 text-slate-600 leading-relaxed"></p>
+                <a id="lightbox-link" target="_blank" rel="noopener noreferrer"
+                    class="hidden mt-4 items-center gap-2 bg-[#63bff4] hover:bg-opacity-90 text-slate-900 font-bold py-2 px-4 rounded-lg">
+                    <span data-lang-key="portfolio.visit">Xem dự án</span>
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
     </div>
 
     <script src="js/main.js" defer></script>

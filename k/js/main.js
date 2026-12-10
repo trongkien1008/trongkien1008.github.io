@@ -80,17 +80,21 @@ const translations = {
         "portfolio.filter.website": "Website",
         "portfolio.filter.pod": "POD Design",
         "portfolio.item1.title": "Branding Collection",
-        "portfolio.item2.title": "Event Poster",
+        "portfolio.item2.title": "Golf & Promotion Posters",
         "portfolio.item3.title": "Local Brand T-shirt",
         "portfolio.item4.title": "Portrait Photography",
-        "portfolio.item5.title": "Event Poster",
+        "portfolio.item5.title": "Event & Recruitment Posters",
         "portfolio.item6.title": "Food Photography",
-        "portfolio.item7.title": "Website Design",
+        "portfolio.item7.title": "Website Service Banner",
         "portfolio.item8.title": "Landing Page",
         "portfolio.item9.title": "Personal Blog",
         "portfolio.item10.title": "Tumbler Cup",
         "portfolio.item11.title": "Branding YTC - NTU Media Club",
         "portfolio.item12.title": "Personal Astrology Chart Analysis",
+        "portfolio.visit": "View project",
+        "lightbox.close": "Close",
+        "lightbox.prev": "Previous project",
+        "lightbox.next": "Next project",
         "contact.title": "Contact",
         "contact.description": "I am always ready to listen and collaborate on new projects. Feel free to contact me!",
         "footer.copyright": "© 2025 Nguyen Trong Kien. All Rights Reserved."
@@ -172,17 +176,21 @@ const translations = {
         "portfolio.filter.website": "Website",
         "portfolio.filter.pod": "POD Design",
         "portfolio.item1.title": "Branding Collection",
-        "portfolio.item2.title": "Poster Sự Kiện",
+        "portfolio.item2.title": "Poster Golf & Khuyến Mãi",
         "portfolio.item3.title": "Áo Local Brand",
         "portfolio.item4.title": "Ảnh Chân Dung",
-        "portfolio.item5.title": "Poster Sự Kiện",
+        "portfolio.item5.title": "Poster Sự Kiện & Tuyển Dụng",
         "portfolio.item6.title": "Ảnh Ẩm Thực",
-        "portfolio.item7.title": "Thiết Kế Website",
+        "portfolio.item7.title": "Banner Dịch Vụ Website",
         "portfolio.item8.title": "Landing Page",
         "portfolio.item9.title": "Blog Cá Nhân",
         "portfolio.item10.title": "Ly Giữ Nhiệt",
         "portfolio.item11.title": "Branding CLB Truyền Thông YTC - NTU",
         "portfolio.item12.title": "Phân tích Bản đồ sao cá nhân",
+        "portfolio.visit": "Xem dự án",
+        "lightbox.close": "Đóng",
+        "lightbox.prev": "Dự án trước",
+        "lightbox.next": "Dự án tiếp theo",
         "contact.title": "Liên Hệ",
         "contact.description": "Tôi luôn sẵn sàng lắng nghe và hợp tác trong các dự án mới. Hãy liên hệ với tôi!",
         "footer.copyright": "© 2025 Nguyễn Trọng Kiên. All Rights Reserved."
@@ -378,6 +386,142 @@ filterBtns.forEach(btn => {
         });
     });
 });
+
+// --- Portfolio Lightbox ---
+// Optional per-project extras (all can be left out):
+//   data-link="https://..."  on .portfolio-item  -> shows a "View project" button
+//   data-full="assets/xxx.webp" on .portfolio-item -> larger image used in the lightbox
+//   translations[lang]["portfolio.itemN.desc"]     -> description shown under the title
+const lightbox = document.getElementById('lightbox');
+if (lightbox) {
+    const lbImg = document.getElementById('lightbox-img');
+    const lbTitle = document.getElementById('lightbox-title');
+    const lbTag = document.getElementById('lightbox-tag');
+    const lbDesc = document.getElementById('lightbox-desc');
+    const lbLink = document.getElementById('lightbox-link');
+    const lbCounter = document.getElementById('lightbox-counter');
+    const lbClose = document.getElementById('lightbox-close');
+    const lbPrev = document.getElementById('lightbox-prev');
+    const lbNext = document.getElementById('lightbox-next');
+    const lbBackdrop = document.getElementById('lightbox-backdrop');
+
+    let lbItems = [];
+    let lbIndex = 0;
+    let lbLastFocus = null;
+
+    const t = (key) => (translations[currentLang] && translations[currentLang][key]) || '';
+
+    // Only the projects that the current filter leaves visible
+    const getVisibleItems = () => Array.from(portfolioItems).filter(i => i.style.display !== 'none');
+
+    const setLightboxLabels = () => {
+        lbClose.setAttribute('aria-label', t('lightbox.close'));
+        lbPrev.setAttribute('aria-label', t('lightbox.prev'));
+        lbNext.setAttribute('aria-label', t('lightbox.next'));
+    };
+
+    const renderLightbox = () => {
+        const item = lbItems[lbIndex];
+        const img = item.querySelector('img');
+        const titleEl = item.querySelector('.portfolio-title');
+        const tagEl = item.querySelector('.portfolio-tag');
+        const itemKey = (titleEl.getAttribute('data-lang-key') || '').replace('.title', '');
+
+        lbImg.src = item.dataset.full || img.getAttribute('src');
+        lbImg.alt = img.alt;
+        lbTitle.textContent = titleEl.textContent;
+        lbTag.textContent = tagEl.textContent;
+        lbCounter.textContent = `${lbIndex + 1} / ${lbItems.length}`;
+
+        const desc = t(`${itemKey}.desc`);
+        lbDesc.textContent = desc;
+        lbDesc.classList.toggle('hidden', !desc);
+
+        if (item.dataset.link) {
+            lbLink.href = item.dataset.link;
+            lbLink.classList.remove('hidden');
+            lbLink.classList.add('inline-flex');
+        } else {
+            lbLink.removeAttribute('href');
+            lbLink.classList.add('hidden');
+            lbLink.classList.remove('inline-flex');
+        }
+
+        const single = lbItems.length <= 1;
+        lbPrev.classList.toggle('hidden', single);
+        lbNext.classList.toggle('hidden', single);
+    };
+
+    const openLightbox = (item) => {
+        lbItems = getVisibleItems();
+        lbIndex = Math.max(0, lbItems.indexOf(item));
+        lbLastFocus = document.activeElement;
+        setLightboxLabels();
+        renderLightbox();
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        lbClose.focus();
+    };
+
+    const closeLightbox = () => {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        document.body.style.overflow = '';
+        lbImg.removeAttribute('src');
+        if (lbLastFocus && lbLastFocus.focus) lbLastFocus.focus();
+    };
+
+    const stepLightbox = (dir) => {
+        if (lbItems.length <= 1) return;
+        lbIndex = (lbIndex + dir + lbItems.length) % lbItems.length;
+        renderLightbox();
+    };
+
+    // The whole card (image + caption) opens the lightbox; the inner button gives keyboard access
+    portfolioItems.forEach(item => item.addEventListener('click', () => openLightbox(item)));
+    lbClose.addEventListener('click', closeLightbox);
+    lbBackdrop.addEventListener('click', closeLightbox);
+    lbPrev.addEventListener('click', () => stepLightbox(-1));
+    lbNext.addEventListener('click', () => stepLightbox(1));
+
+    document.addEventListener('keydown', (e) => {
+        if (lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') {
+            closeLightbox();
+        } else if (e.key === 'ArrowLeft') {
+            stepLightbox(-1);
+        } else if (e.key === 'ArrowRight') {
+            stepLightbox(1);
+        } else if (e.key === 'Tab') {
+            // Keep keyboard focus inside the dialog
+            const focusables = Array.from(lightbox.querySelectorAll('button, a[href]'))
+                .filter(el => el.offsetParent !== null);
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        }
+    });
+
+    // Swipe left/right on touch screens
+    let lbTouchStartX = null;
+    lightbox.addEventListener('touchstart', (e) => {
+        lbTouchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    lightbox.addEventListener('touchend', (e) => {
+        if (lbTouchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - lbTouchStartX;
+        lbTouchStartX = null;
+        if (Math.abs(dx) > 50) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
+}
 
 // --- Combined Scroll Handling ---
 const header = document.getElementById('header');
