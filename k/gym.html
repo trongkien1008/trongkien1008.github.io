@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Sổ tay Gym 8 tuần — A Kòi</title>
+    <style>
+        :root {
+            --ink: #142e3b;
+            --muted: #53666f;
+            --line: #dae5e7;
+            --accent: #006b60;
+            --soft: #e8f4ee;
+            --orange: #ab4c12;
+            --paper: #fff;
+            --bg: #f3f6f3
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif
+        }
+
+        main {
+            max-width: 1120px;
+            margin: auto;
+            padding: 30px 24px 65px
+        }
+
+        header {
+            padding: 16px 0 24px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-size: 12px;
+            letter-spacing: .14em;
+            font-weight: 700
+        }
+
+        h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            line-height: 1.15;
+            letter-spacing: -.035em;
+            margin: 10px 0
+        }
+
+        h2 {
+            font-size: 25px;
+            line-height: 1.3;
+            margin: 8px 0
+        }
+
+        h3 {
+            font-size: 20px;
+            margin: 8px 0
+        }
+
+        p {
+            margin: 8px 0 14px
+        }
+
+        .muted,
+        small {
+            color: var(--muted)
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 20px 0 12px
+        }
+
+        select,
+        button,
+        .link {
+            font: inherit;
+            border: 1px solid var(--line);
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: var(--paper);
+            color: var(--ink)
+        }
+
+        select {
+            max-width: 100%
+        }
+
+        button,
+        .link,
+        summary {
+            cursor: pointer
+        }
+
+        button:hover,
+        .link:hover {
+            border-color: var(--accent)
+        }
+
+        button:focus-visible,
+        select:focus-visible,
+        a:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid #db912f;
+            outline-offset: 3px
+        }
+
+        button[aria-pressed=true] {
+            background: var(--ink);
+            color: white;
+            border-color: var(--ink)
+        }
+
+        .weeknote {
+            padding: 14px 18px;
+            background: var(--soft);
+            border-radius: 12px
+        }
+
+        .days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin: 20px 0
+        }
+
+        .days button {
+            padding: 12px 7px;
+            text-align: left
+        }
+
+        .days strong,
+        .days span {
+            display: block
+        }
+
+        .days span {
+            font-size: 12px
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 340px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start
+        }
+
+        .list {
+            display: grid;
+            gap: 8px
+        }
+
+        .exercise {
+            width: 100%;
+            text-align: left;
+            padding: 13px 15px;
+            display: flex;
+            gap: 10px;
+            align-items: start
+        }
+
+        .number {
+            color: var(--accent);
+            background: var(--soft);
+            border-radius: 50%;
+            min-width: 28px;
+            height: 28px;
+            text-align: center;
+            font-size: 13px;
+            padding-top: 3px
+        }
+
+        .exercise strong {
+            display: block;
+            font-weight: 600;
+            font-size: 14px
+        }
+
+        .exercise small {
+            display: block
+        }
+
+        .exercise[aria-pressed=true] small {
+            color: #d6e3e6
+        }
+
+        .detail {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            padding: 24px;
+            border-radius: 18px;
+            position: sticky;
+            top: 16px
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--soft);
+            color: var(--accent);
+            padding: 5px 10px;
+            border-radius: 7px;
+            font-size: 13px
+        }
+
+        .pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 16px 0
+        }
+
+        .pills span {
+            padding: 6px 10px;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            font-size: 14px
+        }
+
+        .diagram {
+            background: #f3f7f7;
+            border-radius: 12px;
+            padding: 10px;
+            margin: 14px 0
+        }
+
+        .diagram svg {
+            width: 100%;
+            height: auto;
+            display: block
+        }
+
+        .diagram figcaption {
+            font-size: 12px;
+            color: var(--muted);
+            text-align: center
+        }
+
+        figure {
+            margin: 0
+        }
+
+        ol {
+            padding-left: 22px
+        }
+
+        li {
+            padding-left: 4px;
+            margin: 8px 0
+        }
+
+        .caution {
+            border-left: 3px solid #d47b30;
+            padding: 10px 14px;
+            background: #fff7ed;
+            font-size: 14px
+        }
+
+        .links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 18px
+        }
+
+        .link {
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            font-size: 14px;
+            color: var(--accent)
+        }
+
+        .video {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent)
+        }
+
+        details {
+            margin-top: 20px;
+            border-top: 1px solid var(--line);
+            padding-top: 16px
+        }
+
+        summary {
+            font-weight: 600
+        }
+
+        a {
+            color: var(--accent)
+        }
+
+        .foot {
+            margin-top: 36px;
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        .rest {
+            grid-column: 1/-1;
+            padding: 35px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 16px
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 14px
+        }
+
+        td,
+        th {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .tablewrap {
+            overflow-x: auto
+        }
+
+        .hide {
+            display: none
+        }
+
+        .variant {
+            display: block;
+            margin: 10px 0
+        }
+
+        .variant select {
+            width: 100%;
+            margin-top: 5px;
+            font-size: 14px
+        }
+
+        .mobileback {
+            display: none
+        }
+
+        .notice {
+            max-width: 900px;
+            font-size: 14px
+        }
+
+        .steps strong {
+            color: var(--accent)
+        }
+
+        @media(max-width:740px) {
+            main {
+                padding: 16px 14px 40px
+            }
+
+            .days {
+                grid-template-columns: repeat(4, 1fr)
+            }
+
+            .content {
+                grid-template-columns: 1fr
+            }
+
+            .detail {
+                position: static;
+                padding: 18px
+            }
+
+            .list {
+                grid-template-columns: 1fr 1fr;
+                gap: 6px
+            }
+
+            .exercise {
+                padding: 10px;
+                font-size: 13px
+            }
+
+            .exercise strong {
+                font-size: 13px
+            }
+
+            .number {
+                display: none
+            }
+
+            .mobileback {
+                display: inline-block
+            }
+
+            h2 {
+                font-size: 22px
+            }
+
+            .toolbar label {
+                width: 100%
+            }
+        }
+
+        @media(max-width:410px) {
+            .list {
+                grid-template-columns: 1fr
+            }
+
+            .days {
+                gap: 5px
+            }
+
+            .days button {
+                font-size: 13px
+            }
+
+            .link {
+                width: 100%;
+                justify-content: center
+            }
+        }
+
+        @media print {
+
+            .toolbar,
+            .days,
+            .list,
+            .mobileback,
+            .links {
+                display: none
+            }
+
+            .content {
+                display: block
+            }
+
+            .detail {
+                position: static;
+                border: 0
+            }
+
+            body {
+                background: white
+            }
+
+            details {
+                display: block
+            }
+
+            .foot {
+                margin-top: 10px
+            }
+        }
+
+        .video-panel {
+            margin: 22px 0 12px
+        }
+
+        .video-panel h3 {
+            font-size: 18px
+        }
+
+        .video-meta {
+            font-size: 13px;
+            margin: 6px 0;
+            color: var(--muted)
+        }
+
+        .video-frame {
+            width: 100%;
+            aspect-ratio: 16/9;
+            min-height: 220px;
+            border: 0;
+            border-radius: 12px;
+            background: #101820;
+            display: block
+        }
+
+        .video-picker {
+            width: 100%;
+            font-size: 14px;
+            margin: 6px 0 12px
+        }
+
+        .video-help {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 9px
+        }
+
+        @media print {
+
+            .video-frame,
+            .video-picker {
+                display: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <header>
+            <div class="eyebrow">A KÒI / TRAINING GUIDE</div>
+            <h1>8 tuần. Tập có hướng dẫn.</h1>
+            <p class="muted">Lịch tập từ file của bạn · 4 buổi mỗi tuần · Hướng dẫn tiếng Việt · Video xem ngay trong
+                trang</p>
+        </header>
+        <div class="toolbar"><label for="week">Bạn đang ở tuần</label><select id="week"
+                aria-label="Chọn tuần tập"></select><span class="muted">Chọn ngày, rồi chạm vào bài để xem cách
+                tập.</span></div>
+        <div id="weeknote" class="weeknote" aria-live="polite"></div>
+        <nav id="days" class="days" aria-label="Lịch tập hàng tuần"></nav>
+        <div id="sessionTitle"></div>
+        <div id="content" class="content"></div>
+        <details>
+            <summary>Cách đọc lịch & cách tăng tiến</summary>
+            <p><b>3 × 8–12</b> = 3 hiệp, mỗi hiệp 8–12 lần. Thời gian nghỉ là nghỉ giữa các hiệp. RIR 3 nghĩa là kết
+                thúc khi ước tính còn làm được 3 lần đúng kỹ thuật; không cần thử đến thất bại để kiểm tra.</p>
+            <p>Dấu “/” được hiểu là <b>chọn một biến thể</b> trong dòng, không cộng thêm số hiệp. Dấu * được giữ theo
+                file; file không giải thích ý nghĩa nên sổ tay không tự gán ý nghĩa cho dấu này.</p>
+            <p><b>Gợi ý sử dụng:</b> khởi động nhẹ, rồi làm vài hiệp nhẹ tăng dần cho bài chính. Chọn tạ đáp ứng cả
+                khoảng reps và RIR của tuần. Khi làm đủ các hiệp ở đầu trên của khoảng reps với kỹ thuật tốt và đúng
+                RIR, lần sau có thể tăng nấc tạ nhỏ nhất rồi quay về đầu dưới khoảng reps. Đây là hướng dẫn bổ sung,
+                không phải số tạ được quy định trong file.</p>
+            <p><b>Tuần 8:</b> file ghi “Deload”, RIR 3–4 nhưng không chỉ định giảm bao nhiêu hiệp hoặc tạ. Các con số
+                hiệp dưới đây vẫn là mẫu buổi gốc. Hãy thống nhất mức giảm với người lên lịch; không mặc định tập khối
+                lượng y hệt tuần 7.</p>
+            <div class="tablewrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tuần</th>
+                            <th>Cường độ</th>
+                            <th>Mục tiêu theo file</th>
+                        </tr>
+                    </thead>
+                    <tbody id="weektable"></tbody>
+                </table>
+            </div>
+        </details>
+        <details>
+            <summary>Lưu ý đầu gối & những chỗ cần làm rõ trong file</summary>
+            <p class="notice">File ghi đầu gối đang có vấn đề nhưng không nêu chẩn đoán. Nhãn “bảo vệ gối” trong lịch
+                không bảo đảm mọi bài phù hợp với tình trạng của bạn. Nên nhờ bác sĩ hoặc chuyên viên vật lý trị liệu
+                đánh giá trước khi tăng tải thân dưới; ngừng động tác gây đau khớp rõ hoặc đau tăng.</p>
+            <p class="notice">Nếu gối đau dữ dội, sưng nhiều, bị khóa, khuỵu hoặc không chịu được trọng lượng, cần đi
+                khám sớm. <a href="https://www.nhs.uk/symptoms/knee-pain/" target="_blank" rel="noopener">Nguồn: NHS —
+                    Knee pain</a>.</p>
+            <ul>
+                <li>Lower B: “Leg Curl” không chỉ định nằm hay ngồi; sổ tay cho chọn cả hai.</li>
+                <li>Lower B: “Calf Raise” không chỉ định thiết bị; hình minh hoạ dùng bản đứng.</li>
+                <li>Single-arm Cable Row: số lần được hiểu cho mỗi bên. Dead Bug: quy ước một lần duỗi một bên = 1 lần,
+                    chia đều hai bên; cần xác nhận nếu người lên lịch tính khác.</li>
+                <li>Upper B có Chest-Supported Row xuất hiện thêm trong một lựa chọn thay Reverse Pec Deck. Hai bài
+                    không hoàn toàn tương đương; đã giữ nguyên để bạn xác nhận với người lên lịch.</li>
+            </ul>
+        </details>
+        <footer class="foot">Nguồn lịch: “Plan tập Gym 8 tuần của A Kòi.xlsx”, sheet “A Kòi”. Sổ tay giữ nguyên 29 dòng
+            bài, thứ tự, hiệp × lần và thời gian nghỉ. Hướng dẫn và hình sơ đồ được bổ sung để tra cứu, không thay thế
+            kiểm tra kỹ thuật trực tiếp. Video ưu tiên tiếng Việt cho 8 biến thể; các biến thể còn lại dùng tiếng Anh.
+            Ngôn ngữ và nội dung được chọn theo tiêu đề, mô tả và kênh từ kết quả tìm kiếm ngày 19/09/2026; chưa kiểm
+            tra toàn bộ âm thanh hoặc khả năng phát nhúng. Nút chọn video cho phép đổi sang bản tiếng Anh dự phòng.
+            YouTube có thể chặn phát nhúng, hạn chế khu vực hoặc yêu cầu mở trang web qua HTTP/HTTPS thay vì mở file
+            trực tiếp. Nội dung chữ và hình dùng được khi mở file ngoại tuyến; YouTube cần Internet.</footer>
+    </main>
+    <script>
+        const DATA = { "sessions": { "UPPER A": [{ "name": "Machine Chest Press *", "dose": "3 × 8-12", "rest": "2'", "ids": ["chest"] }, { "name": "Incline Dumbbell Press *", "dose": "3 × 8-12", "rest": "2'", "ids": ["inclinedb"] }, { "name": "Lat Pulldown *", "dose": "3 × 8-12", "rest": "2'", "ids": ["lat"] }, { "name": "Seated Cable Row *", "dose": "3 × 8-12", "rest": "2'", "ids": ["row"] }, { "name": "Machine/Dumbbell Shoulder Press *", "dose": "2 × 8-12", "rest": "90s", "ids": ["shoulderm", "shoulderdb"] }, { "name": "Cable Lateral Raise *", "dose": "3 × 12-15", "rest": "60-90s", "ids": ["lateral"] }, { "name": "Cable Triceps Pushdown *", "dose": "3 × 10-15", "rest": "60-90s", "ids": ["pushdown"] }, { "name": "Cable/Dumbbell Biceps Curl *", "dose": "3 × 10-15", "rest": "60-90s", "ids": ["curlc", "curldb"] }], "LOWER A": [{ "name": "Romanian Deadlift *", "dose": "3 × 8-10", "rest": "2-3'", "ids": ["rdl"] }, { "name": "Seated/Lying Leg Curl *", "dose": "3 × 10-15", "rest": "90s", "ids": ["curlleg", "lyingcurl"] }, { "name": "Hip Thrust * / Glute Drive", "dose": "3 × 8-12", "rest": "2'", "ids": ["hip", "glutedrive"] }, { "name": "Seated Dumbbell Calf Raise *", "dose": "3 × 12-15", "rest": "60-90s", "ids": ["calfseat"] }, { "name": "Cable Crunch / Hanging Leg Raise *", "dose": "3 × 10-15", "rest": "60s", "ids": ["crunch", "legraise"] }, { "name": "Pallof Press", "dose": "3 × 10-15/bên", "rest": "60s", "ids": ["pallof"] }], "UPPER B": [{ "name": "Chest-Supported Row *", "dose": "3 × 8-12", "rest": "2'", "ids": ["chestrow"] }, { "name": "Neutral-Grip Lat Pulldown *", "dose": "3 × 8-12", "rest": "2'", "ids": ["neutral"] }, { "name": "Single-arm Cable Row", "dose": "2 × 10-12", "rest": "90s", "ids": ["single"] }, { "name": "Machine Incline Chest Press", "dose": "3 × 8-12", "rest": "2'", "ids": ["inclinem"] }, { "name": "Cable Fly *", "dose": "2 × 12-15", "rest": "60-90s", "ids": ["fly"] }, { "name": "Cable/Machine Lateral Raise", "dose": "3 × 12-15", "rest": "60-90s", "ids": ["lateral", "lateralm"] }, { "name": "Reverse Pec Deck / Chest-Supported Row *", "dose": "3 × 12-15", "rest": "60-90s", "ids": ["reverse", "chestrow"] }, { "name": "Cable/EZ-bar Curl *", "dose": "3 × 10-12", "rest": "60-90s", "ids": ["curlc", "ez"] }, { "name": "Overhead Cable Triceps Extension", "dose": "3 × 10-15", "rest": "60-90s", "ids": ["overhead"] }], "LOWER B": [{ "name": "Romanian Deadlift *", "dose": "3 × 8-10", "rest": "2-3'", "ids": ["rdl"] }, { "name": "Leg Curl *", "dose": "3 × 10-15", "rest": "90s", "ids": ["curlleg", "lyingcurl"] }, { "name": "Hip Thrust * / Glute Drive", "dose": "3 × 8-12", "rest": "2'", "ids": ["hip", "glutedrive"] }, { "name": "Calf Raise *", "dose": "3 × 12-15", "rest": "60-90s", "ids": ["calf"] }, { "name": "Hanging Knee Raise * / Dead Bug", "dose": "3 × 8-15", "rest": "60s", "ids": ["knee", "deadbug"] }, { "name": "Cable Crunch / Hanging Leg Raise *", "dose": "3 × 10-15", "rest": "60s", "ids": ["crunch", "legraise"] }] }, "weeks": [{ "rir": "RIR 3", "goal": "Học kỹ thuật, tìm tạ" }, { "rir": "RIR 3", "goal": "Ổn định form + tăng reps" }, { "rir": "RIR 2-3", "goal": "Bắt đầu progressive overload" }, { "rir": "RIR 2", "goal": "Tăng reps/tạ" }, { "rir": "RIR 2", "goal": "Tiếp tục tăng tạ" }, { "rir": "RIR 1-2", "goal": "Hard sets có kiểm soát" }, { "rir": "RIR 1-2", "goal": "Tuần nặng nhất" }, { "rir": "RIR 3-4", "goal": "Deload" }], "exercises": { "chest": { "name": "Machine Chest Press", "vi": "Đẩy ngực bằng máy", "group": "Ngực · tay sau", "pose": "press", "video": "Qu7-ceCvq7w", "setup": "Chỉnh ghế để tay cầm ngang giữa ngực. Đặt chân chắc, lưng tựa đệm, cổ tay thẳng.", "move": "Đẩy tay cầm ra trước có kiểm soát; đưa về đến khi ngực căng vừa, không để vai bị kéo quá sâu.", "error": "Tránh nhún vai, bật lưng khỏi đệm hoặc thả khối tạ rơi." }, "inclinedb": { "name": "Incline Dumbbell Press", "vi": "Đẩy ngực trên với tạ đơn", "group": "Ngực trên · tay sau", "pose": "incline", "video": "8iPEnn-ltC8", "setup": "Đặt ghế dốc khoảng 30–45°. Hai bàn chân vững, đầu và lưng trên tựa ghế; tạ ở hai bên ngực.", "move": "Đẩy tạ lên trên ngực, rồi hạ chậm. Giữ cẳng tay gần thẳng đứng và khuỷu không xoè ngang hoàn toàn.", "error": "Không đập hai tạ vào nhau hoặc ưỡn lưng quá mức. Nhờ người hỗ trợ nếu khó đưa tạ vào vị trí." }, "lat": { "name": "Lat Pulldown", "vi": "Kéo xô tay sấp", "group": "Lưng xô · tay trước", "pose": "pulldown", "video": "an1BMInTXLk", "setup": "Cố định đùi dưới đệm, nắm thanh hơi rộng hơn vai, ngực nâng nhẹ.", "move": "Kéo khuỷu xuống hai bên sườn, đưa thanh về phía ngực trên; trả tay lên chậm trong biên độ thoải mái.", "error": "Không kéo sau gáy, giật thân hoặc ngả lưng sâu để kéo tạ." }, "row": { "name": "Seated Cable Row", "vi": "Ngồi kéo cáp", "group": "Lưng giữa · lưng xô", "pose": "row", "video": "PBFzTS5ckZk", "setup": "Đặt chân lên bệ, gối hơi gập, ngồi cao người và giữ cột sống tự nhiên.", "move": "Kéo tay cầm về bụng trên hoặc sườn dưới; khuỷu đi ra sau. Duỗi tay chậm và để bả vai chuyển động có kiểm soát.", "error": "Không đu đưa thân hoặc rướn cổ để hoàn tất lần lặp." }, "shoulderm": { "name": "Machine Shoulder Press", "vi": "Đẩy vai bằng máy", "group": "Vai · tay sau", "pose": "shoulder", "video": "Gkk-6q7Rq-s", "setup": "Chỉnh ghế cho tay cầm ở khoảng vai–tai. Tựa lưng, nắm kín tay cầm và đặt chân chắc.", "move": "Đẩy lên theo quỹ đạo máy; hạ chậm đến độ sâu vai thấy thoải mái. Giữ bụng căng nhẹ.", "error": "Không ưỡn lưng để bù tạ nặng; không ép xuống sâu khi đau vai." }, "shoulderdb": { "name": "Dumbbell Shoulder Press", "vi": "Đẩy vai với tạ đơn", "group": "Vai · tay sau", "pose": "shoulder", "video": "B-aVuyhvLHU", "setup": "Ngồi ghế tựa gần thẳng đứng, tạ hai bên vai, khuỷu hơi hướng ra trước.", "move": "Đẩy tạ lên trên vai, không va tạ; hạ chậm về vị trí đầu. Thở ra khi đẩy, hít vào khi hạ.", "error": "Không ngửa người hoặc hất chân lấy đà." }, "lateral": { "name": "Cable Lateral Raise", "vi": "Nâng vai ngang bằng cáp", "group": "Vai giữa", "pose": "lateral", "video": "Sp8be0IFNvk", "setup": "Đứng cạnh máy cáp, ròng rọc thấp; tay xa máy cầm tay nắm, khuỷu hơi cong.", "move": "Nâng tay sang bên đến khoảng ngang vai, rồi hạ chậm. Giữ thân ổn định; tập cả hai bên.", "error": "Không nhún vai, vung thân hay cố nâng cao qua vùng đau." }, "pushdown": { "name": "Cable Triceps Pushdown", "vi": "Đẩy cáp tay sau", "group": "Tay sau", "pose": "pushdown", "video": "2-LAMcpzODU", "setup": "Cáp ở cao, tay nắm thanh hoặc dây; khuỷu sát thân, gối mềm, bụng giữ chắc.", "move": "Duỗi khuỷu để đẩy tay xuống, sau đó gập lại có kiểm soát. Cánh tay trên giữ tương đối yên.", "error": "Không dùng trọng lượng toàn thân đè cáp hoặc bẻ cổ tay." }, "curlc": { "name": "Cable Biceps Curl", "vi": "Cuốn tay trước bằng cáp", "group": "Tay trước", "pose": "curl", "video": "MRiNcxVmyO0", "setup": "Cáp ở thấp; cầm thanh với lòng bàn tay hướng lên, khuỷu cạnh thân.", "move": "Gập khuỷu đưa thanh lên, rồi hạ chậm gần duỗi hết tay trong biên độ dễ chịu.", "error": "Không ngả người, hất hông hoặc đưa vai ra trước để kéo tạ." }, "curldb": { "name": "Dumbbell Biceps Curl", "vi": "Cuốn tay trước với tạ đơn", "group": "Tay trước", "pose": "curl", "video": "ykJmrZ5v0Oo", "setup": "Đứng vững, tạ hai bên thân; lòng bàn tay hướng ra trước, cổ tay trung tính.", "move": "Gập khuỷu đưa tạ lên; hạ chậm, giữ cánh tay trên tương đối yên. Có thể tập đồng thời hoặc luân phiên.", "error": "Không vung tạ hoặc bẻ cổ tay. Nếu tập luân phiên, đếm số lần cho mỗi tay." }, "rdl": { "name": "Romanian Deadlift", "vi": "Gập hông với tạ", "group": "Mông · đùi sau", "pose": "hinge", "video": "2SHsk9AzdjA", "setup": "Đứng rộng bằng hông, giữ thanh trước đùi; gối hơi gập, bụng siết, cổ theo trục lưng.", "move": "Đẩy hông ra sau, đưa tạ sát chân xuống tới khi căng đùi sau mà lưng vẫn ổn định; đẩy hông về trước để đứng lên.", "error": "Không biến thành squat, không bắt buộc tạ chạm sàn; không ngửa lưng ở đỉnh. Với gối đang có vấn đề, cần được đánh giá khả năng chịu tải." }, "curlleg": { "name": "Seated Leg Curl", "vi": "Ngồi cuốn đùi sau", "group": "Đùi sau", "pose": "legcurl", "video": "IOufFLwNOTU", "setup": "Chỉnh trục máy thẳng với khớp gối; đệm chân nằm trên vùng cổ chân phía sau, đệm đùi giữ vừa chắc.", "move": "Gập gối kéo đệm xuống và về sau; duỗi trở lại chậm theo biên độ không đau.", "error": "Không nhấc hông, giật tạ hoặc ép khớp gối hết biên độ. Dừng nếu xuất hiện đau khớp." }, "lyingcurl": { "name": "Lying Leg Curl", "vi": "Nằm cuốn đùi sau", "group": "Đùi sau", "pose": "lyingcurl", "video": "vl5nUdE9mWM", "setup": "Nằm sấp, khớp gối thẳng trục máy; đệm trên cổ chân phía sau, hông áp đệm.", "move": "Gập gối đưa gót về phía mông trong biên độ dễ chịu, rồi hạ chậm.", "error": "Không ưỡn lưng hay nhấc hông để kéo. Máy không phù hợp kích thước cơ thể thì nhờ nhân viên chỉnh." }, "hip": { "name": "Hip Thrust", "vi": "Đẩy hông tựa ghế", "group": "Mông", "pose": "hip", "video": "zbcGIPsNO6g", "setup": "Cố định ghế, tựa phần lưng trên vào mép ghế; dùng đệm bảo vệ vùng hông dưới thanh tạ.", "move": "Đẩy qua bàn chân để nâng hông; ở đỉnh thân và đùi gần thành một đường, cẳng chân gần thẳng đứng. Hạ chậm.", "error": "Không ngửa cổ, ưỡn thắt lưng hoặc đặt thanh trực tiếp lên bụng; chỉnh vị trí chân nếu khó chịu ở gối." }, "glutedrive": { "name": "Glute Drive", "vi": "Đẩy hông bằng máy", "group": "Mông", "pose": "hip", "video": "WobMJQ4v5k4", "setup": "Chỉnh đệm hoặc đai ngang nếp hông, tựa lưng đúng đệm và đặt hai chân chắc lên bệ.", "move": "Mở chốt theo hướng dẫn máy; nâng hông, siết mông rồi hạ chậm. Gài chốt trước khi tháo đai và rời máy.", "error": "Không dùng máy khi chưa biết chốt an toàn. Nhờ nhân viên hướng dẫn vì từng máy có cơ chế khác nhau." }, "calfseat": { "name": "Seated Dumbbell Calf Raise", "vi": "Ngồi nhón bắp chân với tạ", "group": "Bắp chân", "pose": "calfseat", "video": "Tp90MZ7Rb30", "setup": "Ngồi vững, gối khoảng 90°. Đặt phần trước bàn chân trên bệ thấp chắc chắn; tạ tựa đùi gần gối, có đệm.", "move": "Nhấc gót lên, dừng ngắn rồi hạ chậm tới biên độ thoải mái. Hai tay giữ tạ ổn định.", "error": "Không đặt tạ trực tiếp lên xương bánh chè, không nảy gót hoặc lăn cổ chân ra ngoài." }, "crunch": { "name": "Cable Crunch", "vi": "Gập bụng với cáp", "group": "Bụng", "pose": "crunch", "video": "aBd6T01PBqw", "setup": "Cáp ở cao; quỳ trên đệm, giữ dây hai bên đầu và giữ hông tương đối cố định.", "move": "Thở ra, cuộn thân đưa xương sườn về phía chậu; trở về chậm. Tay chỉ giữ dây, không kéo bằng tay.", "error": "Không biến thành gập hông. Nếu quỳ gây đau gối, không cố thực hiện; trao đổi để chọn biến thể phù hợp." }, "legraise": { "name": "Hanging Leg Raise", "vi": "Treo xà nâng chân", "group": "Bụng · gập hông", "pose": "hangleg", "video": "Nw0LOKe3_l8", "setup": "Nắm xà chắc, treo ổn định với vai chủ động; chân khép, không đung đưa.", "move": "Nâng chân về trước trong tầm kiểm soát và cuộn chậu nhẹ; hạ chậm. Chỉ nâng cao khi không mất tư thế.", "error": "Không đá chân lấy đà hoặc ưỡn lưng. Bài khó: giảm biên độ hoặc hỏi HLV về biến thể gập gối." }, "pallof": { "name": "Pallof Press", "vi": "Đẩy cáp chống xoay thân", "group": "Core · chống xoay", "pose": "pallof", "video": "otxypVv_0Es", "setup": "Cáp ngang ngực, đứng nghiêng với máy, chân rộng vừa; giữ tay cầm sát ngực bằng hai tay.", "move": "Đẩy hai tay thẳng ra trước và giữ thân không xoay; thu tay về. Làm đủ số lần rồi đổi phía.", "error": "Không xoay hông theo cáp hoặc nín thở suốt hiệp. Dùng tải đủ nhẹ để giữ thân thẳng." }, "chestrow": { "name": "Chest-Supported Row", "vi": "Kéo tạ có tựa ngực", "group": "Lưng giữa · lưng xô", "pose": "chestrow", "video": "oKQJa6QNtNo", "setup": "Nằm úp ngực trên ghế dốc khoảng 30–45°, chân vững; hai tạ buông phía dưới vai.", "move": "Kéo khuỷu về sau và đưa tạ về gần sườn; hạ chậm, ngực vẫn tiếp xúc ghế.", "error": "Không nhấc ngực lấy đà hoặc nhún vai. Có thể dùng máy tựa ngực với cách chỉnh phù hợp." }, "neutral": { "name": "Neutral-Grip Lat Pulldown", "vi": "Kéo xô tay cầm trung tính", "group": "Lưng xô · tay trước", "pose": "pulldown", "video": "4P3-TXbH4tw", "setup": "Gắn tay cầm để hai lòng bàn tay đối diện nhau; giữ đùi dưới đệm.", "move": "Kéo khuỷu xuống gần sườn, tay cầm về phía ngực trên; trả lên có kiểm soát.", "error": "Không biến thành động tác kéo ngang bằng cách ngả người sâu." }, "single": { "name": "Single-arm Cable Row", "vi": "Kéo cáp một tay", "group": "Lưng xô · lưng giữa", "pose": "row", "video": "yIvvQc2Z6uM", "setup": "Ngồi hoặc đứng vững đối diện cáp ngang bụng; nắm một tay, vai và hông hướng về trước.", "move": "Kéo khuỷu về gần hông rồi duỗi tay chậm. Thực hiện cân đối hai bên.", "error": "Không xoay toàn thân để kéo. File ghi 2 × 10–12 nhưng không ghi /bên; hướng dẫn ở đây hiểu số lần cho mỗi bên." }, "inclinem": { "name": "Machine Incline Chest Press", "vi": "Đẩy ngực trên bằng máy", "group": "Ngực trên · tay sau", "pose": "incline", "video": "uahrofh7X1c", "setup": "Chỉnh ghế để tay cầm ngang vùng ngực trên; lưng áp đệm, cổ tay thẳng.", "move": "Đẩy theo đường đi lên của máy, rồi hạ chậm đến độ sâu dễ chịu ở vai.", "error": "Không tự đổi sang máy Smith; đó là thiết bị và cách thiết lập khác. Không rướn vai ra trước." }, "fly": { "name": "Cable Fly", "vi": "Ép ngực bằng cáp", "group": "Ngực", "pose": "fly", "video": "PRw7ieDBLl4", "setup": "Hai cáp khoảng ngang ngực, đứng chân trước–sau; khuỷu hơi cong và giữ góc này tương đối ổn định.", "move": "Khép hai cánh tay theo vòng cung trước ngực, rồi mở ra chậm tới khi ngực căng vừa.", "error": "Không duỗi gập khuỷu như bài press, không kéo tay quá sâu ra sau hoặc dùng tạ khiến mất thăng bằng." }, "lateralm": { "name": "Machine Lateral Raise", "vi": "Nâng vai ngang bằng máy", "group": "Vai giữa", "pose": "lateral", "video": "NNAs8jx_zJI", "setup": "Chỉnh ghế để khớp vai gần trục máy, cánh tay đặt đúng đệm theo thiết kế.", "move": "Nâng khuỷu sang hai bên đến khoảng ngang vai rồi hạ chậm; giữ cổ và thân ổn định.", "error": "Không nhún vai hoặc bật người. Điều chỉnh biên độ nếu vai khó chịu." }, "reverse": { "name": "Reverse Pec Deck", "vi": "Ép máy ngược cho vai sau", "group": "Vai sau · lưng trên", "pose": "reverse", "video": "KaKYF9i_EVI", "setup": "Ngồi đối diện đệm, ngực tựa chắc; tay cầm khoảng ngang vai, khuỷu hơi cong.", "move": "Mở hai tay sang bên và ra sau vừa phải, sau đó đưa về trước chậm. Giữ góc khuỷu tương đối ổn định.", "error": "Không kéo khuỷu gập sâu như row hoặc ngửa người. Reverse Pec Deck và Chest-Supported Row không phải cùng một động tác." }, "ez": { "name": "EZ-bar Curl", "vi": "Cuốn tay trước với thanh EZ", "group": "Tay trước", "pose": "curl", "video": "zG2xJ0Q5QtI", "setup": "Nắm phần cong thanh EZ ở độ rộng thoải mái; đứng vững, khuỷu cạnh thân.", "move": "Gập khuỷu nâng thanh, rồi hạ chậm; giữ cổ tay tự nhiên và thân ổn định.", "error": "Không hất hông hoặc cố dùng kiểu nắm khiến cổ tay đau. Video minh hoạ kiểu nắm hẹp." }, "overhead": { "name": "Overhead Cable Triceps Extension", "vi": "Duỗi tay sau qua đầu bằng cáp", "group": "Tay sau", "pose": "overhead", "video": "vKBvP0tbUHs", "setup": "Quay lưng về máy cáp, giữ dây trên hoặc sau đầu; đứng chân trước–sau, bụng chắc.", "move": "Giữ cánh tay trên hướng lên, duỗi khuỷu để đưa tay lên phía trước–trên; gập trở lại chậm.", "error": "Không ưỡn lưng, banh khuỷu quá rộng hoặc ép vai khi đau. Nhờ hỗ trợ thiết lập nếu khó đưa dây vào vị trí." }, "calf": { "name": "Calf Raise", "vi": "Đứng nhón bắp chân", "group": "Bắp chân", "pose": "calf", "video": "11IAVJ9Sf4A", "setup": "Đứng vững, có điểm vịn; chân rộng bằng hông, gối thẳng tự nhiên nhưng không khóa cứng.", "move": "Nâng gót, dừng ngắn rồi hạ chậm. File không chỉ định thiết bị; minh hoạ ở đây là bản đứng có điểm tựa.", "error": "Không nảy hoặc lăn cổ chân. Nếu đứng chịu tải gây đau gối, trao đổi để dùng biến thể phù hợp." }, "knee": { "name": "Hanging Knee Raise", "vi": "Treo xà nâng gối", "group": "Bụng · gập hông", "pose": "hangknee", "video": "l7OroezzX9k", "setup": "Nắm xà chắc, treo yên với vai chủ động; gối gập.", "move": "Đưa gối lên phía ngực và cuộn chậu nhẹ; hạ chậm, dừng đung đưa trước lần tiếp theo.", "error": "Không đá chân, giật lưng hoặc giữ bài khi tay không còn bám chắc." }, "deadbug": { "name": "Dead Bug", "vi": "Duỗi tay–chân đối bên khi nằm", "group": "Core · chống ưỡn", "pose": "deadbug", "video": "bQkwJfebYA8", "setup": "Nằm ngửa, tay hướng lên trần; hông và gối gập khoảng 90°, giữ lưng dưới ổn định sát sàn.", "move": "Thở ra, duỗi một chân và hạ tay đối diện; trở về, rồi đổi bên. Dừng trước khi lưng bị nhấc khỏi sàn.", "error": "Không cố duỗi sát sàn khi mất kiểm soát. File ghi 8–15 lần, chưa rõ cách đếm; bản này tính mỗi lần duỗi một bên là 1, chia đều hai bên." } } };
+        const VI_VIDEOS = { "inclinedb": ["V8oPgko2alE", "SmallGym · Incline Dumbbell Bench Press"], "lat": ["iXOGs44LviY", "TrungtheTrainer · Hướng dẫn tập lưng xô — Lat Pulldown"], "row": ["LCHju8ZAqJU", "SmallGym · Kỹ thuật Seated Cable Row"], "hip": ["yiBoQxrfZms", "OLY FIT · Kỹ thuật Hip Thrust"], "pushdown": ["7TSnAPgwn-8", "THOL · Bài tập cơ tay sau — Triceps Pushdown"], "fly": ["OICM0MJ1Vpc", "SmallGym · Kỹ thuật Cable Chest Fly"], "crunch": ["w3M3eRGeZJc", "THOL · Cable Crunch — Gập bụng với cáp"], "deadbug": ["PtVZwabQcsk", "TrungtheTrainer · Hướng dẫn tập bụng với Dead Bug"] };
+        const names = Object.keys(DATA.sessions), schedule = [0, 1, -1, 2, 3, -1, -1], daynames = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật']; let week = 0, day = 0, selected = 0, variant = 0;
+        const $ = id => document.getElementById(id); const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        function line(points, color = '#173c49', width = 6) { return `<polyline points="${points}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>` }
+        function head(x, y) { return `<circle cx="${x}" cy="${y}" r="10" fill="#173c49"/>` }
+        function weight(x, y) { return `<rect x="${x - 10}" y="${y - 4}" width="20" height="8" rx="3" fill="#bb611a"/>` }
+        function pose(type, end) {
+            let art = '', x = 80, y = 42; const machine = p => line(p, '#a1b5ba', 5), limb = p => line(p, '#087e70', 5); let body = '80,55 80,105', legs = '80,105 67,139 63,164', legs2 = '80,105 94,139 98,164', arms = '80,60 90,86 99,110';
+            if (type === 'press') { art += machine('62,54 62,120 104,120 104,164'); body = '80,55 80,110'; legs = '80,110 119,112 130,162'; legs2 = '80,110 110,122 120,162'; arms = end ? '80,65 114,65 146,65' : '80,65 91,91 111,70'; art += weight(end ? 146 : 111, end ? 65 : 70) }
+            if (type === 'incline') { x = 63; y = 58; art += machine('39,70 76,121 112,128 116,165'); body = '68,70 94,116'; legs = '94,116 123,130 139,162'; legs2 = '94,116 116,142 121,162'; arms = end ? '70,77 94,44 100,21' : '70,77 106,92 116,63'; art += weight(end ? 100 : 116, end ? 21 : 63) }
+            if (type === 'shoulder') { art += machine('64,57 64,116 102,116 105,165'); legs = '80,105 112,114 121,162'; legs2 = '80,105 98,123 105,162'; arms = end ? '80,60 103,36 108,14' : '80,60 113,69 117,41'; art += weight(end ? 108 : 117, end ? 14 : 41) }
+            if (type === 'pulldown') { art += machine('20,168 20,12 143,12'); art += line(end ? '90,12 90,73' : '90,12 90,27', '#a1b5ba', 2); art += machine('67,116 118,116 118,162'); legs = '80,105 115,109 127,160'; legs2 = '80,105 102,122 109,160'; arms = end ? '80,62 113,93 127,65' : '80,62 104,36 127,26'; art += machine(end ? '107,65 149,65' : '107,26 149,26') }
+            if (type === 'row') { art += machine('17,80 17,166 36,166'); art += machine('69,114 104,114'); legs = '80,105 116,124 151,154'; legs2 = '80,105 108,137 140,157'; arms = end ? '80,62 55,92 93,91' : '80,62 117,76 151,82'; art += line(end ? '93,91 172,86' : '151,82 172,86', '#a1b5ba', 2) }
+            if (type === 'lateral') { arms = end ? '80,62 111,59 150,60' : '80,62 95,91 101,116'; art += machine('20,17 20,165 38,165'); art += line(end ? '20,157 150,60' : '20,157 101,116', '#a1b5ba', 2) }
+            if (type === 'curl') { arms = end ? '80,60 89,93 109,60' : '80,60 89,93 99,121'; art += weight(end ? 109 : 99, end ? 60 : 121) }
+            if (type === 'pushdown') { arms = end ? '80,60 90,89 101,119' : '80,60 90,89 122,70'; art += line(end ? '155,15 101,119' : '155,15 122,70', '#a1b5ba', 2); art += weight(end ? 101 : 122, end ? 119 : 70) }
+            if (type === 'hinge') { if (!end) { x = 129; y = 78; body = '115,82 67,105'; legs = '67,105 81,135 79,165'; legs2 = '67,105 93,135 97,165'; arms = '112,83 111,115 110,142'; art += weight(110, 145) } else { arms = '80,60 95,89 95,115'; art += weight(95, 119) } }
+            if (type === 'legcurl') { art += machine('60,52 60,112 126,112 126,161'); legs = end ? '80,105 117,109 104,151' : '80,105 117,109 154,119'; legs2 = ''; arms = '80,60 94,90 92,110'; art += weight(end ? 104 : 154, end ? 151 : 119) }
+            if (type === 'lyingcurl') { x = 32; y = 98; body = '48,108 100,108'; legs = end ? '100,108 134,108 147,70' : '100,108 134,108 171,117'; legs2 = ''; arms = '54,108 52,137 32,135'; art += machine('46,118 140,118 140,163'); art += weight(end ? 147 : 170, end ? 70 : 117) }
+            if (type === 'hip') { x = 32; y = 78; body = end ? '48,89 100,90' : '48,89 100,123'; legs = end ? '100,90 137,96 140,153' : '100,123 137,99 140,153'; legs2 = ''; arms = end ? '52,90 68,101 100,90' : '52,90 69,120 100,123'; art += machine('19,101 53,101 53,160'); art += weight(100, end ? 88 : 121) }
+            if (type === 'calfseat') { art += machine('57,113 104,113 104,163'); legs = end ? '80,105 120,106 121,150 139,161' : '80,105 120,106 121,161 139,161'; legs2 = ''; arms = '80,60 95,86 113,101'; art += weight(113, 104); art += machine('134,167 153,167') }
+            if (type === 'calf') { if (end) { y = 32; body = '80,45 80,95'; legs = '80,95 67,129 64,153 77,166'; legs2 = '80,95 94,129 98,153 110,166' } arms = end ? '80,50 112,70 141,70' : '80,60 112,70 141,70'; art += machine('143,66 143,168') }
+            if (type === 'crunch') { x = end ? 117 : 83; y = end ? 95 : 53; body = end ? '107,108 83,113' : '83,67 87,114'; legs = '87,114 114,145 70,157'; legs2 = ''; arms = end ? '107,110 132,126 130,104' : '83,76 117,92 106,61'; art += line(end ? '158,16 130,104' : '158,16 106,61', '#a1b5ba', 2); art += machine('63,162 132,162') }
+            if (type === 'hangleg' || type === 'hangknee') { y = 53; body = '80,67 80,111'; arms = '80,72 53,44 53,18'; art += limb('80,72 107,44 107,18'); art += machine('33,15 132,15'); legs = end ? (type === 'hangleg' ? '80,111 115,105 150,105' : '80,111 117,91 118,122') : '80,111 81,139 84,166'; legs2 = '' }
+            if (type === 'pallof') { arms = end ? '80,62 116,67 146,67' : '80,62 107,84 102,67'; art += line(end ? '25,65 146,67' : '25,65 102,67', '#a1b5ba', 2); art += machine('25,25 25,160') }
+            if (type === 'chestrow') { x = 57; y = 52; body = '69,64 99,112'; legs = '99,112 118,139 141,166'; legs2 = '99,112 101,139 108,165'; arms = end ? '70,73 114,85 100,114' : '70,73 66,107 65,139'; art += machine('55,73 95,125 118,135'); art += weight(end ? 100 : 65, end ? 114 : 139) }
+            if (type === 'fly' || type === 'reverse') { x = 90; y = 62; body = '90,75 90,119'; legs = '90,119 76,147 64,166'; legs2 = '90,119 104,147 119,166'; let open = type === 'fly' ? !end : end; arms = open ? '90,81 54,73 23,63' : '90,81 67,100 87,122'; art += limb(open ? '90,81 126,73 157,63' : '90,81 113,100 93,122'); if (type === 'reverse') art += machine('89,85 89,134 118,134'); else art += machine('13,36 13,160') }
+            if (type === 'overhead') { arms = end ? '80,61 99,34 120,11' : '80,61 99,34 77,18'; art += line(end ? '31,150 120,11' : '31,150 77,18', '#a1b5ba', 2) }
+            if (type === 'deadbug') { x = 27; y = 142; body = '41,149 92,149'; legs = end ? '92,149 128,155 164,161' : '92,149 114,114 146,115'; legs2 = '92,149 110,115 144,113'; arms = end ? '48,147 21,124 9,97' : '48,147 53,113 53,83'; art += limb('48,147 58,113 58,83'); art += machine('14,165 176,165') }
+            return art + line(body) + line(legs) + line(legs2) + limb(arms) + head(x, y);
+        }
+        function diagram(e) { return `<figure class="diagram"><svg viewBox="0 0 400 215" role="img" aria-label="Sơ đồ ${esc(e.vi)}: tư thế đầu và cuối"><text x="95" y="16" text-anchor="middle" fill="#53666f" font-size="12">1 · Bắt đầu</text><text x="305" y="16" text-anchor="middle" fill="#53666f" font-size="12">2 · Thực hiện</text><g transform="translate(0,28)">${pose(e.pose, false)}</g><g transform="translate(210,28)">${pose(e.pose, true)}</g><path d="M185 105h25m-7-6 7 6-7 6" stroke="#bb611a" stroke-width="2" fill="none"/></svg><figcaption>Sơ đồ hướng chuyển động · xem video để đối chiếu kỹ thuật và thiết bị.</figcaption></figure>` }
+        function render() { const w = DATA.weeks[week]; $('weeknote').innerHTML = `<b>Tuần ${week + 1} · ${esc(w.rir)}</b> — ${esc(w.goal)}${week === 7 ? '<br><small>Deload: số hiệp hiển thị là mẫu gốc; file chưa chỉ định mức giảm khối lượng.</small>' : ''}`; $('days').innerHTML = daynames.map((d, i) => `<button data-day="${i}" aria-pressed="${day === i}"><strong>${d}</strong><span>${schedule[i] < 0 ? 'Nghỉ / hồi phục' : names[schedule[i]]}</span></button>`).join(''); $('days').querySelectorAll('button').forEach(b => b.onclick = () => { day = +b.dataset.day; selected = 0; variant = 0; render() }); if (schedule[day] < 0) { $('sessionTitle').innerHTML = '<h2>Ngày nghỉ</h2>'; $('content').innerHTML = '<div class="rest"><span class="badge">RECOVERY</span><h3>Hôm nay không có buổi tạ trong lịch.</h3><p>Ưu tiên nghỉ ngơi, ăn uống và ngủ đủ. Nếu vận động nhẹ, chọn hoạt động không làm đầu gối đau thêm.</p></div>'; return } const rows = DATA.sessions[names[schedule[day]]]; $('sessionTitle').innerHTML = `<h2>${names[schedule[day]]}</h2><p class="muted">${rows.length} bài theo thứ tự · ${rows.reduce((n, r) => n + parseInt(r.dose), 0)} hiệp trong mẫu gốc</p>`; $('content').innerHTML = '<div class="list" id="exlist" aria-label="Danh sách bài tập"></div><article class="detail" id="detail"></article>'; $('exlist').innerHTML = rows.map((r, i) => `<button class="exercise" data-index="${i}" aria-pressed="${selected === i}"><span class="number">${i + 1}</span><span><strong>${esc(r.name)}</strong><small>${esc(r.dose)} · nghỉ ${esc(r.rest)}</small></span></button>`).join(''); $('exlist').querySelectorAll('button').forEach(b => b.onclick = () => { selected = +b.dataset.index; variant = 0; render(); if (innerWidth < 741) $('detail').scrollIntoView({ behavior: 'smooth', block: 'start' }) }); renderDetail() }
+        function videoBlock(id, e) { const vi = VI_VIDEOS[id]; return `<section class="video-panel" aria-label="Video hướng dẫn"><h3>Video hướng dẫn <span class="badge" id="video-language">${vi ? 'Tiếng Việt' : 'Tiếng Anh'}</span></h3>${vi ? `<label for="videochoice" class="video-meta">Chọn video</label><select id="videochoice" class="video-picker"><option value="${vi[0]}">Tiếng Việt · ${esc(vi[1])}</option><option value="${e.video}">Tiếng Anh · Video dự phòng</option></select>` : '<p class="video-meta">Chưa tìm được clip tiếng Việt phù hợp; dùng clip tiếng Anh.</p>'}<iframe class="video-frame" id="exercise-video" title="Video hướng dẫn ${esc(e.name)}" src="https://www.youtube.com/embed/${vi ? vi[0] : e.video}?playsinline=1&rel=0&hl=vi" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><p class="video-help">Nếu video báo lỗi, bị chặn nhúng hoặc không phát khi mở file trên máy, chọn “Mở YouTube” bên dưới.</p></section>` }
+        function renderDetail() { const row = DATA.sessions[names[schedule[day]]][selected], e = DATA.exercises[row.ids[variant]]; $('detail').innerHTML = `<span class="badge">${esc(e.group)}</span><h2>${esc(e.vi)}</h2><div class="muted">${esc(e.name)}</div><div class="pills"><span>${esc(row.dose)}</span><span>Nghỉ ${esc(row.rest)}</span><span>${esc(DATA.weeks[week].rir)}</span></div>${row.ids.length > 1 ? `<label class="variant" for="variant">Chọn một biến thể trong dòng<select id="variant">${row.ids.map((id, i) => `<option value="${i}" ${variant === i ? 'selected' : ''}>${esc(DATA.exercises[id].name)}</option>`).join('')}</select></label>` : ''}${diagram(e)}${videoBlock(row.ids[variant], e)}<ol class="steps"><li><strong>Chuẩn bị.</strong> ${esc(e.setup)}</li><li><strong>Thực hiện.</strong> ${esc(e.move)}</li></ol><div class="caution"><b>Tránh lỗi:</b> ${esc(e.error)}</div><div class="links"><a class="link video" id="open-video" href="https://www.youtube.com/watch?v=${VI_VIDEOS[row.ids[variant]] ? VI_VIDEOS[row.ids[variant]][0] : e.video}" target="_blank" rel="noopener">↗ Mở YouTube</a><a class="link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.name + ' hướng dẫn kỹ thuật tiếng Việt')}" target="_blank" rel="noopener">Tìm thêm video tiếng Việt</a></div><button class="mobileback" style="margin-top:12px" onclick="document.getElementById('exlist').scrollIntoView({behavior:'smooth'})">↑ Danh sách bài</button>`; if (VI_VIDEOS[row.ids[variant]]) $('videochoice').onchange = ev => { const v = ev.target.value; $('video-language').textContent = v === VI_VIDEOS[row.ids[variant]][0] ? 'Tiếng Việt' : 'Tiếng Anh'; $('exercise-video').src = 'https://www.youtube.com/embed/' + v + '?playsinline=1&rel=0&hl=vi'; $('open-video').href = 'https://www.youtube.com/watch?v=' + v }; if ($('variant')) $('variant').onchange = ev => { variant = +ev.target.value; renderDetail() } }
+        $('week').innerHTML = DATA.weeks.map((w, i) => `<option value="${i}">Tuần ${i + 1} · ${esc(w.rir)}</option>`).join(''); $('week').onchange = ev => { week = +ev.target.value; render() }; $('weektable').innerHTML = DATA.weeks.map((w, i) => `<tr><td>${i + 1}</td><td>${esc(w.rir)}</td><td>${esc(w.goal)}</td></tr>`).join(''); render();
+    </script>
+</body>
+
+</html>

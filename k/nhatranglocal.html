@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nha Trang Local Food | Nguyễn Trọng Kiên</title>
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗺️</text></svg>">
+
+    <!-- SEO -->
+    <meta name="description" content="Bản đồ các địa điểm ăn uống ngon - bổ - rẻ tại Nha Trang.">
+    <meta name="author" content="Nguyễn Trọng Kiên">
+
+    <!-- Tailwind & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 flex flex-col h-screen overflow-hidden">
+
+    <!-- Ambient Background -->
+    <div id="ambient-background" class="hidden md:block">
+        <div class="blob color-1"></div>
+        <div class="blob color-2"></div>
+        <div class="blob color-3"></div>
+        <div class="blob color-4"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="header" class="bg-white/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/nhatranglocal.html" class="text-2xl font-bold text-[#63bff4]">NTLocal by NTK.</a>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="/menu.html" class="hover:text-[#63bff4] transition-colors">Trở về trang chủ</a>
+            </nav>
+            <!-- Mobile Home Button -->
+            <div class="flex items-center md:hidden gap-2">
+                <a href="/menu.html" class="p-2 hover:bg-slate-200 rounded-full text-slate-600">
+                    <i data-lucide="home" class="w-6 h-6"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow w-full pt-[72px] relative">
+
+        <!-- Map Container -->
+        <iframe 
+            src="https://www.google.com/maps/d/u/0/embed?mid=1C7ZIvfj40gmGidyXHah65ux2wspgHZE&ehbc=2E312F&noprof=1" 
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+
+        <!-- Floating Action Buttons -->
+        <div class="fixed right-4 bottom-20 md:top-1/2 md:bottom-auto md:-translate-y-1/2 flex flex-col gap-4 z-40">
+            <button id="btn-suggest" class="group relative flex items-center justify-center w-12 h-12 bg-white dark:bg-slate-800 text-[#63bff4] rounded-full shadow-lg border border-slate-200 dark:border-slate-700 hover:bg-[#63bff4] hover:text-white transition-all">
+                <i class="fa-solid fa-map-location-dot text-xl"></i>
+                <span class="absolute right-full mr-3 px-3 py-1 bg-slate-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-md">
+                    Góp ý thêm địa điểm
+                </span>
+            </button>
+            <button id="btn-report" class="group relative flex items-center justify-center w-12 h-12 bg-white dark:bg-slate-800 text-red-500 rounded-full shadow-lg border border-slate-200 dark:border-slate-700 hover:bg-red-500 hover:text-white transition-all">
+                <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+                <span class="absolute right-full mr-3 px-3 py-1 bg-slate-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-md">
+                    Báo cáo địa điểm
+                </span>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 dark:bg-slate-800 py-6 text-center text-slate-500 text-sm mt-auto" style="padding-top: 12px; padding-bottom: 12px;">
+        <p>&copy; 2025 Nguyễn Trọng Kiên. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Custom Context Menu (Required for main.js) -->
+    <div id="custom-context-menu" class="hidden fixed z-[100] bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-lg shadow-xl p-2 border border-slate-200 dark:border-slate-700"></div>
+
+    <!-- Suggestion/Report Modal -->
+    <div id="form-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 opacity-0" id="modal-backdrop"></div>
+        <div class="relative bg-white dark:bg-slate-800 rounded-2xl shadow-2xl w-full max-w-lg p-6 transform scale-95 opacity-0 transition-all duration-300 max-h-[90vh] overflow-y-auto custom-scrollbar" id="modal-panel">
+            <button id="close-modal-btn" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            
+            <h2 class="text-2xl font-bold text-[#63bff4] mb-2" id="modal-title">Góp ý địa điểm</h2>
+            <p class="text-slate-500 dark:text-slate-400 text-sm mb-6" id="modal-desc">Chia sẻ địa điểm ngon-bổ-rẻ mà bạn biết nhé!</p>
+            
+            <!-- 
+                HƯỚNG DẪN CẤU HÌNH GOOGLE FORM:
+                1. Tạo Google Form với các câu hỏi tương ứng (Tên quán, Địa chỉ, Loại hình, Mô tả).
+                2. Lấy link "Get pre-filled link" (Lấy liên kết được điền trước) -> Điền thử -> Bấm "Get Link".
+                3. Copy link đó, thay thế vào `action` bên dưới (bỏ phần viewform?..., thay bằng formResponse).
+                4. Inspect (F12) form Google để lấy `name` của các input (dạng entry.123456).
+                5. Thay thế các `name="entry.XXX"` bên dưới bằng ID thật.
+            -->
+            <form id="google-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdk9o61C_5a8g7wW0tMDAsAIbMDCHfkM1FYEuT84wbFT7i4HQ/formResponse" method="POST" target="hidden_iframe" class="space-y-4" onsubmit="document.getElementById('success-msg').classList.remove('hidden'); setTimeout(() => { document.getElementById('google-form').reset(); document.getElementById('success-msg').classList.add('hidden'); toggleModal(false); }, 1000);">
+                
+                <!-- Hidden field to distinguish form type (Suggest vs Report) if needed, or just use description -->
+                <!-- <input type="hidden" name="entry.FORM_TYPE_ID" id="form-type-input" value="Góp ý"> -->
+
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-slate-700 dark:text-slate-300">Tên địa điểm <span class="text-red-500">*</span></label>
+                    <input type="text" name="entry.2081552666" required placeholder="Ví dụ: Bún cá Cô Ba" class="w-full px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-[#63bff4] outline-none transition-all text-slate-800 dark:text-slate-200">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-slate-700 dark:text-slate-300">Địa chỉ (hoặc Link Google Maps) <span class="text-red-500">*</span></label>
+                    <input type="text" name="entry.1379568843" required placeholder="123 Đường ABC..." class="w-full px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-[#63bff4] outline-none transition-all text-slate-800 dark:text-slate-200">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-slate-700 dark:text-slate-300">Loại hình</label>
+                    <select name="entry.1642600624" class="w-full px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-[#63bff4] outline-none transition-all text-slate-800 dark:text-slate-200">
+                        <option value="Quán Ăn">Quán Ăn</option>
+                        <option value="Cà Phê">Cà Phê</option>
+                        <option value="Ăn Vặt">Ăn Vặt</option>
+                        <option value="Khác">Khác</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-slate-700 dark:text-slate-300">Mô tả / Ghi chú thêm</label>
+                    <textarea name="entry.465105439" rows="3" placeholder="Món ngon nhất là gì? Giá cả thế nào?..." class="w-full px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-[#63bff4] outline-none transition-all resize-none text-slate-800 dark:text-slate-200"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#63bff4] to-[#e949db] text-white font-bold text-lg shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all active:scale-95">Gửi Thông Tin</button>
+                
+                <p id="success-msg" class="hidden text-green-500 text-center font-bold text-sm mt-2">✅ Đã gửi thành công! Cảm ơn đóng góp của bạn.</p>
+            </form>
+            
+            <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+
+        // Modal Logic
+        const modal = document.getElementById('form-modal');
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const modalPanel = document.getElementById('modal-panel');
+        const btnSuggest = document.getElementById('btn-suggest');
+        const btnReport = document.getElementById('btn-report');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        const formTypeInput = document.getElementById('form-type-input');
+
+        function toggleModal(show, type = 'suggest') {
+            if (show) {
+                if (type === 'suggest') {
+                    modalTitle.textContent = "Góp ý thêm địa điểm";
+                    modalDesc.textContent = "Chia sẻ địa điểm ngon-bổ-rẻ mà bạn biết nhé!";
+                    modalTitle.className = "text-2xl font-bold text-[#63bff4] mb-2";
+                    if(formTypeInput) formTypeInput.value = "Góp ý thêm";
+                } else {
+                    modalTitle.textContent = "Báo cáo địa điểm";
+                    modalDesc.textContent = "Địa điểm nào bị sai thông tin hoặc đóng cửa? Hãy báo cho mình biết.";
+                    modalTitle.className = "text-2xl font-bold text-red-500 mb-2";
+                    if(formTypeInput) formTypeInput.value = "Báo cáo sai";
+                }
+
+                modal.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    modalBackdrop.classList.remove('opacity-0');
+                    modalPanel.classList.remove('opacity-0', 'scale-95');
+                    modalPanel.classList.add('scale-100');
+                });
+            } else {
+                modalBackdrop.classList.add('opacity-0');
+                modalPanel.classList.add('opacity-0', 'scale-95');
+                modalPanel.classList.remove('scale-100');
+                setTimeout(() => modal.classList.add('hidden'), 300);
+            }
+        }
+
+        btnSuggest.addEventListener('click', (e) => {
+            e.preventDefault();
+            toggleModal(true, 'suggest');
+        });
+
+        btnReport.addEventListener('click', (e) => {
+            e.preventDefault();
+            toggleModal(true, 'report');
+        });
+
+        closeModalBtn.addEventListener('click', () => toggleModal(false));
+        modalBackdrop.addEventListener('click', () => toggleModal(false));
+    </script>
+</body>
+</html>

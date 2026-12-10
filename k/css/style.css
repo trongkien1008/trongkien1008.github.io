@@ -1,0 +1,289 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc; /* slate-50 */
+    transition: background-color 0.8s ease-in-out;
+    color: #1e293b; /* slate-800 for general text */
+}
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #e2e8f0; /* slate-200 */
+}
+::-webkit-scrollbar-thumb {
+    background: #94a3b8; /* slate-400 */
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #64748b; /* slate-500 */
+}
+
+.typewriter-cursor {
+    animation: blink 0.7s infinite;
+    color: #63bff4;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* Hero Section Background */
+.hero-background {
+    /* Light Mode Gradient */
+    background-image: radial-gradient(circle at 20% 90%, #c4f4f9, transparent 40%),
+                      radial-gradient(circle at 80% 30%, #f5f3ff, transparent 40%);
+}
+
+/* Slide Track Marquee */
+.slide-track-container {
+    background-color: #63bff4; /* Blue accent color */
+    height: 70px;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+.slide-track {
+    white-space: nowrap;
+    font-size: 1.5rem; /* 24px */
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    animation: slide 100s linear infinite;
+}
+
+.slide-track-reverse {
+    animation-name: slide-reverse;
+}
+
+@keyframes slide {
+    from { transform: translateX(0%); }
+    to { transform: translateX(-50%); }
+}
+
+@keyframes slide-reverse {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0%); }
+}
+
+
+
+
+/* Dark Mode Styles */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #0f172a; /* slate-900 */
+        color: #e2e8f0; /* slate-200 for general text */
+    }
+
+    /* Custom scrollbar - Dark Mode */
+    ::-webkit-scrollbar-track {
+        background: #1e293b; /* slate-800 */
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #334155; /* slate-700 */
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #475569; /* slate-600 */
+    }
+
+    /* Header */
+    #header {
+        background-color: rgba(15, 23, 42, 0.8); /* slate-900/80 */
+    }
+    #header a { /* Default nav links */
+        color: #e2e8f0; /* slate-200 */
+    }
+    #header a.hover\:text-\[\#63bff4\]:hover { /* Hover accent */
+        color: #63bff4;
+    }
+    #lang-switcher:hover, #lang-switcher-mobile:hover {
+        background-color: #1e293b; /* slate-800 */
+    }
+    /* Download CV button */
+    #header .bg-slate-200 { /* Target specifically the button in header */
+        background-color: #334155; /* slate-700 */
+        color: #e2e8f0; /* slate-200 */
+    }
+    #header .hover\:bg-slate-300:hover {
+        background-color: #475569; /* slate-600 */
+    }
+    #mobile-menu {
+        background-color: rgba(15, 23, 42, 0.8); /* slate-900/80 */
+    }
+    #mobile-menu a { /* Mobile nav links */
+        color: #e2e8f0; /* slate-200 */
+    }
+
+    /* Hero Section */
+    .text-slate-800 { /* h1 name */
+        color: #e2e8f0; /* slate-200 */
+    }
+    .text-slate-600 { /* h2 title, p description */
+        color: #94a3b8; /* slate-400 */
+    }
+    #typewriter-text { /* typewriter text */
+        color: #e2e8f0; /* slate-200 */
+    }
+    /* Secondary button */
+    .hero-secondary-btn {
+        background-color: #334155; /* slate-700 */
+        color: #e2e8f0; /* slate-200 */
+    }
+    .hero-secondary-btn:hover {
+        background-color: #475569; /* slate-600 */
+    }
+    /* Dark Mode Gradient for Hero */
+    .hero-background {
+        background-image: radial-gradient(circle at 20% 90%, rgba(99, 191, 244, 0.15), transparent 40%),
+                          radial-gradient(circle at 80% 30%, rgba(233, 73, 219, 0.1), transparent 40%);
+    }
+    .shadow-\[\#63bff4\]\/30 { /* Image shadow */
+        box-shadow: 0 20px 25px -5px rgba(99, 191, 244, 0.2), 0 8px 10px -6px rgba(99, 191, 244, 0.2);
+    }
+
+    /* Cards (About, Experience, Skills, Contact) */
+    .bg-white\/70 {
+        background-color: rgba(30, 41, 59, 0.7); /* slate-800/70 */
+    }
+    .text-slate-700 { /* Description text */
+        color: #cbd5e1; /* slate-300 */
+    }
+    .text-slate-500 { /* Small text */
+        color: #94a3b8; /* slate-400 */
+    }
+
+    /* Experience Section */
+    .bg-slate-200 { /* Vertical line */
+        background-color: #334155; /* slate-700 */
+    }
+    .border-white { /* Timeline dot border */
+        border-color: #0f172a; /* slate-900 */
+    }
+
+    /* Skills Section */
+    .bg-slate-100 { /* Icon background */
+        background-color: #0f172a; /* slate-900 */
+    }
+    .hover\:bg-white:hover { /* Skill card hover */
+        background-color: #334155; /* slate-700 */
+    }
+
+    /* Portfolio Section */
+    .filter-btn.bg-slate-200 { /* Filter buttons */
+        background-color: #334155; /* slate-700 */
+        color: #cbd5e1; /* slate-300 */
+    }
+    .filter-btn.bg-slate-200:hover {
+        background-color: #475569; /* slate-600 */
+    }
+
+    /* Footer */
+    footer {
+        background-color: #0f172a; /* slate-900 */
+    }
+    .text-slate-500 { /* Copyright text */
+        color: #94a3b8; /* slate-400 */
+    }
+}
+
+/* Scroll Animation Classes */
+.animate-on-scroll {
+    opacity: 0;
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.animate-on-scroll.from-bottom {
+    transform: translateY(50px);
+}
+.animate-on-scroll.from-left {
+    transform: translateX(-50px);
+}
+.animate-on-scroll.from-right {
+    transform: translateX(50px);
+}
+.animate-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0) translateX(0);
+}
+
+/* Ambient Background Motion (Desktop Only) */
+@media (min-width: 768px) {
+    #ambient-background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: -1; /* Đặt nền phía sau tất cả nội dung */
+    }
+
+    .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(120px); /* Làm mờ mạnh để tạo hiệu ứng mềm mại */
+        opacity: 0.25; /* Độ trong suốt để hòa trộn với nền */
+        will-change: transform; /* Tối ưu hóa hiệu suất animation */
+    }
+
+    .blob.color-1 {
+        width: 450px;
+        height: 450px;
+        background-color: #63bff4; /* Blue */
+        animation: move1 25s infinite alternate;
+    }
+
+    .blob.color-2 {
+        width: 350px;
+        height: 350px;
+        background-color: #e949db; /* Pink */
+        animation: move2 30s infinite alternate;
+    }
+
+    .blob.color-3 {
+        width: 300px;
+        height: 300px;
+        background-color: #adedc2; /* Green */
+        animation: move3 28s infinite alternate;
+    }
+
+    .blob.color-4 {
+        width: 400px;
+        height: 400px;
+        background-color: #c4f4f9; /* Light Cyan */
+        animation: move4 22s infinite alternate;
+    }
+
+    @keyframes move1 {
+        from { transform: translate(10vw, -20vh) scale(1); }
+        to { transform: translate(60vw, 50vh) scale(1.2); }
+    }
+    @keyframes move2 {
+        from { transform: translate(80vw, 10vh) scale(1); }
+        to { transform: translate(20vw, 70vh) scale(0.8); }
+    }
+    @keyframes move3 {
+        from { transform: translate(20vw, 80vh) scale(0.9); }
+        to { transform: translate(70vw, -10vh) scale(1.1); }
+    }
+    @keyframes move4 {
+        from { transform: translate(70vw, 90vh) scale(1.1); }
+        to { transform: translate(-10vw, 10vh) scale(0.9); }
+    }
+}
+
+/* Custom Context Menu Link Styles */
+#custom-context-menu a {
+    display: block;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s;
+    white-space: nowrap;
+}
+#custom-context-menu a:hover {
+    background-color: #63bff4;
+    color: white;
+}

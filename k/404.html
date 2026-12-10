@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Không Tìm Thấy Trang</title>
+    <!-- Favicon (Emoji) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center h-full">
+
+    <!-- Ambient Background Motion (Desktop Only) -->
+    <div id="ambient-background" class="hidden md:block">
+        <div class="blob color-1"></div>
+        <div class="blob color-2"></div>
+        <div class="blob color-3"></div>
+        <div class="blob color-4"></div>
+    </div>
+
+    <main class="text-center p-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center max-w-4xl mx-auto">
+            <div class="flex justify-center md:justify-end">
+                <img src="assets/cat.svg" alt="Hình minh họa chú mèo đi lạc" class="w-80 h-auto">
+            </div>
+            <div class="text-center md:text-left">
+                <h1 class="text-9xl font-extrabold text-slate-700 dark:text-slate-300 tracking-tighter">404</h1>
+            </div>
+        </div>
+
+        <p class="text-2xl font-bold mt-8" data-lang-key="404.title">Trang không tồn tại</p>
+        <p class="mt-2 text-slate-600 dark:text-slate-400 max-w-md mx-auto" data-lang-key="404.description">
+            Oops! Có vẻ như chú mèo này đã đi lạc mất rồi.
+        </p>
+
+        <div class="mt-10">
+            <a href="/index.html"
+                class="bg-[#e949db] hover:bg-opacity-90 text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105 inline-block">
+                Trở Về Nhà
+            </a>
+        </div>
+    </main>
+
+</body>
+
+</html>

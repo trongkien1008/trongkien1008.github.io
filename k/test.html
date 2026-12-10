@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="theme-color" content="#030716" />
+  <title>Galaxy Memories — Drive Universe</title>
+
+  <!-- V1 dùng CDN cho Three.js. Chỉ cần Internet và mở index.html. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <style>
+    :root{
+      --bg:#030716;
+      --panel:rgba(5,10,28,.58);
+      --line:rgba(129,176,255,.20);
+      --text:#f4f7ff;
+      --muted:#93a4c6;
+      --gold:#f6c55c;
+      --blue:#6e9cff;
+      --blue2:#49d7ff;
+    }
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text)}
+    body{user-select:none}
+    canvas#galaxy{position:fixed;inset:0;width:100%;height:100%;display:block}
+    .vignette{
+      position:fixed;inset:0;pointer-events:none;z-index:2;
+      background:
+        radial-gradient(circle at 50% 45%, transparent 22%, rgba(0,0,0,.12) 56%, rgba(0,0,0,.64) 100%),
+        linear-gradient(180deg, rgba(8,18,48,.12), transparent 30%, rgba(0,0,0,.18));
+    }
+    .hud{position:fixed;inset:0;z-index:5;pointer-events:none}
+    .topbar{
+      position:absolute;top:22px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:flex-start;gap:18px
+    }
+    .brand{
+      max-width:410px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;
+      background:linear-gradient(135deg,rgba(8,16,42,.72),rgba(3,7,22,.36));
+      backdrop-filter:blur(16px);box-shadow:0 16px 50px rgba(0,0,0,.25)
+    }
+    .eyebrow{font-size:11px;letter-spacing:.28em;color:#9fb7e9;text-transform:uppercase;margin-bottom:7px}
+    .brand h1{font-size:clamp(20px,2.3vw,34px);line-height:1;margin:0;font-weight:800;letter-spacing:-.04em}
+    .brand h1 span{color:var(--gold)}
+    .brand p{font-size:12px;line-height:1.55;margin:10px 0 0;color:var(--muted)}
+    .actions{display:flex;gap:8px;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end}
+    button{
+      appearance:none;border:1px solid var(--line);background:rgba(8,14,35,.66);color:var(--text);
+      padding:10px 13px;border-radius:999px;font-weight:650;font-size:12px;letter-spacing:.02em;
+      cursor:pointer;backdrop-filter:blur(12px);transition:.2s ease;box-shadow:0 10px 30px rgba(0,0,0,.16)
+    }
+    button:hover{transform:translateY(-1px);border-color:rgba(246,197,92,.54);background:rgba(14,24,58,.78)}
+    button.gold{border-color:rgba(246,197,92,.42);color:#ffe7aa}
+    button.active{background:rgba(246,197,92,.16);border-color:rgba(246,197,92,.72);color:#ffe9b4}
+    .timeline{
+      max-width:calc(100vw - 32px);overflow-x:auto;
+      position:absolute;left:50%;bottom:22px;transform:translateX(-50%);
+      display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:999px;
+      background:rgba(5,10,27,.62);backdrop-filter:blur(16px);pointer-events:auto
+    }
+    .timeline button{flex-shrink:0;width:38px;height:38px;padding:0;display:grid;place-items:center;font-size:11px}
+    .timeline .home{width:auto;padding:0 13px}
+    .legend{
+      position:absolute;right:24px;bottom:22px;max-width:285px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;
+      background:rgba(5,10,27,.52);backdrop-filter:blur(14px);color:var(--muted);font-size:11px;line-height:1.55
+    }
+    .legend b{color:#eaf0ff}
+    .status{
+      position:absolute;left:50%;top:24px;transform:translateX(-50%);padding:9px 13px;
+      border:1px solid rgba(110,156,255,.22);border-radius:999px;background:rgba(4,9,25,.42);backdrop-filter:blur(12px);
+      font-size:11px;color:#adc2ef;letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:.3s ease
+    }
+    .status.show{opacity:1}
+    .intro{
+      position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(48,89,185,.28), transparent 34%),
+        radial-gradient(circle at 63% 45%, rgba(246,197,92,.09), transparent 22%),
+        rgba(1,4,14,.82);
+      backdrop-filter:blur(12px);transition:.75s cubic-bezier(.2,.8,.2,1)
+    }
+    .intro.hide{opacity:0;pointer-events:none;transform:scale(1.03)}
+    .intro-card{text-align:center;max-width:720px}
+    .orb{
+      width:92px;height:92px;border-radius:50%;margin:0 auto 24px;position:relative;
+      border:1px solid rgba(246,197,92,.42);box-shadow:0 0 60px rgba(246,197,92,.12), inset 0 0 40px rgba(78,132,255,.18)
+    }
+    .orb:before,.orb:after{content:"";position:absolute;inset:18px;border:2px solid var(--gold);border-radius:50% 50% 10% 50%;transform:rotate(45deg);opacity:.75}
+    .orb:after{transform:rotate(-45deg);border-color:#7ba0ff}
+    .intro .small{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#a7bbe8;margin-bottom:10px}
+    .intro h2{font-size:clamp(36px,7vw,76px);line-height:.94;letter-spacing:-.055em;margin:0}
+    .intro h2 span{color:var(--gold)}
+    .intro p{max-width:590px;margin:20px auto 24px;line-height:1.7;color:#aebbd6;font-size:14px}
+    .intro button{font-size:13px;padding:13px 18px;background:linear-gradient(135deg,rgba(246,197,92,.18),rgba(74,118,255,.18));border-color:rgba(246,197,92,.48)}
+    .modal{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:22px;background:rgba(0,2,10,.76);backdrop-filter:blur(18px)}
+    .modal.show{display:grid}
+    .modal-card{
+      width:min(980px,94vw);max-height:88vh;border:1px solid rgba(126,168,255,.24);border-radius:24px;
+      overflow:hidden;background:#050a1a;box-shadow:0 34px 100px rgba(0,0,0,.65)
+    }
+    .modal-media{aspect-ratio:16/9;background:#02040c;display:grid;place-items:center;overflow:hidden;position:relative}
+    .modal-media img,.modal-media video{width:100%;height:100%;object-fit:cover;display:block}
+    .modal-foot{padding:15px 17px;display:flex;justify-content:space-between;gap:14px;align-items:center}
+    .meta strong{display:block;font-size:16px}.meta span{font-size:12px;color:var(--muted)}
+    .modal-close{pointer-events:auto}
+    .tip{max-width:min(420px,85vw);overflow:hidden;text-overflow:ellipsis;
+      position:fixed;z-index:7;pointer-events:none;display:none;padding:8px 10px;border-radius:10px;
+      background:rgba(3,8,23,.9);border:1px solid rgba(130,171,255,.26);font-size:11px;color:#dfe8ff;
+      transform:translate(14px,14px);white-space:nowrap
+    }
+    .fatal{position:fixed;inset:0;z-index:99;background:#030716;display:none;place-items:center;padding:24px;text-align:center}
+    .fatal.show{display:grid}.fatal div{max-width:560px}.fatal h2{margin:0 0 10px}.fatal p{color:#aebbd6;line-height:1.6}
+    @media (max-width:760px){
+      .topbar{top:12px;left:12px;right:12px}.brand{max-width:70vw;padding:11px 12px}.brand p{display:none}
+      .actions button:not(.gold){display:none}.legend{display:none}
+      .timeline{bottom:12px;max-width:calc(100vw - 24px);overflow-x:auto;justify-content:flex-start}
+      .timeline button{flex:0 0 34px;width:34px;height:34px}.timeline .home{flex-basis:auto}
+      .status{top:auto;bottom:66px;max-width:90vw;text-align:center}
+    }
+    .drive-panel{padding:24px;overflow-y:auto;max-height:88vh;width:min(620px,94vw)}
+    .drive-panel h2{margin-top:0}.drive-panel p,.drive-panel li{font-size:13px;line-height:1.65;color:#adc2df}
+    .drive-panel label{display:block;font-size:13px;margin:14px 0 6px}
+    .drive-panel input{width:100%;padding:12px;background:#101c36;color:white;border:1px solid #344867;border-radius:10px;user-select:text}
+    .drive-panel a,.modal-foot a{color:#ffe0a0;font-size:12px}
+    #driveMessage{white-space:pre-wrap;letter-spacing:0;user-select:text}
+    button:disabled{opacity:.5;cursor:wait}
+    .modal-media iframe{width:100%;height:100%;border:0}.modal-media img{object-fit:contain}
+    @media(max-width:760px){.actions{max-width:145px}.brand{max-width:52vw}.modal-foot{flex-wrap:wrap}}
+    .load-progress{position:fixed;left:24px;bottom:82px;z-index:8;max-width:calc(100vw - 48px);padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(3,8,23,.8);color:#a9c7ee;font-size:11px;pointer-events:none}
+  </style>
+</head>
+<body>
+  <canvas id="galaxy"></canvas>
+  <div class="vignette"></div>
+
+  <div class="hud">
+    <div class="topbar">
+      <div class="brand">
+        <div class="eyebrow">CLB MEDIA • ANNIVERSARY EXPERIENCE</div>
+        <h1>GALAXY <span>MEMORIES</span></h1>
+        <p>Mỗi thư mục là một vùng ký ức. Kéo để xoay, cuộn để tiến/lùi, click để khám phá.</p>
+      </div>
+      <div class="actions">
+        <button id="journeyBtn" class="gold">🚀 AUTO JOURNEY</button>
+        <button id="driveBtn" class="gold">☁ GOOGLE DRIVE</button>
+        <button id="resetBtn">↺ VỀ TÂM</button>
+      </div>
+    </div>
+
+    <div id="status" class="status">Đang kết nối…</div>
+
+    <div class="timeline">
+      <button class="home" id="homeBtn">∞ CORE</button>
+
+    </div>
+
+    <div class="legend">
+      <b>Điều khiển</b><br>
+      Chuột trái: xoay • Scroll: zoom • Chuột phải: pan<br>
+      Mobile: kéo 1 ngón • pinch 2 ngón • chạm để mở
+    </div>
+  </div>
+
+  <div id="loadProgress" class="load-progress" role="status" aria-live="polite" hidden></div>
+  <div id="tip" class="tip"></div>
+
+  <div id="intro" class="intro">
+    <div class="intro-card">
+      <div class="orb"></div>
+      <div class="small">every memory • one universe</div>
+      <h2>DU HÀNH QUA<br><span>NHỮNG MIỀN KÝ ỨC</span></h2>
+      <p>Đang kết nối kho ký ức của CLB. Các thư mục tạo thành từng cụm; ảnh/video ở thư mục gốc trôi tự do bên ngoài các cụm.</p>
+      <button id="enterBtn">BẮT ĐẦU HÀNH TRÌNH ✦</button>
+    </div>
+  </div>
+
+  <div id="modal" class="modal">
+    <div class="modal-card">
+      <div id="modalMedia" class="modal-media"></div>
+      <div class="modal-foot">
+        <div class="meta">
+          <strong id="modalTitle">Ký ức</strong>
+          <span id="modalSub">Ký ức</span>
+        </div>
+        <a id="driveOriginal" target="_blank" rel="noopener" hidden>Mở trên Drive ↗</a>
+        <button id="modalClose" class="modal-close">ĐÓNG ×</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="driveModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="driveHeading">
+    <form id="driveForm" class="modal-card drive-panel">
+      <h2 id="driveHeading">Kho ký ức Google Drive</h2>
+      <p>Mỗi thư mục con trực tiếp tạo một cụm riêng, kể cả thư mục rỗng. File ở gốc nằm bên ngoài các cụm. Không cần API key.</p>
+      <label for="driveEndpoint">Địa chỉ Apps Script đã triển khai</label>
+      <input id="driveEndpoint" type="url" required>
+      <p><a href="https://drive.google.com/drive/folders/19iSX0fHasA0rUD3MiesI_Vmam78g4Tpu" target="_blank" rel="noopener">Mở thư mục ký ức ↗</a></p>
+      <button id="driveLoad" class="gold" type="submit">NẠP LẠI KÝ ỨC</button>
+      <button id="retryThumbs" type="button" hidden>THỬ LẠI ẢNH LỖI</button>
+      <button id="driveClose" type="button">ĐÓNG</button>
+      <p id="driveMessage" role="status" aria-live="polite">Đang kết nối…</p>
+      <details><summary>Cách cập nhật ảnh và Apps Script</summary>
+        <ol>
+          <li>Đặt tên thư mục con là 1, 2, 3… 9, 10… Web xếp theo số; không bắt buộc đủ số liên tiếp. Thư mục có tên khác cũng có cụm riêng.</li>
+          <li>Đặt ảnh/video thả tự do ngay ở thư mục gốc. Bản này đọc file ở gốc và một cấp thư mục con; không đọc thư mục lồng sâu hơn.</li>
+          <li>Thay Code.gs bằng bản V3.1 kèm theo. Chạy doGet trong editor và cấp quyền nếu Google yêu cầu. Chọn Deploy → Manage deployments → biểu tượng bút → Version: New version → Deploy. Giữ Execute as: Me; Who has access: Anyone.</li>
+          <li>Giữ nguyên deployment để link /exec không đổi. Nếu tạo deployment mới, thay URL ở ô trên và trong CONFIG.drive.endpoint để mọi khách truy cập dùng URL mới.</li>
+          <li>Chia sẻ công khai cả thư mục và media. Thêm/xóa file hoặc thư mục rồi nhấn Nạp lại; không cần sửa HTML mỗi lần.</li>
+        </ol>
+        <p>V3.1 tải song song 2 nhóm, ưu tiên cụm đang xem và lưu ảnh xem trước trên trình duyệt. Nếu vừa sửa Code.gs, phải chọn New version khi triển khai; chỉ bấm Save chưa cập nhật endpoint. Video chỉ tải trình phát khi nhấn mở. Nếu Google chưa có thumbnail, web hiển thị thẻ tên.</p>
+      </details>
+    </form>
+  </div>
+  <div id="fatal" class="fatal"><div><h2>Không tải được Three.js</h2><p>V1 đang nạp Three.js từ CDN. Hãy kiểm tra kết nối Internet rồi mở lại <b>index.html</b>. Bản production sau có thể đóng gói thư viện nội bộ để chạy hoàn toàn offline.</p></div></div>
+
+<script>
+(function(){
+  if(!window.THREE || !THREE.OrbitControls){
+    document.getElementById('fatal').classList.add('show');
+    return;
+  }
+
+  // ==========================
+  // V1 CONFIG
+  // ==========================
+  const CONFIG = {
+    drive: { endpoint: 'https://script.google.com/macros/s/AKfycbzJ3UbjjcYUZwwIGZ6DrA9TB62OUCwPi1qO3LCBlXVvVl2FYNNiQ9f069s4ZgkgrJp8/exec' },
+    cameraStart: [0, 8, 78],
+    colors: {
+      blue: '#76a4ff',
+      cyan: '#57d8ff',
+      gold: '#f6c55c'
+    }
+  };
+
+  const canvas = document.getElementById('galaxy');
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x020611);
+  scene.fog = new THREE.FogExp2(0x020611, 0.0025);
+
+  const camera = new THREE.PerspectiveCamera(58, innerWidth/innerHeight, 0.1, 800);
+  camera.position.set(...CONFIG.cameraStart);
+
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false, powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.8));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = .055;
+  controls.enablePan = true;
+  controls.minDistance = 5;
+  controls.maxDistance = 170;
+  controls.rotateSpeed = .42;
+  controls.zoomSpeed = .72;
+  controls.panSpeed = .65;
+  controls.target.set(0,0,0);
+  controls.mouseButtons = {
+    LEFT: THREE.MOUSE.ROTATE,
+    MIDDLE: THREE.MOUSE.DOLLY,
+    RIGHT: THREE.MOUSE.PAN
+  };
+
+  // ---------- helpers ----------
+  const cards = [];
+  const groups = [];
+  const clusterObjects = [];
+  let universeRadius = 42;
+  let sourceGeneration = 0;
+  let selectedGroupId = null;
+  const raycaster = new THREE.Raycaster();
+  const mouse = new THREE.Vector2();
+  const clock = new THREE.Clock();
+  let hovered = null;
+  let flyState = null;
+  let pointerDown = null;
+  let journeyToken = 0;
+  let journeyRunning = false;
+
+  const GOLD = new THREE.Color(CONFIG.colors.gold);
+  const BLUE = new THREE.Color(CONFIG.colors.blue);
+  const CYAN = new THREE.Color(CONFIG.colors.cyan);
+
+  function rand(min,max){ return min + Math.random()*(max-min); }
+  function easeInOutCubic(t){ return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
+  function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+  function makeTextSprite(text, sub=''){
+    const c=document.createElement('canvas'); c.width=1024; c.height=300;
+    const x=c.getContext('2d');
+    const g=x.createLinearGradient(0,0,c.width,0);
+    g.addColorStop(0,'rgba(91,142,255,.0)');
+    g.addColorStop(.5,'rgba(91,142,255,.14)');
+    g.addColorStop(1,'rgba(246,197,92,.0)');
+    x.fillStyle=g; x.fillRect(0,40,c.width,220);
+    x.textAlign='center'; x.textBaseline='middle';
+    x.shadowColor='rgba(111,166,255,.8)'; x.shadowBlur=28;
+    x.font='800 92px Arial'; x.fillStyle='#eef4ff'; x.fillText(text,512,125);
+    if(sub){
+      x.shadowBlur=12; x.font='600 28px Arial'; x.fillStyle='#f6c55c'; x.fillText(sub,512,210);
+    }
+    const tex=new THREE.CanvasTexture(c); tex.encoding=THREE.sRGBEncoding;
+    const mat=new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false});
+    const s=new THREE.Sprite(mat); s.scale.set(14,4.1,1); return s;
+  }
+
+  function makeStars(count=7000, radius=320){
+    const geo=new THREE.BufferGeometry();
+    const pos=new Float32Array(count*3);
+    const col=new Float32Array(count*3);
+    for(let i=0;i<count;i++){
+      const r=Math.pow(Math.random(),.35)*radius;
+      const theta=Math.random()*Math.PI*2;
+      const phi=Math.acos(rand(-1,1));
+      pos[i*3]=r*Math.sin(phi)*Math.cos(theta);
+      pos[i*3+1]=r*Math.cos(phi);
+      pos[i*3+2]=r*Math.sin(phi)*Math.sin(theta);
+      const t=Math.random();
+      const color=t>.92?GOLD:(t>.66?CYAN:new THREE.Color(0xdde8ff));
+      col[i*3]=color.r; col[i*3+1]=color.g; col[i*3+2]=color.b;
+    }
+    geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+    const mat=new THREE.PointsMaterial({size:.34,vertexColors:true,transparent:true,opacity:.82,sizeAttenuation:true,depthWrite:false});
+    const pts=new THREE.Points(geo,mat); pts.userData.spin=rand(-.01,.01); scene.add(pts); return pts;
+  }
+
+  function makeNebula(center, year){
+    const count=260;
+    const geo=new THREE.BufferGeometry();
+    const pos=new Float32Array(count*3);
+    const col=new Float32Array(count*3);
+    for(let i=0;i<count;i++){
+      const a=Math.random()*Math.PI*2;
+      const rr=Math.pow(Math.random(),.62)*11.5;
+      const arm=(i%3)*2.08;
+      const px=Math.cos(a+arm)*rr + rand(-1.4,1.4);
+      const pz=Math.sin(a+arm)*rr*.55 + rand(-1.4,1.4);
+      const py=rand(-3.2,3.2)*(1-rr/16);
+      pos[i*3]=center.x+px; pos[i*3+1]=center.y+py; pos[i*3+2]=center.z+pz;
+      const color=(i+year)%7===0?GOLD:(year%2?BLUE:CYAN);
+      col[i*3]=color.r; col[i*3+1]=color.g; col[i*3+2]=color.b;
+    }
+    geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+    const mat=new THREE.PointsMaterial({size:.48,vertexColors:true,transparent:true,opacity:.6,depthWrite:false});
+    const pts=new THREE.Points(geo,mat); pts.userData.center=center.clone(); scene.add(pts); return pts;
+  }
+
+  // ---------- universe ----------
+  const bgStars=makeStars();
+
+  // core rings
+  const core=new THREE.Group();
+  const ring1=new THREE.Mesh(
+    new THREE.TorusGeometry(5.5,.08,12,160),
+    new THREE.MeshBasicMaterial({color:0xf6c55c,transparent:true,opacity:.68})
+  );
+  ring1.rotation.x=Math.PI/2.7;
+  const ring2=new THREE.Mesh(
+    new THREE.TorusGeometry(7.1,.045,10,160),
+    new THREE.MeshBasicMaterial({color:0x6e9cff,transparent:true,opacity:.42})
+  );
+  ring2.rotation.x=Math.PI/2; ring2.rotation.y=.8;
+  const coreGlow=new THREE.Mesh(
+    new THREE.SphereGeometry(2.25,32,32),
+    new THREE.MeshBasicMaterial({color:0x173a86,transparent:true,opacity:.34})
+  );
+  const coreLabel=makeTextSprite('∞','OUR MEMORIES'); coreLabel.position.set(0,5.5,0); coreLabel.scale.set(10,3.1,1);
+  core.add(ring1,ring2,coreGlow,coreLabel); scene.add(core);
+
+  // ---------- camera flying ----------
+  function flyTo(position,target,duration=1050){
+    if(flyState && flyState.resolve) flyState.resolve();
+    return new Promise(resolve=>{
+      flyState={
+        fromPos:camera.position.clone(),
+        toPos:position.clone(),
+        fromTarget:controls.target.clone(),
+        toTarget:target.clone(),
+        start:performance.now(),
+        duration,
+        resolve
+      };
+    });
+  }
+
+  function updateFly(){
+    if(!flyState) return;
+    const t=Math.min(1,(performance.now()-flyState.start)/flyState.duration);
+    const e=easeInOutCubic(t);
+    camera.position.lerpVectors(flyState.fromPos,flyState.toPos,e);
+    controls.target.lerpVectors(flyState.fromTarget,flyState.toTarget,e);
+    if(t>=1){
+      const done=flyState.resolve; flyState=null; done && done();
+    }
+  }
+
+  function gotoCore(){
+    selectedGroupId=null;
+    stopJourney();
+    showStatus('Memory Core');
+    flyTo(new THREE.Vector3(...CONFIG.cameraStart),new THREE.Vector3(0,0,0),1100);
+  }
+
+  function gotoYear(year, fromJourney=false){
+    if(!fromJourney) stopJourney();
+    const group=groups.find(g=>g.id===String(year));
+    if(!group)return Promise.resolve();
+    selectedGroupId=group.id;
+    const center=group.center;
+    const outward=center.clone().normalize();
+    const pos=center.clone().add(outward.multiplyScalar(15)).add(new THREE.Vector3(0,3.5,0));
+    showStatus('Đang tới '+group.label);
+    document.querySelectorAll('.timeline [data-year]').forEach(b=>b.classList.toggle('active',b.dataset.year===String(year)));
+    return flyTo(pos,center,1000);
+  }
+
+  function focusCard(card){
+    stopJourney();
+    const pos=card.position.clone();
+    const outward=card.position.clone().normalize().multiplyScalar(6.3);
+    const camPos=pos.clone().add(outward).add(new THREE.Vector3(0,1.2,0));
+    showStatus(`${card.userData.groupLabel} • ${card.userData.isVideo?'Video':'Photo'}`);
+    const generation=sourceGeneration;
+    flyTo(camPos,pos,760).then(()=>{if(generation===sourceGeneration && cards.includes(card))openMemory(card);});
+  }
+
+  // ---------- modal ----------
+  const modal=document.getElementById('modal');
+  const modalMedia=document.getElementById('modalMedia');
+  const modalTitle=document.getElementById('modalTitle');
+  const modalSub=document.getElementById('modalSub');
+
+  function openMemory(card){
+    modalTitle.textContent=card.userData.title;
+    modalSub.textContent=`${card.userData.groupLabel} • ${card.userData.isVideo?'VIDEO':'ẢNH'} • GOOGLE DRIVE`;
+    modalMedia.innerHTML='';
+    const frame=document.createElement('iframe');
+    frame.src=driveViewURL(card.userData.driveFile,'preview');
+    frame.title=card.userData.title;frame.allow='autoplay; fullscreen';frame.allowFullscreen=true;
+    modalMedia.appendChild(frame);
+    document.getElementById('driveOriginal').href=driveViewURL(card.userData.driveFile,'view');
+    document.getElementById('driveOriginal').hidden=false;
+    modal.classList.add('show');
+  }
+  function closeModal(){
+    const v=modalMedia.querySelector('video'); if(v){v.pause();v.removeAttribute('src');v.load();}
+    modal.classList.remove('show'); modalMedia.innerHTML='';
+  }
+  document.getElementById('modalClose').onclick=closeModal;
+  modal.addEventListener('pointerdown',e=>{if(e.target===modal)closeModal()});
+
+  // ---------- picking ----------
+  function setMouse(e){
+    const rect=renderer.domElement.getBoundingClientRect();
+    mouse.x=((e.clientX-rect.left)/rect.width)*2-1;
+    mouse.y=-((e.clientY-rect.top)/rect.height)*2+1;
+  }
+  function hitTest(e){
+    setMouse(e); raycaster.setFromCamera(mouse,camera);
+
+    // recursive=true để click được cả mặt trước lẫn mặt sau.
+    const hit=raycaster.intersectObjects(cards,true);
+    if(!hit.length) return null;
+
+    // Nếu ray trúng mesh mặt sau thì đi lên parent để lấy memory card gốc.
+    let obj=hit[0].object;
+    while(obj && obj.userData.kind!=='memory') obj=obj.parent;
+    return obj || null;
+  }
+
+  function setCardTint(card, color){
+    if(!card) return;
+    card.material.color.set(color);
+    if(card.userData.backFace) card.userData.backFace.material.color.set(color);
+  }
+  const tip=document.getElementById('tip');
+  renderer.domElement.addEventListener('pointermove',e=>{
+    const hit=hitTest(e);
+    if(hovered!==hit){
+      if(hovered){hovered.scale.set(1,1,1); setCardTint(hovered,0xffffff);}
+      hovered=hit;
+      if(hovered){hovered.scale.set(1.12,1.12,1.12); setCardTint(hovered,0xffefc2); document.body.style.cursor='pointer';}
+      else document.body.style.cursor='';
+    }
+    if(hit){
+      tip.style.display='block'; tip.style.left=e.clientX+'px'; tip.style.top=e.clientY+'px';
+      tip.textContent=`${hit.userData.groupLabel} • ${hit.userData.title} • CLICK ĐỂ MỞ`;
+    }else tip.style.display='none';
+  });
+  renderer.domElement.addEventListener('pointerdown',e=>{
+    stopJourney();
+    pointerDown={x:e.clientX,y:e.clientY};
+  });
+  renderer.domElement.addEventListener('pointerup',e=>{
+    if(!pointerDown)return;
+    const d=Math.hypot(e.clientX-pointerDown.x,e.clientY-pointerDown.y); pointerDown=null;
+    if(d>7)return;
+    const hit=hitTest(e); if(hit)focusCard(hit);
+  });
+  renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
+
+  // ---------- journey ----------
+  const journeyBtn=document.getElementById('journeyBtn');
+  function stopJourney(){
+    if(!journeyRunning)return;
+    journeyRunning=false; journeyToken++;
+    journeyBtn.classList.remove('active'); journeyBtn.textContent='🚀 AUTO JOURNEY';
+  }
+  async function startJourney(){
+    if(journeyRunning){stopJourney();return;}
+    journeyRunning=true; const token=++journeyToken;
+    journeyBtn.classList.add('active'); journeyBtn.textContent='■ DỪNG JOURNEY';
+    for(const group of [...groups]){
+      if(token!==journeyToken)return;
+      await gotoYear(group.id,true);
+      if(token!==journeyToken)return;
+      await sleep(1250);
+    }
+    if(token===journeyToken){
+      await flyTo(new THREE.Vector3(...CONFIG.cameraStart),new THREE.Vector3(0,0,0),1300);
+      showStatus('Những miền ký ức • Một vũ trụ');
+      journeyRunning=false; journeyBtn.classList.remove('active'); journeyBtn.textContent='🚀 AUTO JOURNEY';
+    }
+  }
+  journeyBtn.onclick=startJourney;
+
+  // ---------- UI ----------
+  const status=document.getElementById('status'); let statusTimer;
+  function showStatus(text){
+    status.textContent=text; status.classList.add('show'); clearTimeout(statusTimer);
+    statusTimer=setTimeout(()=>status.classList.remove('show'),1800);
+  }
+  document.getElementById('homeBtn').onclick=gotoCore;
+  document.getElementById('resetBtn').onclick=gotoCore;
+  document.querySelectorAll('.timeline [data-year]').forEach(btn=>{
+    btn.onclick=()=>gotoYear(btn.dataset.year);
+  });
+  document.getElementById('enterBtn').onclick=()=>{
+    document.getElementById('intro').classList.add('hide');
+    showStatus('Kéo chuột để khám phá thiên hà');
+    setTimeout(()=>document.getElementById('intro').style.display='none',780);
+  };
+
+
+  // ---------- Apps Script public media source ----------
+  const driveModal=document.getElementById('driveModal');
+  const endpointInput=document.getElementById('driveEndpoint');
+  const driveMessage=document.getElementById('driveMessage');
+  endpointInput.value=CONFIG.drive.endpoint;
+  let driveBusy=false;
+  document.getElementById('driveBtn').onclick=()=>driveModal.classList.add('show');
+  document.getElementById('driveClose').onclick=()=>driveModal.classList.remove('show');
+  driveModal.addEventListener('pointerdown',e=>{if(e.target===driveModal)driveModal.classList.remove('show');});
+  function endpointURL(value){
+    let u;try{u=new URL(value);}catch(_){throw Error('URL Apps Script không hợp lệ.');}
+    if(u.protocol!=='https:'||u.hostname!=='script.google.com'||!/^\/macros\/s\/[\w-]+\/exec$/.test(u.pathname))throw Error('Hãy nhập link Apps Script công khai kết thúc bằng /exec.');
+    u.search='';u.hash='';return u;
+  }
+  function jsonp(url){
+    return new Promise((resolve,reject)=>{
+      const name='galaxy_cb_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+      const script=document.createElement('script');let timer;
+      const cleanup=()=>{clearTimeout(timer);script.remove();delete window[name];};
+      window[name]=data=>{cleanup();resolve(data);};
+      script.onerror=()=>{cleanup();reject(Error('Không kết nối được Apps Script. Kiểm tra deployment: Anyone, phiên bản V3.1.'));};
+      timer=setTimeout(()=>{cleanup();reject(Error('Apps Script phản hồi quá lâu. Kiểm tra quyền công khai và thử Nạp lại.'));},20000);
+      url.searchParams.set('callback',name);script.src=url.href;document.head.appendChild(script);
+    });
+  }
+  let preferJSONP=location.protocol==='file:';
+  async function scriptRequest(endpoint,params={}){
+    const url=endpointURL(endpoint);
+    Object.entries(params).forEach(([k,v])=>url.searchParams.set(k,v));
+    url.searchParams.set('_',Date.now());
+    let data;
+    if(preferJSONP)data=await jsonp(url);
+    else{
+      const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000);
+      try{
+        const response=await fetch(url,{signal:ctrl.signal,credentials:'omit'});
+        if(!response.ok)throw Error('HTTP '+response.status);
+        data=await response.json();
+      }catch(_){data=await jsonp(url);preferJSONP=true;}
+      finally{clearTimeout(timer);}
+    }
+    if(data?.error)throw Error(data.error);
+    return data;
+  }
+  function mediaId(value){
+    if(typeof value!=='string')return '';
+    if(/^[\w-]+$/.test(value))return value;
+    try{const u=new URL(value);if(!['drive.google.com','lh3.googleusercontent.com'].includes(u.hostname))return '';
+      return u.searchParams.get('id')||(u.pathname.match(/\/d\/([\w-]+)/)||[])[1]||'';
+    }catch(_){return '';}
+  }
+  function normalizeManifest(data){
+    if(!data||!Array.isArray(data.files))throw Error('Apps Script chưa trả danh sách files hợp lệ.');
+    const modern=Number(data.version)>=2&&Array.isArray(data.groups);
+    const map=new Map(),files=[],seen=new Set();
+    if(modern)for(const g of data.groups){
+      if(g&&typeof g.id==='string'&&g.id&&!map.has(g.id))map.set(g.id,{id:g.id,name:String(g.name||g.id)});
+    }
+    for(const raw of data.files){
+      if(!raw||typeof raw!=='object')continue;
+      const id=mediaId(raw.id||raw.url);if(!id||! /^[\w-]+$/.test(id)||seen.has(id))continue;
+      let groupId=null;
+      if(modern){
+        if(raw.groupId!=null){groupId=String(raw.groupId);if(!map.has(groupId))continue;}
+      }else if(raw.year!=='random'&&raw.year!=null&&String(raw.year)!=='0'){
+        groupId='legacy:'+String(raw.year);
+        if(!map.has(groupId))map.set(groupId,{id:groupId,name:String(raw.year)});
+      }
+      const mime=String(raw.mimeType||'image/jpeg');if(!/^(image|video)\//.test(mime))continue;
+      seen.add(id);files.push({id,name:String(raw.name||'Ký ức '+(files.length+1)),mimeType:mime,
+        modifiedTime:String(raw.modifiedTime||''),resourceKey:String(raw.resourceKey||''),groupId});
+    }
+    const resultGroups=[...map.values()].sort((a,b)=>a.name.localeCompare(b.name,'vi',{numeric:true})||a.id.localeCompare(b.id));
+    resultGroups.forEach(g=>g.label=/^\d+$/.test(g.name)?'NĂM '+g.name:g.name);
+    return {groups:resultGroups,files,modern,version:Number(data.version)||1,maxThumbnailBatch:Math.max(1,Number(data.maxThumbnailBatch)||4),truncated:!!data.truncated,skipped:Number(data.skipped)||0};
+  }
+  function driveViewURL(file,action){
+    const u=new URL('https://drive.google.com/file/d/'+encodeURIComponent(file.id)+'/'+action);
+    if(file.resourceKey)u.searchParams.set('resourcekey',file.resourceKey);return u.href;
+  }
+  function clearUniverse(){
+    sourceGeneration++;selectedGroupId=null;stopJourney();closeModal();
+    if(flyState){flyState.resolve();flyState=null;}
+    for(const card of cards.splice(0)){
+      card.material.map?.dispose();
+      card.traverse(o=>{o.geometry?.dispose();o.material?.dispose();});scene.remove(card);
+    }
+    for(const o of clusterObjects.splice(0)){o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose();scene.remove(o);}
+    groups.length=0;hovered=null;tip.style.display='none';
+    document.querySelectorAll('.timeline [data-year]').forEach(b=>b.remove());
+  }
+  function buildGroups(descriptors,files){
+    // Grow the circle as the number of folders grows; no fixed eight-year limit.
+    const radius=Math.max(32,descriptors.length*6.5);
+    universeRadius=radius+20;
+    descriptors.forEach((g,i)=>{
+      const a=i/Math.max(1,descriptors.length)*Math.PI*2-.32;
+      const center=new THREE.Vector3(Math.cos(a)*radius,Math.sin(a*2)*7,Math.sin(a)*radius);
+      const group={...g,center};groups.push(group);
+      const nebula=makeNebula(center,i+1);clusterObjects.push(nebula);
+      const count=files.filter(f=>f.groupId===g.id).length;
+      const label=makeTextSprite(g.label,count+' KÝ ỨC');label.position.copy(center).add(new THREE.Vector3(0,12,0));
+      label.scale.set(10,3,1);scene.add(label);clusterObjects.push(label);
+      const button=document.createElement('button');button.dataset.year=g.id;button.textContent=g.name;
+      button.title=g.label+' • '+count+' ký ức';button.style.minWidth='38px';button.style.width='auto';button.style.padding='0 12px';
+      button.onclick=()=>gotoYear(g.id);document.querySelector('.timeline').appendChild(button);
+    });
+    const distance=Math.max(90,(universeRadius+50)*2.25);
+    CONFIG.cameraStart=[0,distance*.22,distance];
+    camera.far=Math.max(800,distance*5);camera.updateProjectionMatrix();
+    controls.maxDistance=distance*2;scene.fog.density=Math.min(.0025,0.25/distance);
+    camera.position.set(...CONFIG.cameraStart);controls.target.set(0,0,0);
+    const old=coreLabel.material.map;
+    const updated=makeTextSprite('∞',groups.length+' VÙNG KÝ ỨC');coreLabel.material.map=updated.material.map;updated.material.dispose();old.dispose();
+    document.querySelector('.brand p').textContent=`${groups.length} vùng ký ức • ${files.length} ảnh/video. Kéo để xoay, cuộn để zoom, click để mở.`;
+  }
+  function seededRandom(key){
+    let n=2166136261;for(const c of key)n=Math.imul(n^c.charCodeAt(0),16777619);
+    return ()=>{n|=0;n=n+0x6D2B79F5|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};
+  }
+  function driveCard(file,index,total){
+    const c=document.createElement('canvas');c.width=512;c.height=332;
+    const x=c.getContext('2d');x.fillStyle='#11264a';x.fillRect(0,0,512,332);
+    const video=file.mimeType.startsWith('video/');
+    x.textAlign='center';x.fillStyle='#f6c55c';x.font='bold 50px Arial';x.fillText(video?'▶':'◇',256,150);
+    const texture=new THREE.CanvasTexture(c);texture.encoding=THREE.sRGBEncoding;
+    const mat=new THREE.MeshBasicMaterial({map:texture,side:THREE.FrontSide});
+    const card=new THREE.Mesh(new THREE.PlaneGeometry(4.9,3.18),mat);
+    const back=new THREE.Mesh(card.geometry.clone(),mat.clone());back.rotation.y=Math.PI;back.position.z=-.012;card.add(back);
+    const group=groups.find(g=>g.id===file.groupId),rng=seededRandom(file.id);
+    if(group){
+      const a=index*2.399963229728653+0.4,r=3+Math.sqrt((index+.5)/Math.max(total,1))*8;
+      card.position.copy(group.center).add(new THREE.Vector3(Math.cos(a)*r,(rng()-.5)*11,Math.sin(a)*r));
+    }else{
+      // A shell wholly outside the cluster region, with stable random coordinates.
+      const a=rng()*Math.PI*2,r=universeRadius+18+rng()*24,y=(rng()-.5)*36;
+      card.position.set(Math.cos(a)*r,y,Math.sin(a)*r);
+    }
+    card.lookAt(0,0,0);
+    card.userData={kind:'memory',year:file.groupId,groupLabel:group?.label||'KÝ ỨC TỰ DO',index:index+1,title:file.name,isVideo:video,
+      driveFile:file,backFace:back,phase:rng()*6.28,drift:.1,baseScale:card.scale.clone()};
+    cards.push(card);scene.add(card);
+    function caption(note){
+      x.fillStyle='rgba(2,8,25,.88)';x.fillRect(0,256,512,76);
+      x.textAlign='left';x.fillStyle='#f6c55c';x.font='13px Arial';
+      x.fillText(card.userData.groupLabel+' • '+note,16,280,480);
+      x.fillStyle='#fff';x.font='bold 19px Arial';let title=file.name;
+      while(x.measureText(title).width>477)title=title.slice(0,-2)+'…';x.fillText(title,16,313);
+      if(video){x.fillStyle='rgba(3,7,22,.7)';x.fillRect(443,12,54,38);x.fillStyle='#f6c55c';x.fillText('▶',461,39);}
+      texture.needsUpdate=true;
+    }
+    caption(video?'VIDEO':'ĐANG NẠP');return {file,card,c,x,texture,caption};
+  }
+  async function paintThumbnail(item,src,legacy=false){
+    try{
+      if(!src)throw Error('No thumbnail');
+      if(!legacy&&!/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(src))throw Error('Invalid image');
+      const img=new Image();if(legacy)img.crossOrigin='anonymous';
+      await new Promise((resolve,reject)=>{const timer=setTimeout(()=>{img.src='';reject(Error('Image timeout'));},15000);
+        img.onload=()=>{clearTimeout(timer);resolve();};img.onerror=()=>{clearTimeout(timer);reject(Error('Image blocked'));};img.src=src;});
+      const scale=Math.min(512/img.width,256/img.height);
+      item.x.fillStyle='#07142c';item.x.fillRect(0,0,512,256);
+      item.x.drawImage(img,(512-img.width*scale)/2,(256-img.height*scale)/2,img.width*scale,img.height*scale);
+      item.caption(item.card.userData.isVideo?'VIDEO • NHẤN ĐỂ PHÁT':'ẢNH • NHẤN ĐỂ XEM');return true;
+    }catch(_){item.caption('NHẤN ĐỂ MỞ DRIVE');return false;}
+  }
+  // Thumbnail cache: keyed by endpoint + Drive modification time; gracefully optional.
+  const thumbDB=new Promise(resolve=>{
+    let settled=false;const finish=db=>{if(!settled){settled=true;resolve(db);}else db?.close();};
+    const timer=setTimeout(()=>finish(null),1500);
+    try{
+      const req=indexedDB.open('galaxy-thumbnails-v3',1);
+      req.onupgradeneeded=()=>{const st=req.result.createObjectStore('thumbs',{keyPath:'key'});st.createIndex('time','time');};
+      req.onsuccess=()=>{clearTimeout(timer);finish(req.result);};req.onerror=req.onblocked=()=>{clearTimeout(timer);finish(null);};
+    }catch(_){clearTimeout(timer);finish(null);}
+  });
+  function cacheKey(endpoint,item){return endpoint+'|'+item.file.id+'|'+(item.file.modifiedTime||'legacy');}
+  async function cachedThumb(key){
+    const db=await thumbDB;if(!db)return null;
+    return new Promise(resolve=>{
+      const timer=setTimeout(()=>resolve(null),1000);
+      try{const req=db.transaction('thumbs').objectStore('thumbs').get(key);
+        req.onsuccess=()=>{clearTimeout(timer);const r=req.result;resolve(r && Date.now()-r.time<86400000?r.data:null);};
+        req.onerror=()=>{clearTimeout(timer);resolve(null);};
+      }catch(_){clearTimeout(timer);resolve(null);}
+    });
+  }
+  async function saveThumb(key,data){
+    const db=await thumbDB;if(!db||data.length>300000)return;
+    try{
+      const tx=db.transaction('thumbs','readwrite'),st=tx.objectStore('thumbs');
+      st.put({key,data,time:Date.now()});const count=st.count();
+      count.onsuccess=()=>{let excess=count.result-100;if(excess<=0)return;
+        const cursor=st.index('time').openCursor();cursor.onsuccess=()=>{const c=cursor.result;if(c && excess-->0){c.delete();c.continue();}};};
+      tx.onerror=()=>{};
+    }catch(_){}
+  }
+  const loadProgress=document.getElementById('loadProgress');
+  const retryThumbs=document.getElementById('retryThumbs');
+  let thumbnailState=null;
+  function thumbnailProgress(state){
+    const ready=state.items.filter(i=>i.thumbReady).length;
+    loadProgress.hidden=false;
+    loadProgress.textContent=`Ảnh xem trước ${ready}/${state.items.length}`+(driveBusy?' • đang tải…':'');
+    driveMessage.textContent=`${groups.length} cụm • ${state.items.length} media • ${state.rootCount} ký ức tự do.\nĐã hiện ${ready}/${state.items.length} ảnh xem trước.`;
+    if(state.manifest.truncated)driveMessage.textContent+='\nKho ảnh vượt giới hạn 5.000 file; hiện chỉ tải một phần.';
+    if(state.manifest.skipped)driveMessage.textContent+=`\nBỏ qua ${state.manifest.skipped} media chưa công khai.`;
+  }
+  async function fillThumbnails(state,onlyFailed=false){
+    const queue=state.items.filter(i=>!i.thumbReady);
+    const batchSize=state.manifest.version>=3?Math.min(8,state.manifest.maxThumbnailBatch):4;
+    let requestError='';
+    retryThumbs.hidden=true;
+    async function worker(){
+      while(queue.length && state.generation===sourceGeneration){
+        // Prefer the cluster the visitor is exploring, then nearby cards.
+        queue.sort((a,b)=>Number(b.file.groupId===selectedGroupId)-Number(a.file.groupId===selectedGroupId) || a.card.position.distanceToSquared(camera.position)-b.card.position.distanceToSquared(camera.position));
+        const batch=queue.splice(0,batchSize),missing=[];
+        await Promise.all(batch.map(async item=>{
+          const cached=onlyFailed?null:await cachedThumb(cacheKey(state.endpoint,item));
+          if(cached && await paintThumbnail(item,cached)){item.thumbReady=true;item.thumbError='';}
+          else missing.push(item);
+        }));
+        thumbnailProgress(state);
+        if(!missing.length)continue;
+        try{
+          const data=await scriptRequest(state.endpoint,{action:'thumbnails',ids:missing.map(i=>i.file.id).join(',')});
+          if(!Array.isArray(data.thumbnails))throw Error('Endpoint chưa hỗ trợ thumbnail. Hãy triển khai Code.gs V3.1 bằng New version.');
+          if(state.generation!==sourceGeneration)return;
+          await Promise.all(missing.map(async item=>{
+            const row=data.thumbnails.find(t=>t.id===item.file.id);
+            if(row?.data && await paintThumbnail(item,row.data)){
+              item.thumbReady=true;item.thumbError='';saveThumb(cacheKey(state.endpoint,item),row.data);
+            }else{item.thumbReady=false;item.thumbError=row?.code||'NO_THUMBNAIL';item.caption('CHƯA CÓ ẢNH • NHẤN ĐỂ XEM');}
+          }));
+        }catch(e){requestError=e.message;missing.forEach(item=>{item.thumbError='REQUEST_FAILED';item.caption('TẢI LỖI • NHẤN ĐỂ XEM');});}
+        thumbnailProgress(state);
+      }
+    }
+    await Promise.all([worker(),worker()]);
+    const failed=state.items.filter(i=>!i.thumbReady);
+    if(failed.length){
+      retryThumbs.hidden=false;
+      const reasons=[...new Set(failed.map(i=>i.thumbError||'NO_THUMBNAIL'))].join(', ');
+      driveMessage.textContent+=`\n${failed.length} thumbnail chưa tải được. Mã lỗi: ${reasons}.`+(requestError?'\n'+requestError:'');
+      loadProgress.textContent+=` • ${failed.length} chưa tải được`;
+    }
+    return failed.length;
+  }
+  async function loadDrive(){
+    if(driveBusy)return;driveBusy=true;document.getElementById('driveLoad').disabled=true;retryThumbs.hidden=true;
+    driveMessage.textContent='Đang đọc danh sách thư mục…';loadProgress.hidden=false;loadProgress.textContent='Đang kết nối kho ảnh…';
+    try{
+      const endpoint=endpointURL(endpointInput.value.trim()).href;
+      const manifest=normalizeManifest(await scriptRequest(endpoint));
+      clearUniverse();buildGroups(manifest.groups,manifest.files);
+      const items=[];
+      for(const group of [...groups,{id:null}]){
+        const media=manifest.files.filter(f=>f.groupId===group.id);media.forEach((f,i)=>items.push(driveCard(f,i,media.length)));
+      }
+      const rootCount=manifest.files.filter(f=>f.groupId===null).length;
+      document.querySelector('.intro p').textContent=`${groups.length} cụm • ${items.length} media • ${rootCount} ký ức tự do. Có thể khám phá ngay trong lúc ảnh đang tải.`;
+      if(!items.length)document.querySelector('.intro p').textContent=`${groups.length} cụm • Chưa có ảnh/video công khai. Thêm ảnh vào Drive rồi chọn Nạp lại.`;
+      if(!manifest.modern){
+        items.forEach(i=>i.caption('CẦN CẬP NHẬT APPS SCRIPT'));
+        thumbnailState=null;
+        throw Error('Endpoint vẫn chạy code cũ (chỉ trả year và url). Thay Code.gs V3.1, rồi Deploy → Manage deployments → Edit → New version → Deploy.');
+      }
+      const state={items,manifest,endpoint,rootCount,generation:sourceGeneration};thumbnailState=state;
+      const failed=await fillThumbnails(state);
+      loadProgress.textContent=`${items.length-failed}/${items.length} ảnh xem trước`+(failed?' • bấm Google Drive để thử lại':' • sẵn sàng');
+      showStatus('Đã dựng '+items.length+' ký ức');
+    }catch(e){
+      driveMessage.textContent=e.message;
+      loadProgress.textContent='Chưa nạp xong • xem Google Drive';
+      if(!cards.length)document.querySelector('.intro p').textContent='Chưa kết nối được kho ảnh. Mở Google Drive để xem thông báo.';
+      driveModal.classList.add('show');
+    }finally{driveBusy=false;document.getElementById('driveLoad').disabled=false;}
+  }
+  retryThumbs.onclick=async()=>{
+    if(driveBusy||!thumbnailState)return;
+    driveBusy=true;document.getElementById('driveLoad').disabled=true;
+    try{const n=await fillThumbnails(thumbnailState,true);loadProgress.textContent=n?`${n} ảnh chưa có thumbnail • xem Google Drive`:'Ảnh xem trước đã sẵn sàng';}
+    finally{driveBusy=false;document.getElementById('driveLoad').disabled=false;}
+  };
+  document.getElementById('driveForm').onsubmit=e=>{e.preventDefault();preferJSONP=location.protocol==='file:';loadDrive();};
+  loadDrive();
+
+  // ---------- animation ----------
+  function animate(){
+    requestAnimationFrame(animate);
+    const t=clock.getElapsedTime();
+    controls.update(); updateFly();
+
+    core.rotation.y+=.0018; ring1.rotation.z+=.0016; ring2.rotation.z-=.001;
+    coreGlow.scale.setScalar(1+Math.sin(t*1.4)*.035);
+
+    // tiny float motion; keeps each card near its original place
+    for(const card of cards){
+      const p=card.userData.phase;
+      card.rotation.z += Math.sin(t*.35+p)*.000012;
+      card.position.y += Math.sin(t*.42+p)*card.userData.drift*.0008;
+    }
+    bgStars.rotation.y+=.000035;
+    renderer.render(scene,camera);
+  }
+  animate();
+
+  addEventListener('resize',()=>{
+    camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth,innerHeight); renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
+  });
+
+  // ESC closes modal / stops journey
+  addEventListener('keydown',e=>{
+    if(e.key==='Escape'){closeModal();stopJourney();driveModal.classList.remove('show');}
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông Điệp Vũ Trụ | Nguyễn Trọng Kiên</title>
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔮</text></svg>">
+
+    <!-- SEO -->
+    <meta name="description" content="Rút một lá bài Tarot ngẫu nhiên để nhận thông điệp từ vũ trụ.">
+    <meta name="author" content="Nguyễn Trọng Kiên">
+
+    <!-- Tailwind & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <style>
+        /* 3D Flip Card Styles */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #63bff4;
+        }
+
+        .card-back {
+            background-color: white;
+            transform: rotateY(180deg);
+            overflow: hidden;
+        }
+
+        /* Pattern cho mặt sau lá bài */
+        .pattern-grid {
+            background-image: radial-gradient(#63bff4 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.3;
+        }
+
+        /* Mystical Shuffling Animation */
+        @keyframes mystical-gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes mystical-shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        .shuffling {
+            animation: mystical-shake 0.5s linear infinite;
+        }
+
+        .shuffling .card-front {
+            background: linear-gradient(-45deg, #1e293b, #0f172a, #63bff4, #e949db, #1e293b);
+            background-size: 400% 400%;
+            animation: mystical-gradient 1s ease infinite;
+            box-shadow: 0 0 30px rgba(99, 191, 244, 0.8);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 flex flex-col h-screen overflow-hidden">
+
+    <!-- Ambient Background -->
+    <div id="ambient-background" class="hidden md:block">
+        <div class="blob color-1"></div>
+        <div class="blob color-2"></div>
+        <div class="blob color-3"></div>
+        <div class="blob color-4"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="header" class="bg-white/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/ThongDiep.html" class="text-2xl font-bold text-[#63bff4]">NTK.</a>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="/menu.html" class="hover:text-[#63bff4] transition-colors">Trở về trang chủ</a>
+            </nav>
+            <!-- Mobile Home Button -->
+            <div class="flex items-center md:hidden gap-2">
+                <a href="/ThongDiep.html" class="p-2 hover:bg-slate-200 rounded-full text-slate-600">
+                    <i data-lucide="home" class="w-6 h-6"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow flex flex-col items-center justify-center p-4 pt-20 w-full container mx-auto">
+        
+        <!-- Title -->
+        <div class="text-center mb-4 md:mb-8 animate-on-scroll from-bottom">
+            <h1 class="text-3xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#63bff4] to-[#e949db] whitespace-nowrap">Thông Điệp Vũ Trụ</h1>
+            <p class="text-slate-500 dark:text-slate-400 mt-2 text-sm">Hít thở sâu và nhận thông điệp dành cho bạn.</p>
+        </div>
+
+        <div class="w-full max-w-md flex flex-col items-center">
+        <!-- Card Container -->
+        <div class="perspective-1000 w-56 h-80 md:w-64 md:h-96 mb-6 md:mb-8 cursor-pointer group" id="tarot-card">
+            <div class="card-inner relative w-full h-full">
+                <!-- Mặt úp (Card Back) -->
+                <div class="card-front w-full h-full rounded-2xl relative overflow-hidden">
+                    <div class="absolute inset-0 pattern-grid"></div>
+                    <div class="z-10 flex flex-col items-center">
+                        <div class="text-6xl mb-2">🔮</div>
+                        <span class="text-[#63bff4] font-bold tracking-widest uppercase text-sm">Tarot</span>
+                    </div>
+                </div>
+                
+                <!-- Mặt ngửa (Card Face) -->
+                <div class="card-back w-full h-full rounded-2xl bg-white dark:bg-slate-800 border-4 border-white dark:border-slate-700 shadow-xl">
+                    <img id="card-image" src="" alt="Tarot Card" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <button id="draw-btn" class="w-full py-3 md:py-4 rounded-xl bg-gradient-to-r from-[#63bff4] to-[#e949db] text-white font-bold text-xl shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all active:scale-95 mb-4">
+            Rút Bài
+        </button>
+        </div>
+
+    </main>
+
+    <!-- Result Modal -->
+    <div id="result-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 opacity-0" id="modal-backdrop"></div>
+        
+        <!-- Modal Content -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl max-w-md w-full p-6 relative transform scale-90 opacity-0 transition-all duration-300 z-10 flex flex-col items-center" id="modal-content">
+            <button id="close-modal-btn" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+
+            <!-- Card Image in Modal -->
+            <div class="w-40 h-64 mb-4 rounded-lg overflow-hidden shadow-lg border-2 border-[#63bff4] transform transition-transform hover:scale-105 duration-500">
+                <img id="modal-card-img" src="" alt="Tarot Card" class="w-full h-full object-cover">
+            </div>
+
+            <h3 id="modal-card-title" class="text-2xl font-bold text-[#63bff4] mb-2 text-center"></h3>
+            
+            <div class="w-16 h-1 bg-gradient-to-r from-[#63bff4] to-[#e949db] rounded-full mb-4"></div>
+
+            <div class="max-h-[40vh] overflow-y-auto w-full text-center custom-scrollbar">
+                <p id="modal-card-desc" class="text-slate-700 dark:text-slate-300 leading-relaxed text-base"></p>
+            </div>
+
+            <button id="modal-draw-again-btn" class="mt-6 w-full py-3 rounded-xl bg-gradient-to-r from-[#63bff4] to-[#e949db] text-white font-bold text-lg shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all active:scale-95">
+                Rút Lá Khác
+            </button>
+        </div>
+    </div>
+
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 dark:bg-slate-800 py-4 text-center text-slate-500 text-sm mt-auto">
+        <p>&copy; 2025 Nguyễn Trọng Kiên. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/tarot-data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cardElement = document.getElementById('tarot-card');
+            const drawBtn = document.getElementById('draw-btn');
+            const cardImage = document.getElementById('card-image');
+            
+            // Modal Elements
+            const resultModal = document.getElementById('result-modal');
+            const modalBackdrop = document.getElementById('modal-backdrop');
+            const modalContent = document.getElementById('modal-content');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const modalDrawAgainBtn = document.getElementById('modal-draw-again-btn');
+            const modalCardImg = document.getElementById('modal-card-img');
+            const modalCardTitle = document.getElementById('modal-card-title');
+            const modalCardDesc = document.getElementById('modal-card-desc');
+
+            let isFlipped = false;
+            let isAnimating = false;
+
+            function drawCard() {
+                if (isAnimating) return;
+                isAnimating = true;
+
+                // Nếu bài đang lật ngửa, úp lại trước
+                if (isFlipped) {
+                    cardElement.classList.remove('flipped');
+                    drawBtn.textContent = "Đang tráo bài...";
+                    
+                    setTimeout(() => {
+                        performDraw();
+                    }, 600); // Đợi úp bài xong
+                } else {
+                    performDraw();
+                }
+            }
+
+            function performDraw() {
+                // Random bài
+                const randomCard = tarotData[Math.floor(Math.random() * tarotData.length)];
+                
+                // Cập nhật dữ liệu (khi đang úp)
+                cardImage.src = randomCard.image;
+
+                // Hiệu ứng tráo bài huyền bí
+                cardElement.classList.add('shuffling');
+
+                setTimeout(() => {
+                    cardElement.classList.remove('shuffling');
+                    // Lật bài
+                    cardElement.classList.add('flipped');
+                    isFlipped = true;
+                    drawBtn.textContent = "Rút Lá Khác";
+
+                    // Hiện thông điệp sau khi lật xong
+                    setTimeout(() => {
+                        showModal(randomCard);
+                        isAnimating = false;
+                    }, 600);
+                }, 3000); // Tăng thời gian tráo bài để tận hưởng hiệu ứng
+            }
+
+            function showModal(card) {
+                modalCardImg.src = card.image;
+                modalCardTitle.textContent = card.name;
+                modalCardDesc.textContent = card.message;
+
+                resultModal.classList.remove('hidden');
+                // Trigger reflow
+                void resultModal.offsetWidth;
+
+                modalBackdrop.classList.remove('opacity-0');
+                modalContent.classList.remove('opacity-0', 'scale-90');
+                modalContent.classList.add('opacity-100', 'scale-100');
+            }
+
+            function hideModal() {
+                modalBackdrop.classList.add('opacity-0');
+                modalContent.classList.remove('opacity-100', 'scale-100');
+                modalContent.classList.add('opacity-0', 'scale-90');
+
+                setTimeout(() => {
+                    resultModal.classList.add('hidden');
+                }, 300);
+            }
+
+            closeModalBtn.addEventListener('click', hideModal);
+            modalDrawAgainBtn.addEventListener('click', () => {
+                hideModal();
+                drawCard();
+            });
+            
+            // Đóng modal khi click ra ngoài
+            resultModal.addEventListener('click', (e) => {
+                if (e.target === resultModal || e.target === modalBackdrop) {
+                    hideModal();
+                }
+            });
+
+            drawBtn.addEventListener('click', drawCard);
+            
+            // Cho phép click vào lá bài để rút nếu chưa rút
+            cardElement.addEventListener('click', () => {
+                if (!isFlipped && !isAnimating) drawCard();
+            });
+
+            // Initialize icons
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

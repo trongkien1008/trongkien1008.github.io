@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kêu Loto | Nguyễn Trọng Kiên</title>
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎤</text></svg>">
+
+    <!-- SEO -->
+    <meta name="description" content="Công cụ kêu số Loto ngẫu nhiên online.">
+    <meta name="author" content="Nguyễn Trọng Kiên">
+
+    <!-- Tailwind & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <style>
+        .number-ball {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .number-ball.active {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(99, 191, 244, 0.6);
+            border-color: #63bff4;
+            background-color: #fff;
+            color: #0f172a;
+        }
+        /* Animation rung lắc khi đang quay số */
+        .shaking {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both infinite;
+            will-change: transform;
+        }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pop-in {
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 flex flex-col min-h-screen overflow-x-hidden">
+
+    <!-- Ambient Background -->
+    <div id="ambient-background" class="hidden md:block">
+        <div class="blob color-1"></div>
+        <div class="blob color-2"></div>
+        <div class="blob color-3"></div>
+        <div class="blob color-4"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="header" class="bg-white/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 transition-all duration-300 transform-gpu">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/keuloto.html" class="text-2xl font-bold text-[#63bff4]">NTK.</a>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="/loto.html" class="hover:text-[#63bff4] transition-colors">Chơi Loto</a>
+                <a href="/menu.html" class="hover:text-[#63bff4] transition-colors">Trở về trang chủ</a>
+            </nav>
+            <div class="flex items-center md:hidden gap-2">
+                <a href="/" class="p-2 hover:bg-slate-200 rounded-full text-slate-600">
+                    <i data-lucide="home" class="w-6 h-6"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 md:px-6 pt-20 md:pt-32 pb-8 md:pb-12 flex-grow flex flex-col items-center justify-center min-h-[80vh]">
+        
+        <!-- Title -->
+        <div class="text-center mb-4 md:mb-8 animate-on-scroll from-bottom">
+            <h1 class="text-2xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#63bff4] to-[#e949db]">Nhà Cái Loto</h1>
+            <p class="text-slate-600 dark:text-slate-400 mt-2" id="status-text">Bấm nút bên dưới để bốc số</p>
+        </div>
+
+        <!-- Calling Screen -->
+        <div id="calling-screen" class="w-full max-w-2xl flex flex-col items-center animate-on-scroll from-bottom">
+            
+            <!-- Big Number Display -->
+            <div class="relative w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 bg-white dark:bg-slate-800 rounded-full shadow-2xl flex items-center justify-center border-4 md:border-8 border-slate-100 dark:border-slate-700 mb-6 md:mb-10 transition-all duration-300" id="display-circle">
+                <span id="current-number" class="text-7xl sm:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-br from-[#63bff4] to-[#e949db] select-none">--</span>
+                
+                <!-- Decorative rings -->
+                <div class="absolute inset-0 rounded-full border-4 border-[#63bff4]/20 animate-ping" style="animation-duration: 3s;"></div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full max-w-md mb-8 md:mb-12">
+                <button id="call-btn" class="flex-1 bg-gradient-to-r from-[#63bff4] to-[#e949db] text-white font-bold py-3 sm:py-4 px-8 rounded-xl shadow-lg hover:shadow-xl hover:scale-105 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-lg sm:text-xl">
+                    <i class="fa-solid fa-dice mr-2"></i> Bốc Số
+                </button>
+                <button id="check-btn" class="flex-1 bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white font-bold py-3 sm:py-4 px-8 rounded-xl shadow hover:bg-slate-300 dark:hover:bg-slate-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-lg sm:text-xl">
+                    <i class="fa-solid fa-list-check mr-2"></i> Đã Kinh?
+                </button>
+            </div>
+
+            <!-- Recent Numbers -->
+            <div class="w-full">
+                <h3 class="text-center text-slate-500 text-sm uppercase tracking-wider font-bold mb-4">Các số vừa gọi</h3>
+                <div class="flex justify-center items-center gap-3 flex-wrap" id="recent-numbers">
+                    <!-- Recent numbers injected here -->
+                    <span class="text-slate-400 italic text-sm">Chưa có số nào</span>
+                </div>
+            </div>
+
+            <!-- Reset Game Button -->
+            <div class="mt-8 w-full max-w-md">
+                <button id="reset-game-btn" class="w-full py-3 rounded-xl border-2 border-red-400 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 font-bold transition-all">
+                    <i class="fa-solid fa-rotate-right mr-2"></i> Chơi Lại Từ Đầu
+                </button>
+            </div>
+        </div>
+
+        <!-- Checking Screen (Hidden by default) -->
+        <div id="checking-screen" class="hidden w-full max-w-4xl flex-col items-center animate-on-scroll from-bottom">
+            <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur p-4 md:p-6 rounded-2xl shadow-xl w-full mb-6 md:mb-8 border border-slate-200 dark:border-slate-700">
+                <h3 class="text-lg md:text-xl font-bold mb-4 md:mb-6 text-center border-b pb-4 border-slate-200 dark:border-slate-700">
+                    Danh sách số đã gọi (<span id="count-display" class="text-[#63bff4]">0</span>/90)
+                </h3>
+                
+                <div class="grid grid-cols-10 gap-1 sm:gap-2 md:gap-3" id="all-numbers-grid">
+                    <!-- Grid 1-90 generated here -->
+                </div>
+            </div>
+
+            <div class="flex gap-4">
+                <button id="back-btn" class="bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white font-bold py-3 px-6 rounded-lg hover:bg-slate-300 dark:hover:bg-slate-600 transition-all">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Quay lại
+                </button>
+                <button id="restart-btn" class="bg-red-500 text-white font-bold py-3 px-6 rounded-lg hover:bg-red-600 transition-all shadow-lg">
+                    <i class="fa-solid fa-rotate-right mr-2"></i> Ván Mới
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 dark:bg-slate-800 py-6 text-center text-slate-500 text-sm mt-auto">
+        <p>&copy; 2025 Nguyễn Trọng Kiên. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Custom Modal -->
+    <div id="custom-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 opacity-0" id="modal-backdrop"></div>
+        <div class="relative bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-6 max-w-sm w-full mx-4 transform scale-95 transition-all duration-300 opacity-0" id="modal-panel">
+            <div class="text-center">
+                <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full mb-4 transition-colors" id="modal-icon-bg">
+                    <i id="modal-icon" class="text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2" id="modal-title"></h3>
+                <p class="text-slate-500 dark:text-slate-300 mb-6" id="modal-message"></p>
+                <div class="flex flex-col gap-3" id="modal-actions"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Context Menu -->
+    <div id="custom-context-menu" class="hidden fixed z-[100] bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-lg shadow-xl p-2 border border-slate-200 dark:border-slate-700"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Elements
+            const callingScreen = document.getElementById('calling-screen');
+            const checkingScreen = document.getElementById('checking-screen');
+            const currentNumberEl = document.getElementById('current-number');
+            const displayCircle = document.getElementById('display-circle');
+            const callBtn = document.getElementById('call-btn');
+            const checkBtn = document.getElementById('check-btn');
+            const backBtn = document.getElementById('back-btn');
+            const restartBtn = document.getElementById('restart-btn');
+            const resetGameBtn = document.getElementById('reset-game-btn');
+            const recentNumbersContainer = document.getElementById('recent-numbers');
+            const allNumbersGrid = document.getElementById('all-numbers-grid');
+            const countDisplay = document.getElementById('count-display');
+            const statusText = document.getElementById('status-text');
+
+            // Modal Elements
+            const modal = document.getElementById('custom-modal');
+            const modalBackdrop = document.getElementById('modal-backdrop');
+            const modalPanel = document.getElementById('modal-panel');
+            const modalTitle = document.getElementById('modal-title');
+            const modalMessage = document.getElementById('modal-message');
+            const modalIcon = document.getElementById('modal-icon');
+            const modalIconBg = document.getElementById('modal-icon-bg');
+            const modalActions = document.getElementById('modal-actions');
+
+            function showModal(type, title, message, confirmCallback = null, confirmLabel = 'Đồng ý', cancelLabel = 'Hủy') {
+                modalTitle.textContent = title;
+                modalMessage.textContent = message;
+                modalActions.innerHTML = '';
+
+                if (type === 'warning') {
+                    modalIconBg.className = 'mx-auto flex items-center justify-center h-16 w-16 rounded-full mb-4 bg-yellow-100 dark:bg-yellow-900/50 text-yellow-600 dark:text-yellow-400';
+                    modalIcon.className = 'fa-solid fa-triangle-exclamation';
+                } else if (type === 'success') {
+                    modalIconBg.className = 'mx-auto flex items-center justify-center h-16 w-16 rounded-full mb-4 bg-green-100 dark:bg-green-900/50 text-green-600 dark:text-green-400';
+                    modalIcon.className = 'fa-solid fa-trophy';
+                } else if (type === 'danger') {
+                    modalIconBg.className = 'mx-auto flex items-center justify-center h-16 w-16 rounded-full mb-4 bg-red-100 dark:bg-red-900/50 text-red-600 dark:text-red-400';
+                    modalIcon.className = 'fa-solid fa-circle-exclamation';
+                }
+
+                if (confirmCallback) {
+                    const confirmBtn = document.createElement('button');
+                    confirmBtn.className = 'w-full py-3 rounded-xl font-bold text-white bg-red-500 hover:bg-red-600 shadow-lg transition-all';
+                    confirmBtn.textContent = confirmLabel;
+                    confirmBtn.onclick = () => {
+                        confirmCallback();
+                        hideModal();
+                    };
+                    modalActions.appendChild(confirmBtn);
+
+                    const cancelBtn = document.createElement('button');
+                    cancelBtn.className = 'w-full py-3 rounded-xl font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 dark:bg-slate-700 dark:text-slate-200 transition-all';
+                    cancelBtn.textContent = cancelLabel;
+                    cancelBtn.onclick = hideModal;
+                    modalActions.appendChild(cancelBtn);
+                } else {
+                    if (type === 'success') {
+                        const newGameBtn = document.createElement('button');
+                        newGameBtn.className = 'w-full py-3 rounded-xl font-bold text-white bg-gradient-to-r from-[#63bff4] to-[#e949db] shadow-lg hover:shadow-xl hover:scale-105 transition-all mb-3';
+                        newGameBtn.textContent = 'Ván Mới';
+                        newGameBtn.onclick = () => {
+                            initGame(true);
+                            hideModal();
+                        };
+                        modalActions.appendChild(newGameBtn);
+                    }
+                    const closeBtn = document.createElement('button');
+                    closeBtn.className = 'w-full py-3 rounded-xl font-bold bg-slate-800 text-white hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600 transition-all';
+                    closeBtn.textContent = 'Đóng';
+                    closeBtn.onclick = hideModal;
+                    modalActions.appendChild(closeBtn);
+                }
+
+                modal.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    modalBackdrop.classList.remove('opacity-0');
+                    modalPanel.classList.remove('opacity-0', 'scale-95');
+                    modalPanel.classList.add('scale-100');
+                });
+            }
+
+            function hideModal() {
+                modalBackdrop.classList.add('opacity-0');
+                modalPanel.classList.add('opacity-0', 'scale-95');
+                modalPanel.classList.remove('scale-100');
+                setTimeout(() => modal.classList.add('hidden'), 300);
+            }
+
+            // State
+            let availableNumbers = [];
+            let calledNumbers = [];
+            let isAnimating = false;
+
+            // Init Game
+            function initGame(forceReset = false) {
+                availableNumbers = Array.from({length: 90}, (_, i) => i + 1);
+                calledNumbers = [];
+                isAnimating = false;
+                
+                currentNumberEl.textContent = "--";
+                recentNumbersContainer.innerHTML = '<span class="text-slate-400 italic text-sm">Chưa có số nào</span>';
+                statusText.textContent = "Bấm nút bên dưới để bốc số";
+                callBtn.disabled = false;
+                checkBtn.disabled = true;
+                
+                // Reset UI screens
+                callingScreen.classList.remove('hidden');
+                checkingScreen.classList.add('hidden');
+                checkingScreen.classList.remove('flex');
+
+                if (forceReset) {
+                    localStorage.removeItem('ntk_loto_state');
+                } else {
+                    loadGame();
+                }
+            }
+
+            function saveGame() {
+                const state = { availableNumbers, calledNumbers };
+                localStorage.setItem('ntk_loto_state', JSON.stringify(state));
+            }
+
+            function loadGame() {
+                const saved = localStorage.getItem('ntk_loto_state');
+                if (saved) {
+                    const state = JSON.parse(saved);
+                    availableNumbers = state.availableNumbers;
+                    calledNumbers = state.calledNumbers;
+                    
+                    if (calledNumbers.length > 0) {
+                        const lastNum = calledNumbers[calledNumbers.length - 1];
+                        currentNumberEl.textContent = lastNum < 10 ? `0${lastNum}` : lastNum;
+                        statusText.textContent = `Số: ${lastNum}`;
+                        updateRecentNumbers();
+                    }
+                    checkBtn.disabled = calledNumbers.length < 5;
+                }
+            }
+
+            // Call Number Logic
+            callBtn.addEventListener('click', () => {
+                if (isAnimating || availableNumbers.length === 0) return;
+                
+                if (availableNumbers.length === 0) {
+                    showModal('warning', 'Thông báo', 'Đã gọi hết 90 số!');
+                    return;
+                }
+
+                isAnimating = true;
+                callBtn.disabled = true;
+                checkBtn.disabled = true;
+                displayCircle.classList.add('shaking');
+                statusText.textContent = "Đang quay số...";
+
+                // Random duration between 5s and 10s
+                const duration = Math.floor(Math.random() * 5000) + 5000;
+                const intervalTime = 50; // Update every 50ms
+                
+                const interval = setInterval(() => {
+                    const randomPreview = Math.floor(Math.random() * 90) + 1;
+                    currentNumberEl.textContent = randomPreview < 10 ? `0${randomPreview}` : randomPreview;
+                }, intervalTime);
+
+                setTimeout(() => {
+                    clearInterval(interval);
+                    displayCircle.classList.remove('shaking');
+                    
+                    // Pick actual number
+                    const randomIndex = Math.floor(Math.random() * availableNumbers.length);
+                    const selectedNumber = availableNumbers[randomIndex];
+                    
+                    // Move from available to called
+                    availableNumbers.splice(randomIndex, 1);
+                    calledNumbers.push(selectedNumber);
+                    saveGame();
+
+                    // Update UI
+                    currentNumberEl.textContent = selectedNumber < 10 ? `0${selectedNumber}` : selectedNumber;
+                    statusText.textContent = `Số: ${selectedNumber}`;
+                    updateRecentNumbers();
+                    
+                    isAnimating = false;
+                    callBtn.disabled = false;
+                    checkBtn.disabled = calledNumbers.length < 5;
+                }, duration);
+            });
+
+            function updateRecentNumbers() {
+                // Show last 5 numbers
+                const recent = calledNumbers.slice(-5).reverse();
+                recentNumbersContainer.innerHTML = recent.map((num, index) => {
+                    if (index === 0) {
+                        return `<div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#63bff4] flex items-center justify-center font-bold text-lg sm:text-xl text-white border border-[#63bff4] pop-in shadow-lg transform scale-110 z-10">
+                            ${num}
+                        </div>`;
+                    }
+                    return `<div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center font-bold text-sm sm:text-base text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 pop-in opacity-70">
+                        ${num}
+                    </div>`;
+                }).join('');
+            }
+
+            // Check Screen Logic
+            checkBtn.addEventListener('click', () => {
+                callingScreen.classList.add('hidden');
+                checkingScreen.classList.remove('hidden');
+                checkingScreen.classList.add('flex');
+                
+                // Render Grid sorted
+                const sortedCalled = [...calledNumbers].sort((a, b) => a - b);
+                countDisplay.textContent = sortedCalled.length;
+                
+                allNumbersGrid.innerHTML = '';
+                let verifiedCount = 0;
+
+                for (let i = 1; i <= 90; i++) {
+                    const isCalled = calledNumbers.includes(i);
+                    const el = document.createElement('div');
+                    
+                    let baseClass = `aspect-square flex items-center justify-center rounded sm:rounded-lg font-bold text-xs sm:text-base border transition-all duration-200 relative select-none `;
+                    
+                    if (isCalled) {
+                        el.className = baseClass + 'bg-[#63bff4] text-white border-[#63bff4] shadow-md scale-105 cursor-pointer hover:brightness-95';
+                        el.onclick = function() {
+                            if (this.classList.contains('verified')) {
+                                // Uncheck
+                                this.classList.remove('verified', 'bg-green-500', 'border-green-500', 'ring-2', 'ring-green-300');
+                                this.classList.add('bg-[#63bff4]', 'border-[#63bff4]');
+                                const icon = this.querySelector('.check-icon');
+                                if (icon) icon.remove();
+                                verifiedCount--;
+                            } else {
+                                // Check
+                                if (verifiedCount < 5) {
+                                    this.classList.remove('bg-[#63bff4]', 'border-[#63bff4]');
+                                    this.classList.add('verified', 'bg-green-500', 'border-green-500', 'ring-2', 'ring-green-300');
+                                    
+                                    // Add icon
+                                    const icon = document.createElement('i');
+                                    icon.className = 'check-icon fa-solid fa-check absolute -top-1 -right-1 sm:-top-2 sm:-right-2 bg-white text-green-500 rounded-full p-0.5 sm:p-1 text-[8px] sm:text-[10px] shadow-sm';
+                                    this.appendChild(icon);
+                                    
+                                    verifiedCount++;
+                                    
+                                    if (verifiedCount === 5) {
+                                        confetti({
+                                            particleCount: 150,
+                                            spread: 70,
+                                            origin: { y: 0.6 }
+                                        });
+                                        showModal('success', 'CHÚC MỪNG!', 'Vé hợp lệ! Đã đủ 5 số.');
+                                    }
+                                }
+                            }
+                        };
+                    } else {
+                        el.className = baseClass + 'bg-slate-100 dark:bg-slate-800 text-slate-300 dark:text-slate-600 border-slate-200 dark:border-slate-700';
+                    }
+                    
+                    const numSpan = document.createElement('span');
+                    numSpan.textContent = i;
+                    el.appendChild(numSpan);
+                    
+                    allNumbersGrid.appendChild(el);
+                }
+            });
+
+            backBtn.addEventListener('click', () => {
+                checkingScreen.classList.add('hidden');
+                checkingScreen.classList.remove('flex');
+                callingScreen.classList.remove('hidden');
+            });
+
+            restartBtn.addEventListener('click', () => {
+                showModal('danger', 'Xác nhận', 'Bạn có chắc chắn muốn xóa hết dữ liệu và chơi ván mới?', () => {
+                    initGame(true);
+                }, 'Có', 'Không');
+            });
+
+            resetGameBtn.addEventListener('click', () => {
+                showModal('danger', 'Xác nhận', 'Bạn có chắc chắn muốn xóa hết dữ liệu và chơi ván mới?', () => {
+                    initGame(true);
+                }, 'Có', 'Không');
+            });
+
+            // Custom Context Menu Override
+            const contextMenu = document.getElementById('custom-context-menu');
+
+            document.addEventListener('contextmenu', (e) => {
+                e.preventDefault();
+                
+                contextMenu.innerHTML = '';
+                
+                const menuItems = [
+                    { text: 'Bốc Số', icon: 'fa-dice', action: () => callBtn.click(), disabled: callBtn.disabled },
+                    { text: 'Đã Kinh?', icon: 'fa-list-check', action: () => checkBtn.click(), disabled: checkBtn.disabled }
+                ];
+
+                menuItems.forEach(item => {
+                    const btn = document.createElement('button');
+                    btn.className = `w-full text-left px-4 py-2 rounded flex items-center gap-2 transition-colors ${item.disabled ? 'opacity-50 cursor-not-allowed text-slate-400' : 'hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200'}`;
+                    btn.innerHTML = `<i class="fa-solid ${item.icon} w-5 text-center"></i> ${item.text}`;
+                    if (!item.disabled) {
+                        btn.onclick = () => {
+                            item.action();
+                            contextMenu.classList.add('hidden');
+                        };
+                    }
+                    contextMenu.appendChild(btn);
+                });
+                
+                const { clientX: mouseX, clientY: mouseY } = e;
+                contextMenu.style.top = `${mouseY}px`;
+                contextMenu.style.left = `${mouseX}px`;
+                contextMenu.classList.remove('hidden');
+            });
+
+            // Initialize
+            initGame();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eCard | Nguyễn Trọng Kiên</title>
+
+    <!-- Favicon (Emoji) -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
+
+    <!-- Meta Tags -->
+    <meta name="description" content="Thẻ liên hệ điện tử của Nguyễn Trọng Kiên.">
+    <meta name="author" content="Nguyễn Trọng Kiên">
+    <meta name="robots" content="noindex, nofollow"> <!-- Không cho phép công cụ tìm kiếm index trang này -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-900 text-white flex items-center justify-center min-h-screen p-4">
+
+    <main class="w-full max-w-sm mx-auto bg-slate-800 rounded-2xl shadow-2xl p-8 text-center">
+        <!-- Profile Picture -->
+        <div class="mb-6">
+            <img src="assets/ntkchar.png" alt="Ảnh đại diện Nguyễn Trọng Kiên"
+                class="w-32 h-32 rounded-full mx-auto object-contain bg-slate-700 border-4 border-cyan-400">
+        </div>
+
+        <!-- Name and Title -->
+        <h1 class="text-3xl font-bold">Nguyễn Trọng Kiên</h1>
+        <p class="text-cyan-300 mt-1">(aka A Kòi)</p>
+
+        <!-- Contact Info -->
+        <div class="mt-8 space-y-4 text-left">
+            <!-- Phone -->
+            <div class="flex items-center bg-slate-700 p-3 rounded-lg">
+                <i class="fa-solid fa-phone w-6 text-center text-cyan-300"></i>
+                <a href="tel:0974670547" class="ml-4 text-lg hover:text-cyan-300 transition-colors">097 467 0547</a>
+            </div>
+            <!-- Email -->
+            <div class="flex items-center bg-slate-700 p-3 rounded-lg">
+                <i class="fa-solid fa-envelope w-6 text-center text-cyan-300"></i>
+                <a href="mailto:trongkien1008@gmail.com"
+                    class="ml-4 text-lg hover:text-cyan-300 transition-colors break-all">trongkien1008@gmail.com</a>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-8 space-y-4">
+            <!-- Save Contact -->
+            <a href="assets/contact.vcf" download="Nguyen_Trong_Kien.vcf"
+                class="block w-full bg-cyan-500 hover:bg-cyan-600 text-slate-900 font-bold py-4 px-6 rounded-lg transition-transform transform hover:scale-105">
+                <i class="fa-solid fa-address-card mr-2"></i>
+                Lưu vào Danh bạ
+            </a>
+            <!-- Add Zalo -->
+            <a href="https://zalo.me/0974670547" target="_blank" rel="noopener noreferrer"
+                class="block w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-4 px-6 rounded-lg transition-transform transform hover:scale-105">
+                <i class="fa-solid fa-comment-dots mr-2"></i>
+                Thêm bạn Zalo
+            </a>
+        </div>
+
+        <!-- Social Media Links -->
+        <div class="mt-10 flex justify-center items-center space-x-5 text-2xl">
+            <a href="https://www.facebook.com/trongkien1008" target="_blank" rel="noopener noreferrer"
+                class="text-slate-400 hover:text-white transition-colors" aria-label="Facebook">
+                <i class="fa-brands fa-facebook"></i>
+            </a>
+            <a href="https://www.behance.net/trongkien1008" target="_blank" rel="noopener noreferrer"
+                class="text-slate-400 hover:text-white transition-colors" aria-label="Behance">
+                <i class="fa-brands fa-behance"></i>
+            </a>
+            <a href="https://www.youtube.com/@GocNhoCuaNTK" target="_blank" rel="noopener noreferrer"
+                class="text-slate-400 hover:text-white transition-colors" aria-label="Youtube">
+                <i class="fa-brands fa-youtube"></i>
+            </a>
+        </div>
+
+        <div class="mt-8">
+            <a href="/" class="text-sm text-slate-500 hover:text-slate-300 transition-colors">
+                Xem Portfolio đầy đủ &rarr;
+            </a>
+        </div>
+    </main>
+
+</body>
+
+</html>

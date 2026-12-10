@@ -1,0 +1,30 @@
+[
+    {
+        "name": "Bún Cá Cô Ba",
+        "lat": 12.2430,
+        "lng": 109.1920,
+        "type": "food",
+        "desc": "Bún cá sứa ngon tuyệt vời, nước dùng ngọt thanh."
+    },
+    {
+        "name": "Nem Nướng Đặng Văn Quyên",
+        "lat": 12.2480,
+        "lng": 109.1950,
+        "type": "food",
+        "desc": "Đặc sản nem nướng Nha Trang nổi tiếng."
+    },
+    {
+        "name": "Rainforest Cafe",
+        "lat": 12.2400,
+        "lng": 109.1940,
+        "type": "coffee",
+        "desc": "Quán cafe thiết kế kiểu rừng nhiệt đới độc đáo."
+    },
+    {
+        "name": "An Café",
+        "lat": 12.2350,
+        "lng": 109.1900,
+        "type": "coffee",
+        "desc": "Không gian yên tĩnh, hoài cổ."
+    }
+]

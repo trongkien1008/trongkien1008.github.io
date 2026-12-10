@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nuôi Tôi | Nguyễn Trọng Kiên</title>
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍜</text></svg>">
+
+    <!-- SEO & Social Share Meta Tags -->
+    <meta name="description" content="Dự án Nuôi Kiên - Nơi bạn có thể đóng góp vào sự tồn tại của một cá thể Homo sapiens. Vì một A Kòi no bụng góp phần tạo lên một thế giới hạnh phúc!">
+    <meta name="keywords" content="Nuôi Kiên, Donate, Nguyễn Trọng Kiên, A Kòi, Ủng hộ, Donate Streamer, Donate Dev, NTK">
+    <meta name="author" content="Nguyễn Trọng Kiên">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ntkportfolio.web.app/NuoiKien">
+    <meta property="og:title" content="Nuôi Tôi | Nguyễn Trọng Kiên">
+    <meta property="og:description" content="Vì một A Kòi no bụng góp phần tạo lên một thế giới hạnh phúc! Donate ngay để Kiên có tiền uống Matcha Latte.">
+    <meta property="og:image" content="https://ntkportfolio.web.app/assets/thumbnail_nt.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://ntkportfolio.web.app/NuoiKien">
+    <meta property="twitter:title" content="Nuôi Tôi | Nguyễn Trọng Kiên">
+    <meta property="twitter:description" content="Vì một A Kòi no bụng góp phần tạo lên một thế giới hạnh phúc! Donate ngay để Kiên có tiền uống Matcha Latte.">
+    <meta property="twitter:image" content="https://ntkportfolio.web.app/assets/thumbnail_nt.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200">
+
+    <!-- Ambient Background Motion -->
+    <div id="ambient-background" class="hidden md:block">
+        <div class="blob color-1"></div>
+        <div class="blob color-2"></div>
+        <div class="blob color-3"></div>
+        <div class="blob color-4"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="header" class="bg-white/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/NuoiToi.html" class="text-2xl font-bold text-[#63bff4]">NTK.</a>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#donate-packages" class="hover:text-[#63bff4] transition-colors font-bold">Nuôi Kiên Ngay</a>
+                <a href="/" class="hover:text-[#63bff4] transition-colors">Trở về trang chủ</a>
+            </nav>
+            <!-- Mobile Home Button -->
+            <div class="flex items-center md:hidden gap-2">
+                <a href="/" class="p-2 hover:bg-slate-200 rounded-full text-slate-600">
+                    <i data-lucide="home" class="w-6 h-6"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 pt-32 pb-20">
+        <!-- Phần 1: Nuôi Kiên (A Kòi) -->
+        <section class="py-12 md:py-20 text-center animate-on-scroll from-bottom">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-[#63bff4] to-[#e949db]">Nuôi Kiên (A Kòi)</h1>
+            <p class="text-xl md:text-2xl font-bold text-slate-700 dark:text-slate-300 mb-4">"Vì một A Kòi no bụng góp phần tạo lên một thế giới hạnh phúc!"</p>
+            <p class="text-sm md:text-base text-slate-500 italic mb-6">CAM KẾT: Sao kê đầy đủ, không dùng tờ A4 hoặc bản Scan chỉnh sửa bụi mờ như không khí Hà Nội 🐧.</p>
+            <p class="text-lg text-slate-600 dark:text-slate-400 mb-8 max-w-3xl mx-auto">
+                A Kòi không xin tiền. A Kòi chỉ mở ra cơ hội để bạn được làm người tốt. Mỗi ly Matcha Latte bạn tài trợ là một giọt nước mắt hạnh phúc của A Kòi. Hãy để A Kòi được uống Mát Cha Lớt Te, được ăn Mỳ Cay, được Xem Du Tút Pờ Re Mi Ùm!
+            </p>
+            <a href="#donate-packages" class="inline-block bg-[#e949db] hover:bg-opacity-90 text-white font-bold py-4 px-8 rounded-full shadow-lg transform transition hover:scale-105">
+                Nuôi Kiên Ngay!
+            </a>
+
+            <!-- Feature Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16 text-left">
+                <!-- Card 1 -->
+                <div class="bg-white/60 dark:bg-slate-800/60 p-6 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 hover:transform hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Sao Kê Thần Tốc</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">Cần là có, nhanh hơn tốc độ bạn donate.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white/60 dark:bg-slate-800/60 p-6 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 hover:transform hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Minh Bạch 1000%</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">Bạn muốn biết gì, tôi cho bạn biết luôn.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white/60 dark:bg-slate-800/60 p-6 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 hover:transform hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Chi Tiêu Hợp Lý</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">Không mua ô tô, vì tôi không có bằng lái ô tô.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-white/60 dark:bg-slate-800/60 p-6 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 hover:transform hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 bg-pink-100 text-pink-600 rounded-full flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-face-laugh-wink"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Ghi Thêm Cho Nhiều Mục</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">Hehehee</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phần 3: Các Gói ủng hộ Nuôi Kiên -->
+        <section id="donate-packages" class="py-12 md:py-20 animate-on-scroll from-bottom">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Các Gói ủng hộ Nuôi Kiên</h2>
+                <p class="text-xl text-slate-600 dark:text-slate-400">"Chọn mức độ thương A Kòi của bạn. Càng thương nhiều, A Kòi càng cười hehehe!"</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Gói 1 -->
+                <div class="bg-white/70 dark:bg-slate-800/70 p-6 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700 hover:transform hover:-translate-y-2 transition-all duration-300 flex flex-col">
+                    <div class="text-4xl mb-4">🧊</div>
+                    <h3 class="text-xl font-bold mb-2">Gói Trà Đá Vỉa Hè</h3>
+                    <p class="text-sm text-slate-500 mb-4">Cho A Kòi được ăn chơi</p>
+                    <p class="text-[#63bff4] font-bold text-2xl mb-4">108.000đ<span class="text-sm text-slate-500 font-normal">/tháng</span></p>
+                    <ul class="text-sm text-slate-600 dark:text-slate-400 space-y-2 mb-6 flex-grow">
+                        <li>✅ Cơm bình dân, trà đá</li>
+                        <li>✅ Lời cảm ơn qua tin nhắn</li>
+                        <li>✅ Update cuộc sống qua Locket</li>
+                    </ul>
+                    <button onclick="document.getElementById('banking-info').scrollIntoView({behavior: 'smooth'})" class="w-full py-2 rounded-lg border border-[#63bff4] text-[#63bff4] font-bold hover:bg-[#63bff4] hover:text-white transition-colors">Chọn Gói Này</button>
+                </div>
+
+                <!-- Gói 2 -->
+                <div class="bg-white/70 dark:bg-slate-800/70 p-6 rounded-2xl shadow-xl border-2 border-[#63bff4] relative overflow-hidden hover:transform hover:-translate-y-2 transition-all duration-300 flex flex-col">
+                    <div class="text-4xl mb-4">🍜</div>
+                    <h3 class="text-xl font-bold mb-2">Gói Mỳ cay - Matcha</h3>
+                    <p class="text-sm text-slate-500 mb-4">Cho A Kòi được healing</p>
+                    <p class="text-[#63bff4] font-bold text-2xl mb-4">699.000đ<span class="text-sm text-slate-500 font-normal">/tháng</span></p>
+                    <ul class="text-sm text-slate-600 dark:text-slate-400 space-y-2 mb-6 flex-grow">
+                        <li>✅ Các quyền lợi gói Trà Đá</li>
+                        <li>✅ Uống Matcha Latte Mỗi cuối tuần</li>
+                        <li>✅ Ăn mỳ cay Kim chi bò cấp 0 mỗi đầu tuần</li>
+                        <li>✅ Video update cuộc sống qua messenger</li>
+                    </ul>
+                    <button onclick="document.getElementById('banking-info').scrollIntoView({behavior: 'smooth'})" class="w-full py-2 rounded-lg bg-[#63bff4] text-white font-bold hover:bg-opacity-90 transition-colors">Chọn Gói Này</button>
+                </div>
+
+                <!-- Gói 3 -->
+                <div class="bg-gradient-to-b from-yellow-50 to-white dark:from-slate-800 dark:to-slate-900 p-6 rounded-2xl shadow-xl border border-yellow-400 hover:transform hover:-translate-y-2 transition-all duration-300 flex flex-col relative">
+                     <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full shadow-sm whitespace-nowrap">A Kòi Thích Nhất</div>
+                    <div class="text-4xl mb-4">👑</div>
+                    <h3 class="text-xl font-bold mb-2 text-yellow-600 dark:text-yellow-400">Gói Sugar Daddy</h3>
+                    <p class="text-sm text-slate-500 mb-4">Cho A Kòi trở thành thiếu gia</p>
+                    <p class="text-yellow-600 dark:text-yellow-400 font-bold text-2xl mb-4">10.080.000đ<span class="text-sm text-slate-500 font-normal">/tháng</span></p>
+                    <ul class="text-sm text-slate-600 dark:text-slate-400 space-y-2 mb-6 flex-grow">
+                        <li>✅ Quyền lợi gói Mỳ cay - Matcha</li>
+                        <li>✅ Ăn Nhà Hàng 2 tuần 1 lần</li>
+                        <li>✅ Được ăn buffet mỗi tuần</li>
+                        <li>✅ Được gặp mặt A Kòi</li>
+                    </ul>
+                    <button onclick="document.getElementById('banking-info').scrollIntoView({behavior: 'smooth'})" class="w-full py-2 rounded-lg bg-yellow-400 text-yellow-900 font-bold hover:bg-yellow-500 transition-colors">Chọn Gói Này</button>
+                </div>
+
+                <!-- Gói 4 -->
+                <div class="bg-white/70 dark:bg-slate-800/70 p-6 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700 hover:transform hover:-translate-y-2 transition-all duration-300 flex flex-col">
+                    <div class="text-4xl mb-4">🏠</div>
+                    <h3 class="text-xl font-bold mb-2">Gói Bảo Trợ</h3>
+                    <p class="text-sm text-slate-500 mb-4">Được mang A Kòi về nhà</p>
+                    <p class="text-[#63bff4] font-bold text-xl mb-4 break-words">9.999.999.000đ<span class="text-sm text-slate-500 font-normal">/năm</span></p>
+                    <ul class="text-sm text-slate-600 dark:text-slate-400 space-y-2 mb-6 flex-grow">
+                        <li>✅ Tất cả</li>
+                        <li>✅ Muốn gì cũng được</li>
+                    </ul>
+                    <button onclick="document.getElementById('banking-info').scrollIntoView({behavior: 'smooth'})" class="w-full py-2 rounded-lg border border-slate-300 text-slate-600 font-bold hover:bg-slate-200 transition-colors">Chọn Gói Này</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phần 2: Về Kiên (A Kòi) -->
+        <section class="py-12 md:py-20 animate-on-scroll from-bottom">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Về Kiên (A Kòi)</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-2">
+                    <p class="text-lg font-semibold text-[#63bff4] mb-4">"A Kòi - một cá thể loài Homo sapiens, cần được yêu thương và chăm sóc bằng Tiền và rất nhiều Tiền"</p>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Xin chào!! Tôi là Kiên aka A Kòi. Năm 2025, sau nhiều đêm trằn trọc vì ví rỗng, mình quyết định thành lập dự án "Nuôi Kiên" - nơi bạn có thể đóng góp vào sự tồn tại của một cá thể Homo sapiens. Và đó chính là mình.
+                    </p>
+                    <div class="mt-8">
+                        <h3 class="text-xl font-bold mb-2 text-[#e949db]">Lời Nhắn Từ Trái Tim</h3>
+                        <div class="text-slate-600 dark:text-slate-400 italic space-y-2">
+                            <p>Trong thời đại mà "từ thiện" đã trở thành từ nhạy cảm, Tôi xin khẳng định: <span class="font-bold text-[#63bff4]">HÃY NUÔI TÔI!</span></p>
+                            <p>Tôi nghèo, tôi cần tiền, nhưng tôi <span class="font-bold">KHÔNG MẤT LƯƠNG TÂM!</span> Mỗi đồng tiền các bạn gửi, tôi sẽ chi tiêu rõ ràng, minh bạch như bụng đói của tôi vậy! 😭</p>
+                            <p>Tôi hứa sẽ không mua ô tô bằng tiền donate. Vì tôi chưa có bằng lái! 🚗❌</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-1 flex justify-center">
+                    <img src="assets/ntkchar.png" alt="A Kòi Minh Họa" class="w-64 md:w-80 h-auto object-contain drop-shadow-2xl">
+                </div>
+            </div>
+        </section>
+
+        <!-- Phần 4: Thông tin chuyển khoản -->
+        <section id="banking-info" class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md rounded-3xl shadow-2xl p-8 md:p-12 border border-slate-200 dark:border-slate-700 animate-on-scroll from-bottom">
+                <h2 class="text-3xl font-bold mb-8 text-center">Thông Tin Chuyển Khoản</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <!-- QR Code Area (Sử dụng VietQR API tự động) -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-white p-4 rounded-xl shadow-inner mb-4">
+                            <!-- QR Code VietinBank -->
+                            <img src="https://img.vietqr.io/image/VietinBank-109832747777-compact.png?addInfo=DONATE%20NUOI%20KIEN" alt="QR Code Chuyển khoản" class="w-56 h-auto object-contain rounded-lg">
+                        </div>
+                        <p class="text-sm text-slate-500 italic">Quét mã QR để chuyển khoản nhanh</p>
+                    </div>
+
+                    <!-- Bank Details -->
+                    <div class="text-left space-y-6">
+                        <div class="flex items-center p-4 bg-slate-50 dark:bg-slate-700/50 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4 text-blue-600 flex-shrink-0">
+                                <i class="fa-solid fa-building-columns"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Ngân hàng</p>
+                                <p class="font-bold text-lg">VietinBank (Công Thương)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center p-4 bg-slate-50 dark:bg-slate-700/50 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4 text-green-600 flex-shrink-0">
+                                <i class="fa-solid fa-credit-card"></i>
+                            </div>
+                            <div class="flex-grow">
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Số tài khoản</p>
+                                <div class="flex items-center justify-between">
+                                    <p class="font-bold text-lg mr-2 font-mono" id="bank-account">109832747777</p>
+                                    <button onclick="copyToClipboard('109832747777')" class="text-slate-400 hover:text-[#63bff4] transition-colors p-2" title="Sao chép">
+                                        <i class="fa-regular fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center p-4 bg-slate-50 dark:bg-slate-700/50 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+                            <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mr-4 text-purple-600 flex-shrink-0">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Chủ tài khoản</p>
+                                <p class="font-bold text-lg uppercase">NGUYEN TRONG KIEN</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 dark:bg-slate-800 mt-auto">
+        <div class="container mx-auto px-6 py-6 text-center text-slate-500 text-sm">
+            <p>&copy; 2025 Nguyễn Trọng Kiên. All Rights Reserved.</p>
+            <p class="mt-2 text-xs opacity-70">⚠️ DISCLAIMER: Đây là trang web mang tính chất HÀI HƯỚC Mọi nội dung đều mang tính giải trí, không nhằm mục đích xúc phạm hay chỉ trích bất kỳ cá nhân/tổ chức nào.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="hidden fixed bottom-8 right-8 bg-[#63bff4] hover:bg-opacity-90 text-white p-3 rounded-full shadow-lg transition-opacity duration-300 z-50">
+        <i data-lucide="arrow-up" class="w-6 h-6"></i>
+    </button>
+
+    <!-- Custom Context Menu (Required for main.js) -->
+    <div id="custom-context-menu" class="hidden fixed z-[100] bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-lg shadow-xl p-2 border border-slate-200 dark:border-slate-700"></div>
+
+    <script>
+        function copyToClipboard(text) { navigator.clipboard.writeText(text).then(() => { alert('Đã sao chép số tài khoản: ' + text); }).catch(err => { console.error('Failed to copy: ', err); }); }
+    </script>
+    <script src="js/main.js" defer></script>
+</body>
+</html>

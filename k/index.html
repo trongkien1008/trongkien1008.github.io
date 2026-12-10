@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Nguyễn Trọng Kiên</title>
+
+    <!-- Favicon (Emoji) -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
+
+    <!-- SEO & Social Share Meta Tags -->
+    <meta name="description"
+        content="Portfolio cá nhân của Nguyễn Trọng Kiên, giới thiệu các dự án về thiết kế đồ họa, nhiếp ảnh, video và các kỹ năng liên quan.">
+    <meta name="author" content="Nguyễn Trọng Kiên">
+
+    <!-- Open Graph / Facebook / Zalo -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ntkportfolio.web.app/">
+    <meta property="og:title" content="Portfolio | Nguyễn Trọng Kiên">
+    <meta property="og:description"
+        content="Đam mê đồ họa, công nghệ và sáng tạo nội dung. Khám phá các dự án của Nguyễn Trọng Kiên.">
+    <meta property="og:image" content="https://ntkportfolio.web.app/assets/thumbnail.png">
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://ntkportfolio.web.app/">
+    <meta property="twitter:title" content="Portfolio | Nguyễn Trọng Kiên">
+    <meta property="twitter:description"
+        content="Đam mê đồ họa, công nghệ và sáng tạo nội dung. Khám phá các dự án của Nguyễn Trọng Kiên.">
+    <meta property="twitter:image" content="https://ntkportfolio.web.app/assets/thumbnail.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3ZPXBXL981"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-3ZPXBXL981');
+    </script>
+</head>
+
+<body>
+
+    <!-- Ambient Background Motion (Desktop Only) -->
+    <div id="ambient-background" class="hidden md:block">
+        <div class="blob color-1"></div>
+        <div class="blob color-2"></div>
+        <div class="blob color-3"></div>
+        <div class="blob color-4"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="header"
+        class="bg-white/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-[#63bff4]">NTK.</a>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#about" class="hover:text-[#63bff4] transition-colors" data-lang-key="nav.about">Giới Thiệu</a>
+                <a href="#experience" class="hover:text-[#63bff4] transition-colors" data-lang-key="nav.experience">Kinh
+                    Nghiệm</a>
+                <a href="#skills" class="hover:text-[#63bff4] transition-colors" data-lang-key="nav.skills">Kỹ Năng</a>
+                <a href="#portfolio" class="hover:text-[#63bff4] transition-colors" data-lang-key="nav.portfolio">Sản
+                    Phẩm</a>
+                <a href="#contact" class="hover:text-[#63bff4] transition-colors" data-lang-key="nav.contact">Liên
+                    Hệ</a>
+                <button id="lang-switcher" class="p-1 rounded-full hover:bg-slate-200 transition-colors">
+                    <img id="lang-icon" src="https://flagcdn.com/gb.svg" alt="Switch Language"
+                        class="w-6 h-6 rounded-full object-cover">
+                </button>
+                <a href="assets/cv_ntk_vie.pdf" download="Nguyen_Trong_Kien_CV_VI.pdf"
+                    class="cv-download-link bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2 px-4 rounded-lg transition-transform transform hover:scale-105 flex items-center space-x-2 ml-2"
+                    data-lang-key="nav.downloadCV">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>Tải CV</span>
+                </a>
+            </nav>
+            <div class="flex items-center md:hidden gap-2">
+                <button id="lang-switcher-mobile" class="p-1 rounded-full hover:bg-slate-200 transition-colors">
+                    <img id="lang-icon-mobile" src="https://flagcdn.com/gb.svg" alt="Switch Language"
+                        class="w-6 h-6 rounded-full object-cover">
+                </button>
+                <a href="assets/cv_ntk_vie.pdf" download="Nguyen_Trong_Kien_CV_VI.pdf"
+                    class="cv-download-link bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-1 px-2 rounded-lg transition-transform transform hover:scale-105 flex items-center space-x-2"
+                    data-lang-key="nav.downloadCV">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                </a>
+                <button id="mobile-menu-button" class="md:hidden p-1">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 bg-white/80">
+            <a href="#about" class="block py-2 hover:text-[#63bff4] transition-colors"
+                data-lang-key="nav.about.mobile">Giới Thiệu</a>
+            <a href="#experience" class="block py-2 hover:text-[#63bff4] transition-colors"
+                data-lang-key="nav.experience.mobile">Kinh Nghiệm</a>
+            <a href="#skills" class="block py-2 hover:text-[#63bff4] transition-colors"
+                data-lang-key="nav.skills.mobile">Kỹ Năng</a>
+            <a href="#portfolio" class="block py-2 hover:text-[#63bff4] transition-colors"
+                data-lang-key="nav.portfolio.mobile">Sản Phẩm</a>
+            <a href="#contact" class="block py-2 hover:text-[#63bff4] transition-colors"
+                data-lang-key="nav.contact.mobile">Liên Hệ</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="mt-20 flex items-center relative overflow-hidden hero-background">
+        <div class="container mx-auto px-6 pt-24 w-full">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="text-left order-1 md:order-1">
+                    <span class="text-[#63bff4] font-semibold" data-lang-key="hero.greeting">Xin chào, tôi là</span>
+                    <h1 class="text-4xl md:text-6xl font-extrabold my-4 leading-tight" data-lang-key="hero.name">Nguyễn
+                        Trọng Kiên</h1>
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-600 min-h-[40px] md:min-h-[48px]">
+                        <span id="typewriter-text" class="text-slate-800"></span><span
+                            class="typewriter-cursor">|</span>
+                    </h2>
+                    <p class="mt-6 text-slate-600 max-w-lg mx-auto md:mx-0" data-lang-key="hero.description">
+                        Đam mê đồ họa, công nghệ và sáng tạo nội dung. Với kinh nghiệm dày dặn, tôi luôn cống hiến hết
+                        mình để tạo ra những sản phẩm thiết kế xuất sắc.
+                    </p>
+                    <div class="mt-8 flex justify-center md:justify-start space-x-4">
+                        <a href="#contact"
+                            class="bg-[#e949db] hover:bg-opacity-90 text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105"
+                            data-lang-key="hero.contactBtn">Liên Hệ Với Tôi</a>
+                        <a href="#portfolio"
+                            class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105 hero-secondary-btn"
+                            data-lang-key="hero.portfolioBtn">Xem Sản Phẩm</a>
+                    </div>
+                </div>
+                <div class="flex justify-end order-2 md:order-2 self-end">
+                    <!-- Bạn có thể thay thế ảnh placeholder này bằng ảnh của bạn -->
+                    <img src="assets/ntkfull.png" alt="Ảnh chân dung Nguyễn Trọng Kiên"
+                        class="h-96 md:h-[500px] lg:h-[700px] w-auto drop-shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide Track Section -->
+    <div class="slide-track-container">
+        <div class="slide-track">
+            <!-- Content will be injected by JS -->
+        </div>
+    </div>
+
+    <div class="container mx-auto px-6">
+        <!-- About Section -->
+        <section id="about" class="py-20 animate-on-scroll from-bottom">
+            <h2 class="text-4xl font-bold text-center mb-2" data-lang-key="about.title">Về Bản Thân</h2>
+            <div class="w-20 h-1 bg-[#63bff4] mx-auto mb-12"></div>
+            <div class="max-w-5xl mx-auto bg-white/70 p-8 rounded-xl shadow-lg">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                    <!-- Left Column: Image -->
+                    <div class="md:col-span-1 flex justify-center md:justify-start">
+                        <img src="assets/ntkchar.png" alt="Minh họa Nguyễn Trọng Kiên"
+                            class="h-96 w-auto object-contain">
+                    </div>
+                    <!-- Right Column: Text Content -->
+                    <div class="md:col-span-2 flex flex-col justify-center">
+                        <div>
+                            <p class="text-lg text-slate-700 leading-relaxed" data-lang-key="about.description">
+                                Xin chào, tôi là Nguyễn Trọng Kiên. Tôi đảm nhận vai trò là một chuyên viên 'cầu nối',
+                                kết hợp tài năng Thiết kế sáng tạo với kiến thức Triển khai công nghệ thông tin thực
+                                tiễn. Tôi có kinh nghiệm thực chiến trong việc thiết kế truyền thông, số hóa sự kiện thể
+                                thao, và hỗ trợ kỹ thuật hệ thống. Mục tiêu của tôi là tạo ra các giải pháp ứng dụng
+                                hiệu quả, nơi tính thẩm mỹ và công nghệ cùng phục vụ mục tiêu kinh doanh.
+                            </p>
+                            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-8">
+                                <div class="flex items-start">
+                                    <i data-lucide="graduation-cap"
+                                        class="w-8 h-8 text-[#63bff4] mr-4 mt-1 flex-shrink-0"></i>
+                                    <div>
+                                        <h4 class="font-bold text-lg" data-lang-key="about.education.title">Giáo Dục
+                                        </h4>
+                                        <p class="font-bold text-slate-800" data-lang-key="about.education.degree">Cử
+                                            nhân Công nghệ Thông tin</p>
+                                        <p class="text-sm italic text-slate-600" data-lang-key="about.education.school">
+                                            Trường Đại học Nha Trang | 2015 – 2019</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i data-lucide="languages"
+                                        class="w-8 h-8 text-[#63bff4] mr-4 mt-1 flex-shrink-0"></i>
+                                    <div>
+                                        <h4 class="font-bold text-lg" data-lang-key="about.language.title">Ngoại Ngữ
+                                        </h4>
+                                        <p class="font-bold text-slate-800" data-lang-key="about.language.name">Tiếng
+                                            Anh</p>
+                                        <p class="text-sm italic text-slate-600" data-lang-key="about.language.level">
+                                            Trung cấp (B1)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-20">
+            <div class="text-center animate-on-scroll from-bottom">
+                <h2 class="text-4xl font-bold text-center mb-2" data-lang-key="experience.title">Kinh Nghiệm Làm Việc
+                </h2>
+                <div class="w-20 h-1 bg-[#63bff4] mx-auto mb-12"></div>
+            </div>
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Vertical line -->
+                <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-slate-200"></div>
+
+                <div class="space-y-12">
+                    <!-- Timeline Item ESEA -->
+                    <div class="relative">
+                        <div class="md:flex items-center">
+                            <div class="md:w-1/2 md:pr-8 animate-on-scroll from-left">
+                                <div class="bg-white/70 p-6 rounded-xl shadow-lg">
+                                    <span class="text-sm font-semibold text-[#63bff4]">11/2025 – Nay</span>
+                                    <h3 class="text-xl font-bold mt-1" data-lang-key="experience.job_esea.title">Nhân viên Media (Full-time)</h3>
+                                    <p class="text-slate-600 text-md" data-lang-key="experience.job_esea.company">Công ty BĐS E.SEA LAND</p>
+                                    <ul class="mt-2 text-sm text-slate-700 list-disc pl-5 space-y-1">
+                                        <li data-lang-key="experience.job_esea.desc1">Dựng các clip cho Dự án Nhà ở Xã Hội Nha Trang</li>
+                                        <li data-lang-key="experience.job_esea.desc2">Dựng các clip Tiktok cho KOLs của công ty</li>
+                                        <li data-lang-key="experience.job_esea.desc3">Thiết kế các ấn phẩm và tham gia vào đội ngũ truyền thông của công ty</li>
+                                        <li data-lang-key="experience.job_esea.desc4">Vận hành và hỗ trợ livestream trên Tiktok và Facebook</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute left-1/2 -translate-y-1/2 transform -translate-x-1/2 w-4 h-4 bg-[#63bff4] rounded-full border-2 border-white">
+                        </div>
+                    </div>
+                    <!-- Timeline Item 1 -->
+                    <div class="relative">
+                        <div class="md:flex items-center md:flex-row-reverse">
+                            <div class="md:w-1/2 md:pl-8 animate-on-scroll from-right">
+                                <div class="bg-white/70 p-6 rounded-xl shadow-lg">
+                                    <span class="text-sm font-semibold text-[#63bff4]">2018 – Nay</span>
+                                    <h3 class="text-xl font-bold mt-1" data-lang-key="experience.job1.title">Thiết kế đồ
+                                        họa tự do & Điều phối viên giải đấu kỹ thuật số (Part-time)</h3>
+                                    <p class="text-slate-600 text-md" data-lang-key="experience.job1.company">Nhiều
+                                        khách hàng & đối tác</p>
+                                    <ul class="mt-2 text-sm text-slate-700 list-disc pl-5 space-y-1">
+                                        <li data-lang-key="experience.job1.desc1">Thiết kế ấn phẩm truyền thông cho các
+                                            thương hiệu như Zallo Buffet, Queen Club, Aurora Lounge, IVS Nha Trang, Lộc
+                                            Vừng Coffee, HCM57 Technology.</li>
+                                        <li data-lang-key="experience.job1.desc2">Tổ chức các giải tennis, pickleball,
+                                            cầu lông trên nền tảng Baseline.vn; thực hiện bốc thăm online, theo dõi bảng
+                                            đấu và cập nhật kết quả.</li>
+                                        <li data-lang-key="experience.job1.desc3">Hỗ trợ livestream trên Facebook và
+                                            YouTube; đảm bảo trải nghiệm mượt mà và thu hút người xem.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute left-1/2 -translate-y-1/2 transform -translate-x-1/2 w-4 h-4 bg-[#63bff4] rounded-full border-2 border-white">
+                        </div>
+                    </div>
+                    <!-- Timeline Item 2 -->
+                    <div class="relative">
+                        <div class="md:flex items-center">
+                            <div class="md:w-1/2 md:pr-8 animate-on-scroll from-left">
+                                <div class="bg-white/70 p-6 rounded-xl shadow-lg">
+                                    <span class="text-sm font-semibold text-[#63bff4]">09/2024 – 03/2025</span>
+                                    <h3 class="text-xl font-bold mt-1" data-lang-key="experience.job2.title">Nhân viên
+                                        Hỗ trợ CNTT (Full-time)</h3>
+                                    <p class="text-slate-600 text-md" data-lang-key="experience.job2.company">Bệnh viện
+                                        Đa khoa Yersin Nha Trang</p>
+                                    <ul class="mt-2 text-sm text-slate-700 list-disc pl-5 space-y-1">
+                                        <li data-lang-key="experience.job2.desc1">Hỗ trợ triển khai và sử dụng phần mềm
+                                            HIS nội bộ.</li>
+                                        <li data-lang-key="experience.job2.desc2">Bảo trì hệ thống máy tính, mạng và
+                                            thiết bị công nghệ.</li>
+                                        <li data-lang-key="experience.job2.desc3">Thiết kế và in ấn tài liệu, thẻ, giấy
+                                            chứng nhận cho sự kiện nội bộ.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute left-1/2 -translate-y-1/2 transform -translate-x-1/2 w-4 h-4 bg-[#63bff4] rounded-full border-2 border-white">
+                        </div>
+                    </div>
+                    <!-- Timeline Item 3 -->
+                    <div class="relative">
+                        <div class="md:flex items-center md:flex-row-reverse">
+                            <div class="md:w-1/2 md:pl-8 animate-on-scroll from-right">
+                                <div class="bg-white/70 p-6 rounded-xl shadow-lg">
+                                    <span class="text-sm font-semibold text-[#63bff4]">12/2022 – 08/2024</span>
+                                    <h3 class="text-xl font-bold mt-1" data-lang-key="experience.job3.title">Nhân viên
+                                        Thiết kế Đồ họa (Full-time)</h3>
+                                    <p class="text-slate-600 text-md" data-lang-key="experience.job3.company">Art
+                                        Printing Nha Trang – Đồng phục Trọng Lê</p>
+                                    <ul class="mt-2 text-sm text-slate-700 list-disc pl-5 space-y-1">
+                                        <li data-lang-key="experience.job3.desc1">Thiết kế áo, phụ kiện, sản phẩm POD và
+                                            ấn phẩm quảng cáo.</li>
+                                        <li data-lang-key="experience.job3.desc2">Làm việc trực tiếp với khách hàng để
+                                            hiện thực hóa ý tưởng thành sản phẩm.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute left-1/2 -translate-y-1/2 transform -translate-x-1/2 w-4 h-4 bg-[#63bff4] rounded-full border-2 border-white">
+                        </div>
+                    </div>
+                    <!-- Timeline Item 4 -->
+                    <div class="relative">
+                        <div class="md:flex items-center">
+                            <div class="md:w-1/2 md:pr-8 animate-on-scroll from-left">
+                                <div class="bg-white/70 p-6 rounded-xl shadow-lg">
+                                    <span class="text-sm font-semibold text-[#63bff4]">10/2021 – 11/2022</span>
+                                    <h3 class="text-xl font-bold mt-1" data-lang-key="experience.job4.title">Nhân viên
+                                        Thiết kế Đồ họa & Đào tạo Triển khai (Full-time)</h3>
+                                    <p class="text-slate-600 text-md" data-lang-key="experience.job4.company">Công ty CP
+                                        Đầu tư & Phát triển Công nghệ A. Yersin</p>
+                                    <ul class="mt-2 text-sm text-slate-700 list-disc pl-5 space-y-1">
+                                        <li data-lang-key="experience.job4.desc1">Thiết kế tài liệu cho các dự án giáo
+                                            dục và đổi mới như APSEdutech, EduClaaS, ASPDX.</li>
+                                        <li data-lang-key="experience.job4.desc2">Hỗ trợ tổ chức các sự kiện Techfest
+                                            tại Khánh Hòa và khu vực.</li>
+                                        <li data-lang-key="experience.job4.desc3">Thiết kế tài liệu nhận diện thương
+                                            hiệu nội bộ.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute left-1/2 -translate-y-1/2 transform -translate-x-1/2 w-4 h-4 bg-[#63bff4] rounded-full border-2 border-white">
+                        </div>
+                    </div>
+                    <!-- Timeline Item 5 -->
+                    <div class="relative">
+                        <div class="md:flex items-center md:flex-row-reverse">
+                            <div class="md:w-1/2 md:pl-8 animate-on-scroll from-right">
+                                <div class="bg-white/70 p-6 rounded-xl shadow-lg">
+                                    <span class="text-sm font-semibold text-[#63bff4]">07/2020 – 09/2020</span>
+                                    <h3 class="text-xl font-bold mt-1" data-lang-key="experience.job5.title">Cán bộ Ban
+                                        Tuyên giáo (Internship)</h3>
+                                    <p class="text-slate-600 text-md" data-lang-key="experience.job5.company">Tỉnh Đoàn
+                                        Khánh Hòa</p>
+                                    <ul class="mt-2 text-sm text-slate-700 list-disc pl-5 space-y-1">
+                                        <li data-lang-key="experience.job5.desc1">Ghi hình và dựng video cho sự kiện
+                                            thanh niên, chiến dịch truyền thông.</li>
+                                        <li data-lang-key="experience.job5.desc2">Quản lý nội dung fanpage và chuyên mục
+                                            trên website tỉnh đoàn.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute left-1/2 -translate-y-1/2 transform -translate-x-1/2 w-4 h-4 bg-[#63bff4] rounded-full border-2 border-white">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-20">
+            <div class="text-center animate-on-scroll from-bottom">
+                <h2 class="text-4xl font-bold text-center mb-2" data-lang-key="skills.title">Các Kỹ Năng Chính</h2>
+                <div class="w-20 h-1 bg-[#63bff4] mx-auto mb-12"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div
+                    class="bg-white/70 p-8 rounded-xl shadow-lg text-center hover:bg-white hover:-translate-y-2 transition-all duration-300 animate-on-scroll from-bottom">
+                    <div class="inline-block p-4 bg-slate-100 rounded-full mb-4">
+                        <i data-lucide="pen-tool" class="w-10 h-10 text-[#63bff4]"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2" data-lang-key="skills.skill1.title">Thiết Kế Đồ Họa</h3>
+                    <p class="text-slate-600" data-lang-key="skills.skill1.description">Thành thạo CorelDraw,
+                        Illustrator, Photoshop, Indesign, Canva để tạo ra các ấn phẩm truyền thông sáng tạo và hiệu quả.
+                    </p>
+                </div>
+                <div class="bg-white/70 p-8 rounded-xl shadow-lg text-center hover:bg-white hover:-translate-y-2 transition-all duration-300 animate-on-scroll from-bottom"
+                    style="transition-delay: 200ms">
+                    <div class="inline-block p-4 bg-slate-100 rounded-full mb-4">
+                        <i data-lucide="clapperboard" class="w-10 h-10 text-[#63bff4]"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2" data-lang-key="skills.skill2.title">Biên Tập Video</h3>
+                    <p class="text-slate-600" data-lang-key="skills.skill2.description">Sử dụng After Effect, Premiere,
+                        CapCut để sản xuất các video ngắn, TVC quảng cáo, và video sự kiện.</p>
+                </div>
+                <div class="bg-white/70 p-8 rounded-xl shadow-lg text-center hover:bg-white hover:-translate-y-2 transition-all duration-300 animate-on-scroll from-bottom"
+                    style="transition-delay: 400ms">
+                    <div class="inline-block p-4 bg-slate-100 rounded-full mb-4">
+                        <i data-lucide="camera" class="w-10 h-10 text-[#63bff4]"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2" data-lang-key="skills.skill3.title">Nhiếp Ảnh & Hậu Kỳ</h3>
+                    <p class="text-slate-600" data-lang-key="skills.skill3.description">Chuyên chụp ảnh sự kiện, sản
+                        phẩm, chân dung. Sử dụng thành thạo Lightroom và Photoshop để hậu kỳ chuyên nghiệp.</p>
+                </div>
+                <div
+                    class="bg-white/70 p-8 rounded-xl shadow-lg text-center hover:bg-white hover:-translate-y-2 transition-all duration-300 animate-on-scroll from-bottom">
+                    <div class="inline-block p-4 bg-slate-100 rounded-full mb-4">
+                        <i data-lucide="wrench" class="w-10 h-10 text-[#63bff4]"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2" data-lang-key="skills.skill4.title">Hỗ trợ kỹ thuật</h3>
+                    <p class="text-slate-600" data-lang-key="skills.skill4.description">Phần mềm Quản lý Bệnh viện
+                        Viettel HIS, xử lý sự cố hệ thống, bảo trì mạng.</p>
+                </div>
+                <div class="bg-white/70 p-8 rounded-xl shadow-lg text-center hover:bg-white hover:-translate-y-2 transition-all duration-300 animate-on-scroll from-bottom"
+                    style="transition-delay: 200ms">
+                    <div class="inline-block p-4 bg-slate-100 rounded-full mb-4">
+                        <i data-lucide="trophy" class="w-10 h-10 text-[#63bff4]"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2" data-lang-key="skills.skill5.title">Tổ chức & Livestream giải
+                        đấu</h3>
+                    <p class="text-slate-600" data-lang-key="skills.skill5.description">Sử dụng nền tảng Baseline.vn để
+                        quản lý và phát trực tiếp các giải đấu Tennis, Pickleball, Cầu lông trên Facebook & Youtube.</p>
+                </div>
+                <div class="bg-white/70 p-8 rounded-xl shadow-lg text-center hover:bg-white hover:-translate-y-2 transition-all duration-300 animate-on-scroll from-bottom"
+                    style="transition-delay: 400ms">
+                    <div class="inline-block p-4 bg-slate-100 rounded-full mb-4">
+                        <i data-lucide="globe" class="w-10 h-10 text-[#63bff4]"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2" data-lang-key="skills.skill6.title">Xây dựng website</h3>
+                    <p class="text-slate-600" data-lang-key="skills.skill6.description">Xây dựng website nền tảng
+                        Wordpress, Blogger, áp dụng AI vào trong xây dựng website.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Slide Track Section 2 -->
+    <div class="slide-track-container">
+        <div id="skills-slide-track" class="slide-track slide-track-reverse">
+            <!-- Content will be injected by JS -->
+        </div>
+    </div>
+    <div class="container mx-auto px-6">
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="py-20 animate-on-scroll from-bottom">
+            <h2 class="text-4xl font-bold text-center mb-2" data-lang-key="portfolio.title">Sản Phẩm Nổi Bật</h2>
+            <div class="w-20 h-1 bg-[#63bff4] mx-auto mb-12"></div>
+
+            <div class="flex justify-center flex-wrap gap-2 sm:gap-4 mb-8" id="portfolio-filters">
+                <button data-filter="all"
+                    class="filter-btn active bg-[#63bff4] text-white px-4 py-2 rounded-lg font-semibold"
+                    data-lang-key="portfolio.filter.all">Tất Cả</button>
+                <button data-filter="branding"
+                    class="filter-btn bg-slate-200 text-slate-700 px-4 py-2 rounded-lg font-semibold"
+                    data-lang-key="portfolio.filter.branding">Branding</button>
+                <button data-filter="social"
+                    class="filter-btn bg-slate-200 text-slate-700 px-4 py-2 rounded-lg font-semibold"
+                    data-lang-key="portfolio.filter.social">Social Media</button>
+                <button data-filter="photo"
+                    class="filter-btn bg-slate-200 text-slate-700 px-4 py-2 rounded-lg font-semibold"
+                    data-lang-key="portfolio.filter.photo">Nhiếp Ảnh</button>
+                <button data-filter="website"
+                    class="filter-btn bg-slate-200 text-slate-700 px-4 py-2 rounded-lg font-semibold"
+                    data-lang-key="portfolio.filter.website">Website</button>
+                <button data-filter="pod"
+                    class="filter-btn bg-slate-200 text-slate-700 px-4 py-2 rounded-lg font-semibold"
+                    data-lang-key="portfolio.filter.pod">POD Design</button>
+            </div>
+
+            <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Portfolio items will be dynamically added or filtered here -->
+                <div class="portfolio-item group" data-category="branding">
+                    <div class="relative overflow-hidden rounded-lg shadow-lg">
+                        <img src="assets/p_band2.png" alt="Dự án Branding"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div
+                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="text-white text-xl font-bold px-4 text-center"
+                                data-lang-key="portfolio.item1.title">Branding Collection</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item group" data-category="social">
+                    <div class="relative overflow-hidden rounded-lg shadow-lg">
+                        <img src="assets/p_band10.png" alt="Dự án Social Media"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div
+                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="text-white text-xl font-bold px-4 text-center"
+                                data-lang-key="portfolio.item2.title">Poster Sự Kiện</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item group" data-category="pod">
+                    <div class="relative overflow-hidden rounded-lg shadow-lg">
+                        <img src="assets/p_band6.png" alt="Thiết kế áo"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div
+                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="text-white text-xl font-bold px-4 text-center"
+                                data-lang-key="portfolio.item3.title">Áo Local Brand</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item group" data-category="photo">
+                    <div class="relative overflow-hidden rounded-lg shadow-lg">
+                        <img src="assets/p_band3.png" alt="Ảnh chân dung"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div
+                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="text-white text-xl font-bold px-4 text-center"
+                                data-lang-key="portfolio.item4.title">Ảnh Chân Dung</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item group" data-category="social">
+                    <div class="relative overflow-hidden rounded-lg shadow-lg">
+                        <img src="assets/p_band11.png" alt="Poster Phim"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div
+                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="text-white text-xl font-bold px-4 text-center"
+                                data-lang-key="portfolio.item5.title">Poster Sự Kiện</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item group" data-category="photo">
+                    <div class="relative overflow-hidden rounded-lg shadow-lg">
+                        <img src="assets/p_band4.png" alt="Ảnh ẩm thực"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div
+                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="text-white text-xl font-bold px-4 text-center"
+                                data-lang-key="portfolio.item6.title">Ảnh Ẩm Thực</h3>
+                        </div>
+                    </div>
+                </div>
+                <!-- Website Item 1 -->
+                <div class="portfolio-item group" data-category="website">
+                    <div class="relative overflow-hidden rounded-lg shadow-lg">
+                        <img src="assets/p_band7.png" alt="Dự án Website"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div
+                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="text-white text-xl font-bold px-4 text-center"
+                                data-lang-key="portfolio.item7.title">Thiết Kế Website</h3>
+                        </div>
+                    </div>
+                </div>
+                <!-- Website Item 2 -->
+                <div class="portfolio-item group" data-category="website">
+                    <div class="relative overflow-hidden rounded-lg shadow-lg">
+                        <img src="assets/p_band9.png" alt="Dự án Website"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div
+                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="text-white text-xl font-bold px-4 text-center"
+                                data-lang-key="portfolio.item8.title">Landing Page</h3>
+                        </div>
+                    </div>
+                </div>
+                <!-- Website Item 3 -->
+                <div class="portfolio-item group" data-category="website">
+                    <div class="relative overflow-hidden rounded-lg shadow-lg">
+                        <img src="assets/p_band8.png" alt="Dự án Website"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div
+                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="text-white text-xl font-bold px-4 text-center"
+                                data-lang-key="portfolio.item9.title">Blog Cá Nhân</h3>
+                        </div>
+                    </div>
+                </div>
+                <!-- POD Item 2 -->
+                <div class="portfolio-item group" data-category="pod">
+                    <div class="relative overflow-hidden rounded-lg shadow-lg">
+                        <img src="assets/p_band5.png" alt="Thiết kế cốc"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div
+                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="text-white text-xl font-bold px-4 text-center"
+                                data-lang-key="portfolio.item10.title">Ly Giữ Nhiệt</h3>
+                        </div>
+                    </div>
+                </div>
+                <!-- Branding Item 2 -->
+                <div class="portfolio-item group" data-category="branding">
+                    <div class="relative overflow-hidden rounded-lg shadow-lg">
+                        <img src="assets/p_band1.png" alt="Dự án Branding"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div
+                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="text-white text-xl font-bold px-4 text-center"
+                                data-lang-key="portfolio.item11.title">Branding CLB Truyền Thông YTC - NTU</h3>
+                        </div>
+                    </div>
+                </div>
+                <!-- Social Media Item 3 -->
+                <div class="portfolio-item group" data-category="social">
+                    <div class="relative overflow-hidden rounded-lg shadow-lg">
+                        <img src="assets/p_band12.png" alt="Dự án Social Media"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div
+                            class="absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="text-white text-xl font-bold px-4 text-center"
+                                data-lang-key="portfolio.item12.title">Phân tích Bản đồ sao cá nhân</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 animate-on-scroll from-bottom">
+            <h2 class="text-4xl font-bold text-center mb-2" data-lang-key="contact.title">Liên Hệ</h2>
+            <div class="w-20 h-1 bg-[#63bff4] mx-auto mb-12"></div>
+            <div class="bg-white/70 p-8 rounded-xl shadow-lg max-w-4xl mx-auto text-center">
+                <p class="text-lg mb-8" data-lang-key="contact.description">
+                    Tôi luôn sẵn sàng lắng nghe và hợp tác trong các dự án mới. Hãy liên hệ với tôi!
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center items-center space-y-6 sm:space-y-0 sm:space-x-10">
+                    <div class="flex items-center space-x-3">
+                        <i data-lucide="phone" class="w-6 h-6 text-[#63bff4]"></i>
+                        <a href="tel:0974670547" class="hover:text-[#63bff4]">097 467 0547</a>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <i data-lucide="mail" class="w-6 h-6 text-[#63bff4]"></i>
+                        <a href="mailto:trongkien1008@gmail.com"
+                            class="hover:text-[#63bff4]">trongkien1008@gmail.com</a>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <i data-lucide="map-pin" class="w-6 h-6 text-[#63bff4]"></i>
+                        <span>Tây Nha Trang, Khánh Hoà</span>
+                    </div>
+                </div>
+                <!-- Social Media Links -->
+                <div class="mt-10 flex justify-center items-center space-x-6 text-3xl">
+                    <a href="https://www.facebook.com/trongkien1008" target="_blank" rel="noopener noreferrer"
+                        class="text-slate-500 hover:text-[#63bff4] transition-colors" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook"></i>
+                    </a>
+                    <a href="https://www.instagram.com/trongkien1008/" target="_blank" rel="noopener noreferrer"
+                        class="text-slate-500 hover:text-[#63bff4] transition-colors" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://www.behance.net/trongkien1008" target="_blank" rel="noopener noreferrer"
+                        class="text-slate-500 hover:text-[#63bff4] transition-colors" aria-label="Behance">
+                        <i class="fa-brands fa-behance"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@akoif.hehe" target="_blank" rel="noopener noreferrer"
+                        class="text-slate-500 hover:text-[#63bff4] transition-colors" aria-label="Tiktok">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@GocNhoCuaNTK" target="_blank" rel="noopener noreferrer"
+                        class="text-slate-500 hover:text-[#63bff4] transition-colors" aria-label="Youtube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 mt-20">
+        <div class="container mx-auto px-6 py-6 text-center text-slate-500">
+            <p data-lang-key="footer.copyright">&copy; 2025 Nguyễn Trọng Kiên. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top"
+        class="hidden fixed bottom-8 right-8 bg-[#63bff4] hover:bg-opacity-90 text-white p-3 rounded-full shadow-lg transition-opacity duration-300 z-50">
+        <i data-lucide="arrow-up" class="w-6 h-6"></i>
+    </button>
+
+    <!-- Custom Context Menu -->
+    <div id="custom-context-menu"
+        class="hidden fixed z-[100] bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-lg shadow-xl p-2 border border-slate-200 dark:border-slate-700">
+    </div>
+
+    <script src="js/main.js" defer></script>
+</body>
+
+</html>

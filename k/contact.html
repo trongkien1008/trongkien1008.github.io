@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên Hệ | Nguyễn Trọng Kiên</title>
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📬</text></svg>">
+
+    <!-- SEO -->
+    <meta name="description" content="Liên hệ với Nguyễn Trọng Kiên.">
+    <meta name="author" content="Nguyễn Trọng Kiên">
+
+    <!-- Tailwind & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 flex flex-col min-h-screen">
+
+    <!-- Ambient Background -->
+    <div id="ambient-background" class="hidden md:block">
+        <div class="blob color-1"></div>
+        <div class="blob color-2"></div>
+        <div class="blob color-3"></div>
+        <div class="blob color-4"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="header" class="bg-white/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/menu.html" class="text-2xl font-bold text-[#63bff4]">NTK.</a>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="/index.html" class="hover:text-[#63bff4] transition-colors">Portfolio</a>
+                <a href="/contact.html" class="text-[#63bff4] font-bold transition-colors">Liên Hệ</a>
+            </nav>
+             <div class="flex items-center md:hidden gap-2">
+                <a href="/index.html" class="p-2 hover:bg-slate-200 rounded-full text-slate-600">
+                    <i data-lucide="user" class="w-6 h-6"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 md:px-6 pt-24 md:pt-32 pb-8 md:pb-12 flex-grow flex items-center justify-center">
+        
+        <div class="w-full max-w-2xl bg-white/70 dark:bg-slate-800/70 backdrop-blur-md p-8 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 animate-on-scroll from-bottom">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#63bff4] to-[#e949db]">Liên Hệ Với Tôi</h1>
+                <p class="text-slate-600 dark:text-slate-400 mt-2">Hãy để lại lời nhắn, tôi sẽ phản hồi sớm nhất có thể.</p>
+            </div>
+            
+            <form action="#" method="POST" class="space-y-6" onsubmit="event.preventDefault(); alert('Cảm ơn bạn đã liên hệ! (Đây là form demo)');">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2 text-slate-700 dark:text-slate-300">Họ tên</label>
+                        <input type="text" required class="w-full px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-[#63bff4] outline-none transition-all text-slate-800 dark:text-slate-200" placeholder="Nguyễn Văn A">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2 text-slate-700 dark:text-slate-300">Email</label>
+                        <input type="email" required class="w-full px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-[#63bff4] outline-none transition-all text-slate-800 dark:text-slate-200" placeholder="email@example.com">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2 text-slate-700 dark:text-slate-300">Chủ đề</label>
+                    <input type="text" required class="w-full px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-[#63bff4] outline-none transition-all text-slate-800 dark:text-slate-200" placeholder="Hợp tác dự án...">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2 text-slate-700 dark:text-slate-300">Nội dung</label>
+                    <textarea rows="5" required class="w-full px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-[#63bff4] outline-none transition-all resize-none text-slate-800 dark:text-slate-200" placeholder="Nhập nội dung tin nhắn..."></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#63bff4] to-[#e949db] text-white font-bold text-lg shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all active:scale-95">
+                    Gửi Tin Nhắn
+                </button>
+            </form>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 dark:bg-slate-800 py-6 text-center text-slate-500 text-sm mt-auto">
+        <p>&copy; 2025 Nguyễn Trọng Kiên. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    </script>
+</body>
+</html>
