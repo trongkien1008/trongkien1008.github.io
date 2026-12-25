@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Dashboard tổng kết 2026 — Nguyễn Trọng Kiên</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --mint:#e8f4f2; --card:#fff; --ink:#14201f; --teal:#7fc8c8; --teal-dark:#2f7f7f;
+    --yellow:#ffd23f; --pink:#ffb3c7; --muted:#4c625f;
+    --border:3px solid var(--ink); --shadow:6px 6px 0 var(--ink);
+  }
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--mint); color:var(--ink);
+    font-family:"Be Vietnam Pro",system-ui,sans-serif;
+    background-image:radial-gradient(#bcdcd8 1.6px, transparent 1.6px);
+    background-size:26px 26px;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+  .card{background:var(--card);border:var(--border);border-radius:18px;box-shadow:var(--shadow)}
+  /* ---------- Hero ---------- */
+  .hero{padding:26px 22px;position:relative;overflow:hidden}
+  .hero::after{content:"2026";position:absolute;right:-8px;top:-28px;font-size:130px;font-weight:900;color:var(--mint);-webkit-text-stroke:3px var(--ink);opacity:.55;pointer-events:none;line-height:1}
+  .tag{display:inline-block;background:var(--yellow);border:var(--border);border-radius:999px;padding:5px 14px;font-weight:800;font-size:13px;box-shadow:3px 3px 0 var(--ink);position:relative;z-index:1}
+  h1{font-size:clamp(30px,7vw,52px);line-height:1.08;margin:16px 0 6px;font-weight:900;position:relative;z-index:1}
+  h1 .hl{background:linear-gradient(transparent 58%, var(--teal) 58%);padding:0 4px}
+  .role{font-size:clamp(15px,3.6vw,19px);font-weight:700;color:var(--teal-dark);margin:0;position:relative;z-index:1}
+  .hero p.lead{margin:14px 0 0;font-size:15.5px;line-height:1.65;max-width:640px;position:relative;z-index:1}
+  /* ---------- KPI ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
+  .kpi{padding:18px 16px 14px;position:relative}
+  .kpi .num{font-size:clamp(38px,9vw,56px);font-weight:900;line-height:1}
+  .kpi .lbl{font-weight:800;margin-top:8px;font-size:14.5px}
+  .kpi .sub{color:var(--muted);font-size:13px;margin-top:3px;line-height:1.45}
+  .kpi.yellow{background:var(--yellow)} .kpi.teal{background:var(--teal)}
+  .kpi .badge{position:absolute;top:-13px;right:12px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;transform:rotate(2deg)}
+  .ring-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+  @media(min-width:760px){.ring-wrap{flex-direction:row;align-items:center}}
+  .ring{flex:0 0 auto}
+  /* ---------- Sections ---------- */
+  section{margin-top:34px}
+  .sec-head{display:flex;align-items:center;gap:12px;margin:0 2px 16px}
+  .sec-head .no{background:var(--ink);color:var(--yellow);font-weight:900;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:17px;flex:0 0 auto;box-shadow:3px 3px 0 rgba(20,32,31,.35)}
+  h2{font-size:clamp(21px,5vw,30px);font-weight:900;margin:0;line-height:1.15}
+  .sec-head p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+  /* ---------- Chart ---------- */
+  .chart-card{padding:20px 16px 16px}
+  .legend{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:13px;font-weight:700;margin-bottom:6px}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .sw{width:16px;height:16px;border:2.5px solid var(--ink);border-radius:4px;display:inline-block}
+  .chart-scroll{overflow:hidden}
+  svg.chart{width:100%;height:auto;display:block}
+  .bar{cursor:pointer}
+  .bar:focus{outline:none}
+  .bar .hit{fill:transparent}
+  .bar:focus-visible .hit{fill:rgba(255,210,63,.35)}
+  .bar.sel .total{stroke-width:4}
+  .detail{margin-top:14px;background:var(--mint);border:var(--border);border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline}
+  .detail .d-title{font-weight:900;font-size:17px}
+  .detail .d-item{font-size:14px}
+  .detail .d-item b{font-size:17px}
+  .note{font-size:12.5px;color:var(--muted);margin:12px 2px 0;line-height:1.55}
+  .footnote{font-weight:700;color:var(--teal-dark)}
+  /* ---------- Table ---------- */
+  .table-card{padding:6px 18px;margin-top:18px;overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th{text-align:left;font-weight:800;padding:14px 6px 10px;border-bottom:3px solid var(--ink)}
+  td{padding:11px 6px;border-bottom:1.5px solid #d7e6e3}
+  tr:last-child td{border-bottom:none}
+  th.r,td.r{text-align:right}
+  tr.total td{font-weight:900;background:var(--yellow);border-top:3px solid var(--ink)}
+  tr.total td:first-child{border-radius:0}
+  .pct{display:inline-block;background:var(--teal);border:2px solid var(--ink);border-radius:999px;padding:1px 9px;font-weight:800;font-size:12.5px;min-width:62px;text-align:center}
+  .pct.full{background:var(--yellow)} .pct.low{background:var(--pink)}
+  /* ---------- Phases ---------- */
+  .phases{display:grid;gap:18px}
+  .phase{padding:20px}
+  .phase .when{display:inline-block;border:var(--border);border-radius:999px;padding:4px 13px;font-weight:800;font-size:13px;box-shadow:3px 3px 0 var(--ink)}
+  .phase:nth-child(1) .when{background:var(--teal)}
+  .phase:nth-child(2) .when{background:var(--yellow)}
+  .phase:nth-child(3) .when{background:var(--pink)}
+  .phase h3{margin:14px 0 4px;font-size:19px;font-weight:900;line-height:1.3}
+  .phase .stat{font-weight:800;color:var(--teal-dark);font-size:14px;margin:0 0 10px}
+  .phase ul{margin:0;padding-left:20px;line-height:1.65;font-size:14.5px}
+  .phase li{margin:6px 0}
+  .phase li::marker{color:var(--teal-dark);font-weight:900}
+  /* ---------- Strength / limit ---------- */
+  .two{display:grid;gap:18px}
+  .eval{padding:20px}
+  .eval h3{margin:0 0 12px;font-size:18px;font-weight:900;display:flex;align-items:center;gap:10px}
+  .eval h3 .ic{width:34px;height:34px;border:var(--border);border-radius:10px;display:grid;place-items:center;font-size:17px;flex:0 0 auto}
+  .eval.good h3 .ic{background:var(--teal)} .eval.bad h3 .ic{background:var(--pink)}
+  .eval ul{margin:0;padding:0;list-style:none}
+  .eval li{position:relative;padding:9px 0 9px 30px;line-height:1.6;font-size:14.5px;border-bottom:1.5px dashed #cfe0dd}
+  .eval li:last-child{border-bottom:none;padding-bottom:0}
+  .eval li::before{position:absolute;left:0;top:9px;width:20px;height:20px;border:2.5px solid var(--ink);border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:900}
+  .eval.good li::before{content:"✓";background:var(--yellow)}
+  .eval.bad li::before{content:"!";background:#fff}
+  /* ---------- 2027 ---------- */
+  .plan{padding:22px 20px;background:var(--ink);color:#fff;box-shadow:6px 6px 0 var(--teal-dark)}
+  .plan .arrow-line{font-size:clamp(18px,4.6vw,25px);font-weight:900;line-height:1.35;margin:0 0 6px}
+  .plan .arrow-line .from{color:var(--teal)} .plan .arrow-line .to{color:var(--yellow)}
+  .plan>p{color:#cfe0dd;line-height:1.65;font-size:14.5px;margin:0 0 18px}
+  .steps{display:grid;gap:14px}
+  .step{background:#fff;color:var(--ink);border:var(--border);border-radius:14px;padding:15px 16px;display:flex;gap:14px;box-shadow:4px 4px 0 var(--teal-dark)}
+  .step .n{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--yellow);border:var(--border);display:grid;place-items:center;font-weight:900;font-size:16px}
+  .step h4{margin:2px 0 4px;font-size:15.5px;font-weight:800}
+  .step p{margin:0;font-size:13.5px;line-height:1.6;color:#33443f}
+  .ask{margin-top:18px;background:var(--yellow);color:var(--ink);border:var(--border);border-radius:14px;padding:16px;box-shadow:4px 4px 0 var(--teal-dark);font-size:14.5px;line-height:1.65}
+  .ask b{font-weight:900}
+  footer{margin-top:36px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7;padding:0 10px}
+  footer .pill{display:inline-block;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:6px 16px;font-weight:700;color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+  @media(min-width:760px){
+    .wrap{padding:34px 24px 60px}
+    .kpis{grid-template-columns:repeat(4,1fr)}
+    .phases{grid-template-columns:repeat(3,1fr)}
+    .two{grid-template-columns:1.35fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .hero{padding:38px 36px}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="card hero">
+    <span class="tag">TỔNG KẾT NĂM 2026</span>
+    <h1>Nguyễn Trọng Kiên<br><span class="hl">587 task</span> trong một năm</h1>
+    <p class="role">Editor — Team Marketing, Bất Động Sản E.Sea Land</p>
+    <p class="lead">Một năm sản xuất nội dung bất động sản Nha Trang: từ video POV văn phòng, chuỗi review căn hộ theo mã CT, đến đẩy kênh chung cư thương mại, chung cư cũ — nhà ở xã hội chỉ cập nhật tin tức, khép lại bằng dự án NOXH thứ 15, Khu nhà ở xã hội Phong Châu.</p>
+  </header>
+
+  <!-- KPI -->
+  <div class="kpis">
+    <div class="card kpi yellow">
+      <div class="num">587</div>
+      <div class="lbl">Tổng số task</div>
+      <div class="sub">Thực hiện trong năm 2026</div>
+    </div>
+    <div class="card kpi">
+      <div class="num">551</div>
+      <div class="lbl">Task hoàn thành</div>
+      <div class="sub">17 hủy · 4 tạm dừng · còn lại chờ duyệt cuối tháng 12</div>
+    </div>
+    <div class="card kpi teal">
+      <div class="ring-wrap">
+        <svg class="ring" width="76" height="76" viewBox="0 0 76 76" role="img" aria-label="Tỷ lệ hoàn thành 93,9%">
+          <circle cx="38" cy="38" r="31" fill="#fff" stroke="#14201f" stroke-width="3"/>
+          <circle cx="38" cy="38" r="31" fill="none" stroke="#2f7f7f" stroke-width="9"
+                  stroke-dasharray="182.9 194.8" transform="rotate(-90 38 38)" stroke-linecap="butt"/>
+          <text x="38" y="43" text-anchor="middle" font-size="15" font-weight="900" fill="#14201f">93,9%</text>
+        </svg>
+        <div>
+          <div class="lbl" style="margin-top:0">Tỷ lệ hoàn thành</div>
+          <div class="sub" style="color:#1d3a38">Từ 91,3% đầu năm lên 95,3% giai đoạn 15/05–12/2026</div>
+        </div>
+      </div>
+    </div>
+    <div class="card kpi">
+      <span class="badge">ĐỈNH NĂM</span>
+      <div class="num">90</div>
+      <div class="lbl">Task trong tháng 7</div>
+      <div class="sub">89 hoàn thành — chuỗi review căn hộ theo mã CT chạy liên tục</div>
+    </div>
+  </div>
+
+  <!-- CHART -->
+  <section aria-labelledby="h-chart">
+    <div class="sec-head">
+      <div class="no">1</div>
+      <div>
+        <h2 id="h-chart">Sản lượng theo thời gian</h2>
+        <p>Chạm vào từng cột để xem chi tiết giai đoạn</p>
+      </div>
+    </div>
+    <div class="card chart-card">
+      <div class="legend">
+        <span><i class="sw" style="background:#cdeae7"></i>Tổng số task</span>
+        <span><i class="sw" style="background:#2f7f7f"></i>Hoàn thành</span>
+        <span><i class="sw" style="background:#ffd23f"></i>Đỉnh tháng 7</span>
+      </div>
+      <div class="chart-scroll">
+        <svg class="chart" id="chart" viewBox="0 0 720 340" role="img" aria-label="Biểu đồ cột sản lượng task theo thời gian năm 2026"></svg>
+      </div>
+      <div class="detail" id="detail" aria-live="polite"></div>
+      <p class="note">Giai đoạn 01 – 14/5/2026* gộp các tháng đầu năm đến 14/5 (208 task) nên cột cao hơn hẳn các tháng đơn lẻ. Từ 15/05 sản lượng tăng mạnh, đạt đỉnh tháng 7, rồi ổn định dần từ tháng 9 khi trọng tâm chuyển sang đẩy kênh chung cư thương mại, chung cư cũ, còn nhà ở xã hội chỉ cập nhật tin tức.</p>
+    </div>
+
+    <div class="card table-card">
+      <table>
+        <thead><tr><th>Giai đoạn</th><th class="r">Số task</th><th class="r">Hoàn thành</th><th class="r">Tỷ lệ</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="note footnote">* Giai đoạn trước khi chuyển qua Notion.</p>
+  </section>
+
+  <!-- PHASES -->
+  <section aria-labelledby="h-phase">
+    <div class="sec-head">
+      <div class="no">2</div>
+      <div>
+        <h2 id="h-phase">Ba giai đoạn nội dung</h2>
+        <p>Diễn biến trọng tâm công việc trong năm</p>
+      </div>
+    </div>
+    <div class="phases">
+      <article class="card phase">
+        <span class="when">01 – 14/5/2026*</span>
+        <h3>Xây nền nội dung</h3>
+        <p class="stat">208 task · 190 hoàn thành (91,3%)</p>
+        <ul>
+          <li><b>Video POV/hài tình huống</b> văn phòng, sale, HR, khách hàng — định dạng chủ đạo, đăng chủ yếu trên TikTok.</li>
+          <li><b>Review tiến độ các dự án Nhà ở xã hội</b> và các thông tin liên quan.</li>
+          <li><b>Series kiến thức BĐS:</b> “Sếp hỏi”, “1 phút hiểu về BĐS”, “Có thể bạn chưa biết”.</li>
+          <li><b>Thiết kế:</b> thumbnail YouTube, ảnh Facebook ngày lễ (Tết Bính Ngọ, 8/3), banner, backdrop, ảnh tuyển dụng.</li>
+          <li>Phần lớn order gấp, ưu tiên cao, chạy theo tiến độ sự kiện và dự án.</li>
+        </ul>
+      </article>
+      <article class="card phase">
+        <span class="when">15/05 – 08/2026</span>
+        <h3>Mở rộng review bất động sản</h3>
+        <p class="stat">236 task · 229 hoàn thành (97,0%)</p>
+        <ul>
+          <li><b>Review nhà, căn hộ, dự án Nha Trang:</b> căn hộ theo mức giá (dưới 2 tỷ, 1,8–2,5 tỷ), nhà phố, đất nền; HUD CT-01, CT-02, An Viên, Mipeco, Virgo, Gold Coast, Vega, Mường Thanh Ba Làng, VCN Vĩnh Hải, CCU-01/02/03.</li>
+          <li>Tháng 7–8 chuỗi review căn hộ theo mã CT sản xuất liên tục hàng chục video — đưa tháng 7 lên đỉnh <b>90 task</b>.</li>
+          <li><b>Series dài kỳ</b> P11–P21 và P1–P6 giữ nhịp đăng cho kênh thương hiệu cá nhân.</li>
+          <li><b>Kiến thức mua nhà:</b> định giá, đất thổ cư vs đất trồng cây, check quy hoạch, phân tích tài chính.</li>
+          <li>Nội dung NOXH bắt đầu rõ nét: hướng dẫn hồ sơ, cập nhật CT-01, CT-02.</li>
+        </ul>
+      </article>
+      <article class="card phase">
+        <span class="when">09 – 12/2026</span>
+        <h3>Đẩy kênh chung cư thương mại</h3>
+        <p class="stat">139 task · 131 hoàn thành (94,2%)</p>
+        <ul>
+          <li><b>Chuyển trọng tâm:</b> đẩy kênh <b>Chương Phóng Viên Chung Cư Nha Trang</b> và <b>Em Dung Nha Trang</b> về các dự án chung cư thương mại, chung cư cũ; Nhà ở xã hội chỉ cập nhật tin tức.</li>
+          <li><b>Series:</b> “hành trình nuôi heo”, POV theo mã số, “Ngày 3–20”, “Tất tần tật” về từng chung cư.</li>
+          <li><b>NOXH chỉ cập nhật tin tức:</b> quy định chuyển nhượng sau 5 năm; CT-02 An Bình Tân (danh sách đủ điều kiện, bốc thăm, đặt cọc), OXH02 số 10 Trường Sơn, HHO-05 Hacom Galacity.</li>
+          <li><b>Chung cư thương mại, chung cư cũ:</b> New Galaxy An Viên, Vĩnh Phước, Ngô Gia Tự, 16 Phước Long.</li>
+          <li>Video dự án <b>NOXH thứ 15 tại Nha Trang</b> — Khu nhà ở xã hội Phong Châu — hoàn thành tháng 12.</li>
+          <li><b>Theo tag kênh:</b> Mr. Chương 55 task, Ms. Viên 48, Ms. Dung 20, Ms. Hà 8, NOXH 4, Khác 2 (tổng 137 task tháng 9–12).</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- EVAL -->
+  <section aria-labelledby="h-eval">
+    <div class="sec-head">
+      <div class="no">3</div>
+      <div>
+        <h2 id="h-eval">Tự đánh giá</h2>
+        <p>Điểm mạnh giữ lại, hạn chế cần khắc phục</p>
+      </div>
+    </div>
+    <div class="two">
+      <article class="card eval good">
+        <h3><span class="ic">★</span>Điểm mạnh</h3>
+        <ul>
+          <li><b>Sản lượng lớn và ổn định:</b> 551 task hoàn thành, đỉnh 90 task trong tháng 7.</li>
+          <li><b>Đa dạng định dạng:</b> POV, video dọc TikTok, video ngang, series dài kỳ, thiết kế ảnh/thumbnail/banner, tin tức cập nhật nhanh theo mốc pháp lý NOXH.</li>
+          <li><b>Bám sát mốc thị trường</b> — lễ cất nóc, lịch nhận hồ sơ, bốc thăm, đặt cọc — để nội dung ra đúng lúc khách hàng quan tâm.</li>
+          <li><b>Tỷ lệ hoàn thành cải thiện</b> theo thời gian: 91,3% đầu năm → 95,3% giai đoạn cuối năm.</li>
+        </ul>
+      </article>
+      <article class="card eval bad">
+        <h3><span class="ic">!</span>Hạn chế</h3>
+        <ul>
+          <li>Phần lớn thời gian dành cho sản xuất trực tiếp; quy trình, template và tài liệu hướng dẫn cho team chưa được hệ thống hóa.</li>
+          <li>Dữ liệu quản lý đầu năm còn thiếu chi tiết, một số task cũ chưa đóng trạng thái dứt điểm, ảnh hưởng độ chính xác khi thống kê.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2027 -->
+  <section aria-labelledby="h-2027">
+    <div class="sec-head">
+      <div class="no">4</div>
+      <div>
+        <h2 id="h-2027">Định hướng 2027</h2>
+        <p>Chuyển dần vai trò, vẫn giữ chất lượng sản phẩm quan trọng</p>
+      </div>
+    </div>
+    <div class="card plan">
+      <p class="arrow-line"><span class="from">Editor sản xuất trực tiếp</span> → <span class="to">Đào tạo &amp; chuẩn hóa</span></p>
+      <p>Theo định hướng của team, năm 2027 chuyển dần sang đào tạo trong khi vẫn đảm bảo các sản phẩm quan trọng ở giai đoạn chuyển tiếp.</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div><h4>Chuẩn hóa quy trình dựng video</h4><p>Checklist và template cho từng dạng nội dung chủ lực (POV, review căn hộ, tin NOXH, series) để thành viên mới làm theo được ngay.</p></div></div>
+        <div class="step"><div class="n">2</div><div><h4>Đào tạo nội bộ &amp; gói sale ngoài</h4><p>Hướng dẫn kỹ năng dựng, thiết kế minh họa, xử lý số liệu và biểu đồ cho team theo từng buổi chuyên đề, đồng thời đào tạo cho các gói sale bên ngoài.</p></div></div>
+        <div class="step"><div class="n">3</div><div><h4>Thư viện tài nguyên dùng chung</h4><p>Kho template chữ, biểu đồ, timeline, hình minh họa không nền để rút ngắn thời gian sản xuất.</p></div></div>
+        <div class="step"><div class="n">4</div><div><h4>Hỗ trợ kênh thương hiệu cá nhân</h4><p>Tiếp tục đồng hành nội dung NOXH và các kênh cá nhân, chuyển dần sang cố vấn, duyệt và góp ý sản phẩm.</p></div></div>
+        <div class="step"><div class="n">5</div><div><h4>Cải tiến quản lý công việc</h4><p>Rà soát, đóng trạng thái tồn đọng; ghi nhận task đầy đủ hơn (nền tảng, kênh, link bài đăng) để báo cáo chính xác.</p></div></div>
+        <div class="step"><div class="n">6</div><div><h4>Công cụ &amp; tự động hóa</h4><p>Đưa AI và web tool hỗ trợ vào quy trình sản xuất, tăng tốc độ và tính đồng nhất của sản phẩm.</p></div></div>
+      </div>
+      <div class="ask"><b>Kiến nghị hỗ trợ:</b> bố trí thời gian cố định cho đào tạo trong tuần, tạo điều kiện cho thành viên thực hành trên sản phẩm thật và có cơ chế đánh giá sau đào tạo để việc chuyển giao đạt hiệu quả.</div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="pill">587 task · 551 hoàn thành · 93,9%</span>
+    <p>Số liệu tổng hợp từ hệ thống quản lý công việc của team, trích xuất ngày 25/12/2026.<br>Phục vụ buổi tổng kết Team Marketing ngày 26/12/2026.</p>
+  </footer>
+</div>
+
+<script>
+var DATA = [
+  {label:"01 – 14/5/2026*", short:"01–14/5*", total:208, done:190},
+  {label:"15/05 – 31/05/2026", short:"15–31/05", total:28, done:28},
+  {label:"06/2026", short:"T6", total:56, done:50},
+  {label:"07/2026", short:"T7", total:90, done:89, peak:true},
+  {label:"08/2026", short:"T8", total:62, done:62},
+  {label:"09/2026", short:"T9", total:47, done:45},
+  {label:"10/2026", short:"T10", total:33, done:32},
+  {label:"11/2026", short:"T11", total:30, done:28},
+  {label:"12/2026", short:"T12", total:29, done:26},
+  {label:"Không ghi ngày", short:"—", total:4, done:1}
+];
+function pct(d){ return (d.done/d.total*100).toFixed(1).replace(".",",") + "%"; }
+
+/* ---- Column chart (SVG) ---- */
+var W=720,H=340,padL=44,padR=10,padT=34,padB=44,MAX=220;
+var plotW=W-padL-padR, plotH=H-padT-padB, slot=plotW/DATA.length, bw=Math.min(42,slot*0.62);
+var svg=document.getElementById("chart"), NS="http://www.w3.org/2000/svg";
+function el(name,attrs,text){
+  var e=document.createElementNS(NS,name);
+  for(var k in attrs) e.setAttribute(k,attrs[k]);
+  if(text!=null) e.textContent=text;
+  return e;
+}
+/* gridlines */
+[0,50,100,150,200].forEach(function(v){
+  var y=padT+plotH-(v/MAX)*plotH;
+  svg.appendChild(el("line",{x1:padL,x2:W-padR,y1:y,y2:y,stroke:v===0?"#14201f":"#cfe0dd","stroke-width":v===0?3:1.5,"stroke-dasharray":v===0?"":"5 5"}));
+  svg.appendChild(el("text",{x:padL-8,y:y+4,"text-anchor":"end","font-size":12,"font-weight":700,fill:"#4c625f"},String(v)));
+});
+var bars=[];
+DATA.forEach(function(d,i){
+  var cx=padL+slot*i+slot/2, x=cx-bw/2;
+  var hT=(d.total/MAX)*plotH, hD=(d.done/MAX)*plotH, base=padT+plotH;
+  var g=el("g",{class:"bar",tabindex:"0",role:"button","aria-label":d.label+": "+d.total+" task, "+d.done+" hoàn thành"});
+  g.appendChild(el("rect",{class:"hit",x:padL+slot*i,y:padT-6,width:slot,height:plotH+padB-6,rx:10}));
+  g.appendChild(el("rect",{class:"total",x:x,y:base-hT,width:bw,height:hT,rx:6,fill:"#cdeae7",stroke:"#14201f","stroke-width":2.5}));
+  g.appendChild(el("rect",{x:x,y:base-hD,width:bw,height:Math.max(hD,3),rx:6,fill:d.peak?"#ffd23f":"#2f7f7f",stroke:"#14201f","stroke-width":2.5}));
+  g.appendChild(el("text",{x:cx,y:base-hT-8,"text-anchor":"middle","font-size":14,"font-weight":900,fill:"#14201f"},String(d.total)));
+  g.appendChild(el("text",{x:cx,y:base+22,"text-anchor":"middle","font-size":12.5,"font-weight":800,fill:"#14201f"},d.short));
+  if(d.peak) g.appendChild(el("text",{x:cx,y:base-hT-26,"text-anchor":"middle","font-size":15},"\u2605"));
+  g.addEventListener("click",function(){select(i);});
+  g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();select(i);}});
+  svg.appendChild(g); bars.push(g);
+});
+var detail=document.getElementById("detail");
+function select(i){
+  bars.forEach(function(b,j){b.classList.toggle("sel",i===j);});
+  var d=DATA[i];
+  detail.innerHTML="";
+  var t=document.createElement("span"); t.className="d-title"; t.textContent=d.label+(d.peak?" \u2605 đỉnh năm":"");
+  detail.appendChild(t);
+  [["Tổng",d.total+" task"],["Hoàn thành",d.done+" task"],["Tỷ lệ",pct(d)]].forEach(function(p){
+    var s=document.createElement("span"); s.className="d-item";
+    s.appendChild(document.createTextNode(p[0]+": "));
+    var b=document.createElement("b"); b.textContent=p[1]; s.appendChild(b);
+    detail.appendChild(s);
+  });
+}
+select(3); /* default: peak July */
+
+/* ---- Table ---- */
+var tbody=document.getElementById("tbody");
+DATA.forEach(function(d){
+  var tr=document.createElement("tr");
+  var p=d.done/d.total*100;
+  var cls=p>=100?"pct full":(p<50?"pct low":"pct");
+  tr.innerHTML="<td>"+d.label+"</td><td class='r'>"+d.total+"</td><td class='r'>"+d.done+"</td><td class='r'><span class='"+cls+"'>"+pct(d)+"</span></td>";
+  tbody.appendChild(tr);
+});
+var tr=document.createElement("tr"); tr.className="total";
+tr.innerHTML="<td>Tổng 2026</td><td class='r'>587</td><td class='r'>551</td><td class='r'>93,9%</td>";
+tbody.appendChild(tr);
+</script>
+</body>
+</html>
